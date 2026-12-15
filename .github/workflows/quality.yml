@@ -1,0 +1,53 @@
+name: Static site checks
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate HTML and local references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          class SiteCheck(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.ids = set()
+                  self.links = []
+
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if values.get("id"):
+                      self.ids.add(values["id"])
+                  for key in ("href", "src"):
+                      value = values.get(key, "")
+                      if value:
+                          self.links.append(value)
+
+          root = Path(".")
+          html_path = root / "index.html"
+          parser = SiteCheck()
+          parser.feed(html_path.read_text(encoding="utf-8"))
+          errors = []
+          for link in parser.links:
+              parts = urlsplit(link)
+              if parts.scheme or parts.netloc or link.startswith(("#", "data:")):
+                  if link.startswith("#") and link[1:] and link[1:] not in parser.ids:
+                      errors.append(f"Missing anchor: {link}")
+                  continue
+              target = (root / parts.path).resolve()
+              if parts.path and not target.is_file():
+                  errors.append(f"Missing local file: {link}")
+          if errors:
+              raise SystemExit("\\n".join(errors))
+          print(f"HTML parsed; checked {len(parser.links)} local/remote references.")
+          PY
