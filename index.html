@@ -10,6 +10,15 @@
   <meta property="og:title" content="AbdalluH Ahmed | Data Analyst Portfolio">
   <meta property="og:description" content="Turning raw data into actionable insights through analysis, machine learning, and visualization.">
   <meta property="og:url" content="https://abdalluhahmed387.github.io/portfolio/">
+  <meta property="og:image" content="https://abdalluhahmed387.github.io/portfolio/assets/og-cover.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AbdalluH Ahmed Data Analyst portfolio preview">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AbdalluH Ahmed | Data Analyst Portfolio">
+  <meta name="twitter:description" content="Python, data analysis, machine learning, and visualization projects.">
+  <meta name="twitter:image" content="https://abdalluhahmed387.github.io/portfolio/assets/og-cover.svg">
   <title>AbdalluH Ahmed | Data Analyst Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/analytics-hero.svg" as="image" type="image/svg+xml">
@@ -77,7 +86,7 @@
     .brand { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; font-size: 1.1rem; font-weight: 850; letter-spacing: -.045em; }
     .brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: linear-gradient(145deg, var(--accent), var(--accent-2)); box-shadow: 0 0 26px rgba(160, 90, 255, .3); }
     .brand-mark svg { width: 21px; height: 21px; }
-    .nav-links { display: flex; align-items: center; gap: clamp(13px, 2vw, 27px); color: var(--muted); font-size: .9rem; }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); color: var(--muted); font-size: .86rem; }
     .nav-links a { transition: color .18s ease; }
     .nav-links a:hover, .nav-links a:focus-visible { color: var(--accent); }
     .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -97,7 +106,7 @@
     .hero::after { content: ""; position: absolute; inset: auto -5% -115px; height: 190px; background: radial-gradient(ellipse at 50% 0%, rgba(179, 103, 255, .25), transparent 68%); pointer-events: none; }
     .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, .95fr) minmax(390px, 1.05fr); align-items: center; gap: 36px; }
     .hero-copy { max-width: 600px; }
-    .welcome-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(216, 180, 255, .28); border-radius: 999px; color: #e6d4ff; background: rgba(157, 93, 255, .16); font-size: .82rem; font-weight: 700; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid rgba(216, 180, 255, .28); border-radius: 999px; color: #e6d4ff; background: rgba(157, 93, 255, .16); font-size: .82rem; font-weight: 700; }
     .hero h1 { margin: 18px 0 8px; font-size: clamp(2.7rem, 5.4vw, 4.7rem); line-height: 1.02; letter-spacing: -.065em; }
     .hero h1 span { color: #c58aff; text-shadow: 0 0 35px rgba(184, 108, 255, .24); }
     .hero-role { margin: 0 0 14px; color: #eee3ff; font-size: clamp(1.12rem, 2.1vw, 1.45rem); font-weight: 750; }
@@ -150,7 +159,7 @@
     .service-card h3 { margin: 0 0 3px; font-size: .98rem; }
     .service-card p { margin: 0; color: var(--muted); font-size: .78rem; line-height: 1.4; }
     .projects-section { background: linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%); }
-    .project-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .project-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); box-shadow: 0 12px 32px rgba(0,0,0,.10); transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
     .project-card:hover { transform: translateY(-5px); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: 0 18px 40px rgba(95,48,160,.16); }
     .project-image { display: block; width: 100%; height: 125px; object-fit: cover; background: var(--surface-2); }
@@ -162,6 +171,20 @@
     .project-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 14px; color: var(--accent-3); font-size: .8rem; font-weight: 800; }
     .project-link:hover { text-decoration: underline; }
     .project-link svg { width: 14px; height: 14px; }
+    .project-card--featured { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); }
+    .project-card--featured .project-body { padding: 23px; }
+    .project-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 12px; padding: 20px; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--surface-2) 45%, transparent); }
+    .project-gallery figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .project-gallery img { display: block; width: 100%; height: 178px; object-fit: contain; background: #fff; }
+    .project-gallery figcaption { padding: 8px 10px; color: var(--muted); background: var(--surface); font-size: .7rem; line-height: 1.35; }
+    .project-results { margin: 12px 0 13px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); }
+    .project-results-title { margin: 0 0 9px; color: var(--accent); font-size: .7rem; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
+    .project-results-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .result-item strong { display: block; font-size: 1rem; line-height: 1.25; color: var(--text); }
+    .result-item small { display: block; margin-top: 3px; color: var(--muted); font-size: .68rem; line-height: 1.3; }
+    .project-insights { margin: 9px 0 0; padding-left: 17px; color: var(--muted); font-size: .75rem; line-height: 1.45; }
+    .project-note { margin: 8px 0 0 !important; color: var(--muted-2) !important; font-size: .7rem !important; }
+    .training-label { margin: 16px 0 8px; color: var(--muted-2); font-size: .72rem; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
     .bottom-grid { display: grid; grid-template-columns: 1fr 1fr 1.15fr; gap: 28px; }
     .bottom-panel + .bottom-panel { padding-left: 27px; border-left: 1px solid var(--line); }
     .education-card, .certificate-card, .contact-card { display: flex; align-items: center; gap: 13px; min-height: 78px; padding: 13px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
@@ -181,7 +204,7 @@
     .back-top { color: var(--accent); font-weight: 750; }
     @media (max-width: 1120px) {
       .nav-links { gap: 13px; font-size: .82rem; }
-      .project-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .skill-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hero-grid { grid-template-columns: minmax(0, .9fr) minmax(340px, 1.1fr); }
     }
@@ -195,6 +218,8 @@
       .intro-grid { grid-template-columns: 1fr; gap: 30px; }
       .skills-area { padding: 0; border: 0; }
       .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .project-card--featured { grid-template-columns: 1fr; }
+      .project-gallery { border-left: 0; border-top: 1px solid var(--line); }
       .bottom-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bottom-panel + .bottom-panel { padding: 0; border: 0; }
       .bottom-panel:last-child { grid-column: 1 / -1; }
@@ -219,6 +244,9 @@
       .section { padding: 52px 0; }
       .section-heading { align-items: flex-start; flex-direction: column; gap: 10px; }
       .skill-groups, .services-grid, .project-grid, .bottom-grid, .contact-list { grid-template-columns: 1fr; }
+      .project-gallery { grid-template-columns: 1fr; padding: 14px; }
+      .project-gallery img { height: 190px; }
+      .project-results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bottom-panel:last-child { grid-column: auto; }
       .project-image { height: 165px; }
       .education-card, .certificate-card { min-height: 72px; }
@@ -238,7 +266,7 @@
         <span>AbdalluH Ahmed</span>
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#focus">Areas of Focus</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
@@ -256,10 +284,10 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="welcome-pill">✦ Welcome to my portfolio</span>
-          <h1>I'm AbdalluH <span>Ahmed</span></h1>
-          <p class="hero-role">Data Analyst | Aspiring Data Scientist</p>
-          <p class="hero-description">I turn raw data into actionable insights using analysis, machine learning, and interactive visualizations.</p>
+          <span class="hero-badge">Open to internships · Alexandria & remote</span>
+          <h1>Data Analyst turning data into <span>clear insights</span></h1>
+          <p class="hero-role">AbdalluH Ahmed · Aspiring Data Scientist</p>
+          <p class="hero-description">I use Python to clean and explore real-world datasets, build machine learning classification workflows, and communicate findings through clear visualizations.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>View My Work <span aria-hidden="true">→</span></a>
             <a class="button button-secondary" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4 20-7Z"/></svg>Contact Me</a>
@@ -282,10 +310,10 @@
 
     <div class="container stats-wrap" aria-label="Portfolio highlights">
       <div class="stats-bar">
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-6"/></svg></span><span><strong>5</strong><small>Featured Projects</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/></svg></span><span><strong>4th Year</strong><small>University Student</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="2" width="4" height="18" rx="1"/></svg></span><span><strong>10+</strong><small>Tools & Technologies</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 7v6c0 5 4 7 9 9 5-2 9-4 9-9V7l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg></span><span><strong>3</strong><small>Training Programs</small></span></div>
+        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-6"/></svg></span><span><strong>445,132</strong><small>Raw healthcare records</small></span></div>
+        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/></svg></span><span><strong>17</strong><small>Saved visualizations</small></span></div>
+        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="2" width="4" height="18" rx="1"/></svg></span><span><strong>4</strong><small>DataPulse domains</small></span></div>
+        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 7v6c0 5 4 7 9 9 5-2 9-4 9-9V7l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg></span><span><strong>5</strong><small>Documented projects</small></span></div>
       </div>
     </div>
 
@@ -295,58 +323,151 @@
           <span class="section-kicker">Get to know me</span>
           <h2 class="subheading" style="margin-top:9px"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>About Me</h2>
           <div class="about-copy">
-            <p>I'm a final-year <strong>Computer and Data Science student</strong> at Alexandria University with a strong interest in Data Analysis and Data Science.</p>
-            <p>I enjoy exploring data, finding patterns, and building practical solutions that turn raw information into clear, useful insights.</p>
+            <p>I'm a <strong>Computer and Data Science student at Alexandria University</strong>. Through DEPI Data Science training and academic projects, I've practiced Python-based data cleaning, exploratory analysis, visualization, and introductory machine learning.</p>
+            <p>I enjoy investigating messy datasets, understanding patterns behind practical questions, and explaining findings clearly. I'm looking for a <strong>Data Analyst internship or junior opportunity</strong> in Alexandria or remote.</p>
           </div>
           <div class="about-meta"><span class="meta-pill">⌖ Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
         </div>
         <div class="skills-area" id="skills">
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>My Skills</h2>
+          <p class="project-note">Tools shown here are supported by the notebooks and application code in the linked repositories. SQL, Power BI, and Excel will be added when their project evidence is available.</p>
           <div class="skill-groups">
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/></svg>Programming</h3><div class="tags"><span class="tag">Python</span><span class="tag">SQL</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Data Analysis</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Excel</span><span class="tag">EDA</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg>Visualization</h3><div class="tags"><span class="tag">Power BI</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg>Data & ML</h3><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Regression</span><span class="tag">Classification</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/></svg>Programming</h3><div class="tags"><span class="tag">Python</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Data Analysis</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span><span class="tag">Data Cleaning</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg>Visualization</h3><div class="tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg>Machine Learning</h3><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Classification</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>Tools & Workflow</h3><div class="tags"><span class="tag">Jupyter</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Streamlit</span><span class="tag">BeautifulSoup</span><span class="tag">Requests</span></div></article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-alt" id="services">
+    <section class="section section-alt" id="focus">
       <div class="container">
-        <div class="section-heading"><div><span class="section-kicker">What I work on</span><h2>Areas of Focus</h2></div><p>Core areas where I apply my analytical, programming, and problem-solving skills.</p></div>
+        <div class="section-heading"><div><span class="section-kicker">What I work on</span><h2>Areas of Focus</h2></div><p>Practical work across the data workflow, from preparing datasets to communicating patterns.</p></div>
         <div class="services-grid">
-          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg></span><span><h3>Data Analysis</h3><p>Explore, clean, and analyze data to extract insights.</p></span></article>
-          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg></span><span><h3>Machine Learning</h3><p>Build and evaluate predictive models.</p></span></article>
-          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg></span><span><h3>Data Visualization</h3><p>Create clear charts, dashboards, and reports.</p></span></article>
-          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><h3>Data Preparation</h3><p>Clean, transform, and prepare data for analysis.</p></span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg></span><span><h3>Exploratory Analysis</h3><p>Inspect distributions, relationships, and data quality.</p></span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg></span><span><h3>Machine Learning</h3><p>Train and compare introductory classification models.</p></span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg></span><span><h3>Data Visualization</h3><p>Communicate findings through clear charts and visuals.</p></span></article>
+          <article class="service-card"><span class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><span><h3>Data Cleaning</h3><p>Handle missing values, duplicates, and inconsistent fields.</p></span></article>
         </div>
       </div>
     </section>
 
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-heading"><div><span class="section-kicker">Selected work</span><h2>Featured Projects</h2></div><p>A selection of my data analysis and data science projects, from exploratory analysis to predictive modeling.</p></div>
+        <div class="section-heading"><div><span class="section-kicker">Selected work</span><h2>Featured Projects</h2></div><p>Evidence from my notebooks and datasets, with measured results and honest notes about current limitations.</p></div>
         <div class="project-grid">
-          <article class="project-card">
-            <img class="project-image" src="assets/healthcare-project.svg" alt="Illustration representing healthcare analytics and heart health" width="640" height="300" loading="lazy">
-            <div class="project-body"><span class="project-label">Healthcare · Machine Learning</span><h3>Healthcare & Heart Disease Analysis</h3><p>Cleaned and explored heart-health indicators, developed classification workflows, and built a Streamlit demonstration app.</p><div class="tags"><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Streamlit</span></div><a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+          <article class="project-card project-card--featured">
+            <div class="project-body">
+              <span class="project-label">Healthcare · Data Analysis · Classification</span>
+              <h3>Healthcare & Heart Disease Analysis</h3>
+              <p>Analyzed the CDC-style Indicators of Heart Disease dataset, covering data cleaning, exploratory analysis, visualization, preprocessing, and classification experiments.</p>
+              <div class="project-results">
+                <div class="project-results-title">Key Results</div>
+                <div class="project-results-grid">
+                  <div class="result-item"><strong>445,132</strong><small>Raw records</small></div>
+                  <div class="result-item"><strong>40</strong><small>Source columns</small></div>
+                  <div class="result-item"><strong>273,614</strong><small>Rows retained after cleaning</small></div>
+                  <div class="result-item"><strong>17</strong><small>Saved visualizations</small></div>
+                  <div class="result-item"><strong>83.31%</strong><small>Baseline Logistic Regression accuracy</small></div>
+                  <div class="result-item"><strong>0.33</strong><small>Baseline positive-class F1</small></div>
+                </div>
+                <ul class="project-insights">
+                  <li>Explored heart-attack patterns across age categories and smoking status.</li>
+                  <li>Compared health, lifestyle, and state-level indicators through visual analysis.</li>
+                  <li>Class imbalance reduced positive-class F1 to 0.33 in the baseline model, motivating resampling experiments.</li>
+                </ul>
+                <p class="project-note">The baseline metrics come from the original imbalanced holdout split. Later synthetic-data experiments are not presented as final performance because they require a separate untouched test set. This is an educational analysis, not a clinical tool.</p>
+              </div>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span></div>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">Explore repository & notebooks ↗</a>
+            </div>
+            <div class="project-gallery" aria-label="Original healthcare project charts">
+              <figure><img src="assets/healthcare-cases-by-age.png" alt="Notebook chart showing heart attack cases by age category" width="1232" height="456" loading="lazy"><figcaption>Heart-attack cases by age category · Original notebook output</figcaption></figure>
+              <figure><img src="assets/healthcare-heart-attack-rate.png" alt="Notebook chart showing heart attack rate by smoker status" width="1232" height="456" loading="lazy"><figcaption>Heart-attack rate by smoking status · Original notebook output</figcaption></figure>
+            </div>
           </article>
+
           <article class="project-card">
-            <img class="project-image" src="assets/datapulse-project.svg" alt="Illustration of a data quality dashboard with charts" width="640" height="300" loading="lazy">
-            <div class="project-body"><span class="project-label">Data Quality · In Progress</span><h3>DataPulse</h3><p>A data-quality platform concept using synthetic datasets to explore completeness, uniqueness, validity, consistency, accuracy, and timeliness.</p><div class="tags"><span class="tag">Python</span><span class="tag">Data Quality</span><span class="tag">Analytics</span></div><a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+            <img class="project-image" src="assets/datapulse-project.svg" alt="Illustration of paired clean and dirty data quality benchmark files" width="640" height="300" loading="lazy">
+            <div class="project-body">
+              <span class="project-label">Data Quality · Synthetic Benchmark</span>
+              <h3>DataPulse Benchmark Suite</h3>
+              <p>Designed paired clean and dirty synthetic datasets to test data-quality rules across healthcare, finance, education, and e-commerce. This repository currently contains benchmark data and specifications, not a running analytics application.</p>
+              <div class="project-results">
+                <div class="project-results-title">Key Results</div>
+                <div class="project-results-grid">
+                  <div class="result-item"><strong>4</strong><small>Business domains</small></div>
+                  <div class="result-item"><strong>4,700</strong><small>Clean records</small></div>
+                  <div class="result-item"><strong>4,700</strong><small>Dirty records</small></div>
+                  <div class="result-item"><strong>6</strong><small>Quality dimensions</small></div>
+                </div>
+                <p class="project-note">Eight synthetic CSV files cover completeness, uniqueness, validity, consistency, accuracy, and timeliness scenarios.</p>
+              </div>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Synthetic Data</span><span class="tag">Data Quality</span></div>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer">Explore dataset specification ↗</a>
+            </div>
           </article>
+
           <article class="project-card">
-            <img class="project-image" src="assets/movies-project.svg" alt="Illustration representing movie analysis and film data" width="640" height="300" loading="lazy">
-            <div class="project-body"><span class="project-label">Exploratory Analysis</span><h3>IMDb Movies Analysis</h3><p>Explored movie data to investigate ratings, genres, and trends through data analysis and visualizations.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span></div><a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+            <img class="project-image" src="assets/movies-top-grossing.png" alt="Original notebook chart comparing the top ten grossing movies" width="1120" height="630" loading="lazy">
+            <div class="project-body">
+              <span class="project-label">Exploratory Data Analysis</span>
+              <h3>IMDb Movies Analysis</h3>
+              <p>Analyzed an IMDb dataset to explore movie ratings, gross collections, runtime, votes, genres, and director-level patterns.</p>
+              <div class="project-results">
+                <div class="project-results-title">Key Results</div>
+                <div class="project-results-grid">
+                  <div class="result-item"><strong>1,000</strong><small>Movie records</small></div>
+                  <div class="result-item"><strong>10</strong><small>Dataset columns</small></div>
+                  <div class="result-item"><strong>11</strong><small>Notebook chart outputs</small></div>
+                </div>
+                <p class="project-note">The notebook compares top-grossing titles, ratings, votes, runtime, and director-level totals.</p>
+              </div>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+            </div>
           </article>
+
           <article class="project-card">
-            <img class="project-image" src="assets/titanic-project.svg" alt="Illustration of an ocean liner at sea" width="640" height="300" loading="lazy">
-            <div class="project-body"><span class="project-label">Classification</span><h3>Titanic Survival Prediction</h3><p>Built a classification workflow to explore passenger survival using Logistic Regression and Decision Trees.</p><div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">ML</span></div><a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+            <img class="project-image" src="assets/motorcycle-top-prices.png" alt="Original notebook chart ranking the top twenty-five motorcycle prices" width="1180" height="630" loading="lazy">
+            <div class="project-body">
+              <span class="project-label">Web Scraping · Exploratory Analysis</span>
+              <h3>Motorcycle Listings Analysis</h3>
+              <p>Collected motorcycle listing details and explored prices, brands, engine specifications, power, weight, ratings, and review counts.</p>
+              <div class="project-results">
+                <div class="project-results-title">Key Results</div>
+                <div class="project-results-grid">
+                  <div class="result-item"><strong>173</strong><small>Parsed listings retained</small></div>
+                  <div class="result-item"><strong>7</strong><small>Dataset fields</small></div>
+                  <div class="result-item"><strong>10</strong><small>Notebook chart outputs</small></div>
+                </div>
+                <p class="project-note">The current notebook demonstrates scraping and EDA. Engine-capacity parsing still needs validation; no regression model result is claimed.</p>
+              </div>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Requests</span><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span></div>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+            </div>
           </article>
+
           <article class="project-card">
-            <img class="project-image" src="assets/motorcycle-project.svg" alt="Illustration of a motorcycle for price analysis" width="640" height="300" loading="lazy">
-            <div class="project-body"><span class="project-label">Regression · EDA</span><h3>Motorcycle Price Analysis</h3><p>Explored motorcycle listing data and analyzed how specifications such as engine size, mileage, and brand relate to price.</p><div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Regression</span></div><a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a></div>
+            <img class="project-image" src="assets/titanic-survival-by-class.png" alt="Original notebook chart comparing Titanic passenger survival rate by class" width="560" height="420" loading="lazy">
+            <div class="project-body">
+              <span class="project-label">Classification · Learning Project</span>
+              <h3>Titanic Survival Prediction</h3>
+              <p>Prepared passenger features and compared Decision Tree and Logistic Regression classifiers on the classic Titanic dataset.</p>
+              <div class="project-results">
+                <div class="project-results-title">Key Results</div>
+                <div class="project-results-grid">
+                  <div class="result-item"><strong>891</strong><small>Original passengers</small></div>
+                  <div class="result-item"><strong>84.27%</strong><small>Logistic Regression accuracy</small></div>
+                  <div class="result-item"><strong>0.81</strong><small>Survival-class F1 score</small></div>
+                </div>
+                <p class="project-note">Evaluation used a 178-passenger test split. The notebook also compares survival patterns by passenger class, sex, and embarkation port.</p>
+              </div>
+              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+            </div>
           </article>
         </div>
       </div>
@@ -359,10 +480,11 @@
           <article class="education-card"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/></svg></span><span><strong>B.Sc. Computer and Data Science</strong><small>Alexandria University · 2023–2027</small></span></article>
         </div>
         <div class="bottom-panel" id="certificates">
-          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="m8 13-1 9 5-3 5 3-1-9"/></svg></span>Certificates & Training</h2>
+          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="m8 13-1 9 5-3 5 3-1-9"/></svg></span>Certificates</h2>
           <article class="certificate-card"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span><span><strong>Sprints x Microsoft Summer Camp</strong><small>AI & Machine Learning · 2025 · <a href="assets/Sprints_Microsoft_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a></small></span></article>
           <article class="certificate-card"><span class="bottom-icon" style="font-weight:900;font-size:1.15rem">Q</span><span><strong>QWorld</strong><small>Quantum Computing Program · 2025 · <a href="assets/QWorld_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a></small></span></article>
-          <article class="certificate-card"><span class="bottom-icon">DEPI</span><span><strong>Digital Egypt Pioneers Initiative</strong><small>Data Science Training · 2025</small></span></article>
+          <div class="training-label">Additional Training</div>
+          <article class="certificate-card"><span class="bottom-icon">DEPI</span><span><strong>Digital Egypt Pioneers Initiative</strong><small>Data Science Training · 2025 · Training entry; certificate link not yet available</small></span></article>
         </div>
         <div class="bottom-panel" id="contact">
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact Me</h2>
