@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Validate HTML and local references
+      - name: Validate HTML, local references, and accessibility basics
         run: |
           python - <<'PY'
           from html.parser import HTMLParser
@@ -23,6 +23,7 @@ jobs:
                   super().__init__()
                   self.ids = set()
                   self.links = []
+                  self.images_without_alt = []
 
               def handle_starttag(self, tag, attrs):
                   values = dict(attrs)
@@ -32,6 +33,8 @@ jobs:
                       value = values.get(key, "")
                       if value:
                           self.links.append(value)
+                  if tag == "img" and "alt" not in values:
+                      self.images_without_alt.append(values.get("src", "(missing src)"))
 
           root = Path(".")
           html_path = root / "index.html"
@@ -40,14 +43,33 @@ jobs:
           errors = []
           for link in parser.links:
               parts = urlsplit(link)
-              if parts.scheme or parts.netloc or link.startswith(("#", "data:")):
+              if parts.scheme or parts.netloc or link.startswith(("data:", "mailto:", "tel:")):
                   if link.startswith("#") and link[1:] and link[1:] not in parser.ids:
+                      errors.append(f"Missing anchor: {link}")
+                  continue
+              if link.startswith("#"):
+                  if link[1:] and link[1:] not in parser.ids:
                       errors.append(f"Missing anchor: {link}")
                   continue
               target = (root / parts.path).resolve()
               if parts.path and not target.is_file():
                   errors.append(f"Missing local file: {link}")
+          if parser.images_without_alt:
+              errors.extend(f"Image missing alt text: {item}" for item in parser.images_without_alt)
           if errors:
-              raise SystemExit("\\n".join(errors))
-          print(f"HTML parsed; checked {len(parser.links)} local/remote references.")
+              raise SystemExit("\n".join(errors))
+          print(f"HTML parsed; checked {len(parser.links)} references and image alt text.")
           PY
+      - name: Validate inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          match = re.search(r"<script>([\s\S]*?)</script>", html)
+          if not match:
+              raise SystemExit("No inline script found")
+          Path("/tmp/portfolio-inline.js").write_text(match.group(1), encoding="utf-8")
+          PY
+          node --check /tmp/portfolio-inline.js
