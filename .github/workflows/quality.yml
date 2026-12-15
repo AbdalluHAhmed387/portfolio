@@ -57,7 +57,7 @@ jobs:
           if parser.images_without_alt:
               errors.extend(f"Image missing alt text: {item}" for item in parser.images_without_alt)
           if errors:
-              raise SystemExit("\\n".join(errors))
+              raise SystemExit("\n".join(errors))
           print(f"HTML parsed; checked {len(parser.links)} references and image alt text.")
           PY
       - name: Validate inline JavaScript syntax
@@ -67,7 +67,7 @@ jobs:
           from pathlib import Path
 
           html = Path("index.html").read_text(encoding="utf-8")
-          match = re.search(r"<script>([\\s\\S]*?)</script>", html)
+          match = re.search(r"<script>([\s\S]*?)</script>", html)
           if not match:
               raise SystemExit("No inline script found")
           Path("/tmp/portfolio-inline.js").write_text(match.group(1), encoding="utf-8")
