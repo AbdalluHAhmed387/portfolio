@@ -228,6 +228,10 @@
     .copy-status { min-height: 1.4em; margin: 10px 0 0; color: var(--success); font-size: .8rem; }
     .has-motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--motion-ease), transform .65s var(--motion-ease); transition-delay: calc(var(--reveal-index, 0) * 85ms); }
     .has-motion .reveal.is-visible { opacity: 1; transform: none; }
+    @media (hover: hover) {
+      .has-motion .project-card.reveal.is-visible:hover { transform: translateY(-5px); }
+      .has-motion .service-card.reveal.is-visible:hover { transform: translateY(-4px); }
+    }
     @media (max-width: 560px) {
       .has-motion .reveal { transform: translateY(14px); transition-duration: .5s; transition-delay: calc(var(--reveal-index, 0) * 55ms); }
       .contact-actions .button { flex: 1 1 100%; }
