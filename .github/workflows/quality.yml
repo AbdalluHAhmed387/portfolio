@@ -1,0 +1,21 @@
+name: Static site checks
+on:
+  push:
+    branches: [main, "codex/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse HTML
+        run: python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Check(HTMLParser): pass
+          Check().feed(Path("index.html").read_text(encoding="utf-8"))
+          print("HTML parsed")
+          PY
