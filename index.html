@@ -201,6 +201,38 @@
     .contact-card small { overflow-wrap: anywhere; }
     .footer { padding: 25px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
     .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    /* Lightweight motion and interaction polish */
+    :root { --motion-ease: cubic-bezier(.22, 1, .36, 1); }
+    .site-header { transition: background-color .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .site-header.is-scrolled { background: color-mix(in srgb, var(--bg) 94%, transparent); box-shadow: 0 8px 28px rgba(0,0,0,.12); }
+    .nav-links a { position: relative; padding-block: 8px; }
+    .nav-links a::after { content: ""; position: absolute; right: 0; bottom: 1px; left: 0; height: 2px; border-radius: 3px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); transform: scaleX(0); transform-origin: left; transition: transform .2s ease; }
+    .nav-links a:hover::after, .nav-links a.is-active::after { transform: scaleX(1); }
+    .nav-links a.is-active { color: var(--accent); }
+    .scroll-progress { position: fixed; z-index: 60; top: 0; left: 0; width: 100%; height: 3px; background: transparent; pointer-events: none; }
+    .scroll-progress span { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--accent-2), var(--accent), var(--accent-3)); box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent); }
+    .button { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background-color .2s ease; }
+    .button svg, .button .button-arrow { transition: transform .2s ease; }
+    .button:hover .button-arrow { transform: translateX(4px); }
+    .project-image { transition: transform .28s ease; }
+    @media (hover: hover) {
+      .project-card:hover .project-image { transform: scale(1.035); }
+      .service-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 12px 28px rgba(124, 77, 255, .12); }
+    }
+    .service-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+    .contact-intro { max-width: 690px; margin: 0 0 18px; color: var(--muted); }
+    .contact-opportunities { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; }
+    .contact-opportunities span { padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); font-size: .76rem; font-weight: 750; }
+    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .copy-status { min-height: 1.4em; margin: 10px 0 0; color: var(--success); font-size: .8rem; }
+    .has-motion .reveal { opacity: 0; transform: translateY(22px); transition: opacity .65s var(--motion-ease), transform .65s var(--motion-ease); transition-delay: calc(var(--reveal-index, 0) * 85ms); }
+    .has-motion .reveal.is-visible { opacity: 1; transform: none; }
+    @media (max-width: 560px) {
+      .has-motion .reveal { transform: translateY(14px); transition-duration: .5s; transition-delay: calc(var(--reveal-index, 0) * 55ms); }
+      .contact-actions .button { flex: 1 1 100%; }
+      .scroll-progress { height: 2px; }
+    }
     .back-top { color: var(--accent); font-weight: 750; }
     @media (max-width: 1120px) {
       .nav-links { gap: 13px; font-size: .82rem; }
@@ -254,10 +286,13 @@
     }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      .has-motion .reveal { opacity: 1 !important; transform: none !important; }
+      .scroll-progress { display: none; }
     }
   </style>
 </head>
 <body>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="container nav">
@@ -487,7 +522,17 @@
           <article class="certificate-card"><span class="bottom-icon">DEPI</span><span><strong>Digital Egypt Pioneers Initiative</strong><small>Data Science Training · 2025</small></span></article>
         </div>
         <div class="bottom-panel" id="contact">
-          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contact Me</h2>
+          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Let's Connect</h2>
+          <p class="contact-intro">I'm currently looking for Data Analyst internships and Junior Data Analyst opportunities in Alexandria or remote. If you have a role, project, or collaboration in mind, I'd be glad to hear from you.</p>
+          <div class="contact-opportunities" aria-label="Opportunities of interest">
+            <span>Data Analyst Internship</span><span>Junior Data Analyst</span><span>Remote Opportunities</span>
+          </div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:abdalluhahmedfathy@gmail.com">Send an email <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" download="AbdalluH-Ahmed-CV.pdf">Download CV</a>
+            <button class="button button-secondary" id="copy-email" type="button">Copy email</button>
+          </div>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
           <div class="contact-list">
             <a class="contact-card" href="mailto:abdalluhahmedfathy@gmail.com"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><span><strong>Email</strong><small>abdalluhahmedfathy@gmail.com</small></span></a>
             <a class="contact-card" href="https://www.linkedin.com/in/abdalluhahmed387/" target="_blank" rel="noopener noreferrer"><span class="bottom-icon" style="font-weight:900">in</span><span><strong>LinkedIn</strong><small>linkedin.com/in/abdalluhahmed387</small></span></a>
@@ -506,10 +551,14 @@
     const themeIcon = document.getElementById("theme-icon");
     const menuToggle = document.getElementById("menu-toggle");
     const nav = document.getElementById("primary-nav");
+    const header = document.querySelector(".site-header");
+    const progress = document.querySelector("#scroll-progress span");
+    const copyEmailButton = document.getElementById("copy-email");
+    const copyStatus = document.getElementById("copy-status");
+    const emailAddress = "abdalluhahmedfathy@gmail.com";
 
     let savedTheme = null;
     try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
-    const preferredTheme = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
     const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
     root.dataset.theme = initialTheme;
 
@@ -539,6 +588,75 @@
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", "Open navigation");
     }));
+    copyEmailButton.addEventListener("click", async () => {
+      try {
+        if (!navigator.clipboard || !window.isSecureContext) throw new Error("Clipboard API unavailable");
+        await navigator.clipboard.writeText(emailAddress);
+        copyStatus.textContent = "Email address copied to clipboard.";
+      } catch (_) {
+        copyStatus.textContent = "Copy is unavailable in this browser. Use the Send an email button instead.";
+      }
+    });
+
+    const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+    const navTargets = navLinks
+      .map((link) => ({ link, target: document.querySelector(link.getAttribute("href")) }))
+      .filter((item) => item.target);
+
+    if ("IntersectionObserver" in window) {
+      const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!motionPreference.matches) {
+        root.classList.add("has-motion");
+        const revealTargets = document.querySelectorAll(
+          ".hero-copy, .hero-art, .stats-bar, .section-heading, .intro-grid > div, .service-card, .project-card, .bottom-panel"
+        );
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+        revealTargets.forEach((element, index) => {
+          element.classList.add("reveal");
+          element.style.setProperty("--reveal-index", String(index % 4));
+          revealObserver.observe(element);
+        });
+      }
+      const navObserver = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (!visible) return;
+        navTargets.forEach(({ link, target }) => {
+          const active = target === visible.target;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+      }, { rootMargin: "-22% 0px -68% 0px", threshold: [0, 0.1, 0.25, 0.5] });
+      navTargets.forEach(({ target }) => navObserver.observe(target));
+    }
+
+    let scrollFrame = false;
+    function updateScrollUI() {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - window.innerHeight;
+      const amount = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progress.style.transform = `scaleX(${amount})`;
+      header.classList.toggle("is-scrolled", window.scrollY > 8);
+      scrollFrame = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = true;
+      window.requestAnimationFrame(updateScrollUI);
+    }, { passive: true });
+    window.addEventListener("resize", updateScrollUI, { passive: true });
+    updateScrollUI();
+
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
 </body>
