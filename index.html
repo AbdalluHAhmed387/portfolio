@@ -288,8 +288,8 @@ img,svg {max-width:100%}
 }
   
 body {font:15px/1.65 var(--mono)}
-body:after {content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);opacity:.35}
-html[data-theme="light"] body:after {display:none}
+.hero:after {content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);opacity:.25}
+html[data-theme="light"] .hero:after {display:none}
 .site-header {background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px)}
 .nav {min-height:74px;gap:16px}
 .brand {font-weight:700;font-size:1.05rem;letter-spacing:-.04em}
@@ -413,7 +413,7 @@ html[data-theme="light"] body:after {display:none}
  .section-heading h2 {font-size:2.8rem}
 }
 @media(prefers-reduced-motion:reduce) {
- body:after {opacity:.24}
+ .hero:after {opacity:.24}
 }
 </style>
 </head>
