@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark" data-style="retro">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,7 +23,20 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=VT323&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const root = document.documentElement;
+        const allowed = ["retro","aurora","swiss"];
+        const saved = localStorage.getItem("portfolio-style");
+        const style = allowed.includes(saved) ? saved : "retro";
+        const theme = localStorage.getItem("portfolio-theme-" + style) || (style === "retro" ? localStorage.getItem("portfolio-theme") : null);
+        root.dataset.style = style;
+        root.dataset.theme = theme === "dark" || theme === "light" ? theme : (style === "swiss" ? "light" : "dark");
+      } catch (_) {}
+    })();
+  </script>
   <style>
 /* Personal visual system: Signal / purple data terminal */
 :root {
@@ -415,6 +428,248 @@ html[data-theme="light"] .hero:after {display:none}
 @media(prefers-reduced-motion:reduce) {
  .hero:after {opacity:.24}
 }
+/* Three self-contained visual systems. All use the same semantic content. */
+.style-toggle {
+  display:none; align-items:center; justify-content:center; gap:7px;
+  min-height:42px; min-width:108px; padding:8px 11px; border:1px solid var(--line);
+  font:600 .72rem/1.15 var(--mono); color:var(--text); background:var(--surface);
+  cursor:pointer; white-space:nowrap; transition:color .2s,border-color .2s,background .2s;
+}
+.js-ready .style-toggle { display:inline-flex }
+.style-toggle svg {width:18px;height:18px;flex-shrink:0;color:var(--accent)}
+.style-toggle:hover {border-color:var(--accent);color:var(--accent)}
+.style-status {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.spotlight-visual {display:none;margin:12px 0 16px}
+.spotlight-visual img {display:block;width:100%;height:100%;object-fit:contain}
+.spotlight-visual[hidden] {display:none!important}
+@media(max-width:1180px) {
+  .nav-links {display:none;position:absolute;top:100%;left:22px;right:22px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);padding:17px;gap:7px;align-items:stretch;flex-direction:column}
+  .nav-links.open {display:flex}
+  .menu-toggle {display:grid}
+}
+@media(max-width:740px) {
+  .style-toggle {min-width:75px;padding:8px;gap:5px}
+  .style-prefix {display:none}
+  .style-toggle svg {width:16px;height:16px}
+  .nav-links {left:16px;right:16px}
+}
+@media(max-width:400px) {
+  .style-toggle {min-width:64px;font-size:.66rem}
+  .nav-actions {gap:5px}
+  .nav-actions .icon-button,.nav-actions .menu-toggle {width:36px;height:38px}
+  .style-toggle {min-height:38px}
+  .brand {gap:7px;min-width:0}
+  .brand>span:last-child {overflow:hidden;text-overflow:ellipsis;max-width:105px}
+}
+@media(max-width:340px) {
+  .brand>span:last-child {display:none}
+  .brand-mark {flex-shrink:0}
+}
+
+/* Aurora: oversized Inter typography, luminous violet / magenta / cyan mesh,
+   rounded glass surfaces and a real chart in the interactive spotlight. */
+html[data-style="aurora"] {
+  --bg:#100a24; --bg-soft:#1b0e3b; --surface:#1c1235; --surface-2:#2c1b51;
+  --text:#fff8ff; --muted:#e0d6f2; --muted-2:#c7b7e3; --line:rgba(231,209,255,.19);
+  --accent:#d9b9ff; --accent-2:#FF006E; --accent-ink:#1a0c35; --success:#00F0FF;
+  --shadow:0 24px 65px #08031655;
+  --mono:"Inter",Arial,system-ui,sans-serif; --display:"Inter",Arial,system-ui,sans-serif;
+}
+html[data-style="aurora"][data-theme="light"] {
+  --bg:#f6f1fe; --bg-soft:#ede4fb; --surface:#ffffffeb; --surface-2:#f0e6fb;
+  --text:#23123c; --muted:#4d3b65; --muted-2:#655179; --line:#cdb8e6;
+  --accent:#5D34D0; --accent-2:#c20056; --accent-ink:#fff; --success:#00727c;
+  --shadow:0 18px 46px #6039a51c;
+}
+html[data-style="aurora"] body {font:15.5px/1.65 var(--mono);background:radial-gradient(ellipse at 50% 12%,#5d34d024,transparent 45%),var(--bg)}
+html[data-style="aurora"] .site-header {border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent)}
+html[data-style="aurora"] .brand-mark {border-radius:13px;background:linear-gradient(135deg,#5D34D0,#FF006E);color:white;border:0;box-shadow:0 5px 16px #ff006e35}
+html[data-style="aurora"] .brand {font-size:1.06rem;letter-spacing:-.035em;font-weight:800}
+html[data-style="aurora"] .nav-links {text-transform:none;letter-spacing:-.01em;font-size:.8rem;font-weight:650}
+html[data-style="aurora"] .nav-links a.is-active::after {border-radius:9px}
+html[data-style="aurora"] .icon-button,html[data-style="aurora"] .menu-toggle,html[data-style="aurora"] .style-toggle {border-radius:999px;background:color-mix(in srgb,var(--surface) 84%,transparent)}
+html[data-style="aurora"] .button {border-radius:999px;font-weight:750;min-height:49px}
+html[data-style="aurora"] .button-primary {background:linear-gradient(110deg,#5D34D0,#aa42df 70%,#e53d99);border:0;color:white;box-shadow:0 10px 28px #6e35ce66}
+html[data-style="aurora"] .button-primary:hover {transform:translateY(-3px);box-shadow:0 15px 34px #ff006e45}
+html[data-style="aurora"] .button-secondary {background:color-mix(in srgb,var(--surface) 85%,transparent)}
+html[data-style="aurora"] .hero {
+  padding:77px 0 74px;
+  background:radial-gradient(ellipse at 14% 15%,#5D34D0a0 0,transparent 45%),
+    radial-gradient(ellipse at 85% 26%,#FF006E81 0,transparent 43%),
+    radial-gradient(ellipse at 76% 90%,#00F0FF3e 0,transparent 39%),
+    linear-gradient(145deg,#241249,#130b31 68%,#140827);
+  color:#fff;
+}
+html[data-style="aurora"][data-theme="light"] .hero {
+  background:radial-gradient(ellipse at 10% 0,#b6a2ff 0,transparent 52%),radial-gradient(ellipse at 90% 20%,#ffb7d8 0,transparent 46%),radial-gradient(ellipse at 85% 90%,#c4fcff 0,transparent 42%),#f6f1fe;
+  color:var(--text)
+}
+html[data-style="aurora"] .hero:before,html[data-style="aurora"] .hero:after {display:none}
+html[data-style="aurora"] .hero-grid {grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(30px,5vw,70px)}
+html[data-style="aurora"] .hero-badge {display:inline-flex;border:1px solid #ffffff40;padding:7px 13px;border-radius:999px;color:#fff;background:#ffffff13;font-size:.77rem;font-weight:650}
+html[data-style="aurora"][data-theme="light"] .hero-badge {color:var(--text);border-color:#8263c542;background:#ffffff90}
+html[data-style="aurora"] .hero-badge:before {border-radius:50%;background:#00F0FF;box-shadow:0 0 14px #00F0FF}
+html[data-style="aurora"] .hero h1 {font-family:var(--display);font-size:clamp(3.8rem,7.7vw,7rem);font-weight:850;letter-spacing:-.09em;text-transform:none;text-shadow:0 0 24px #ff006e28;line-height:1;margin:20px 0}
+html[data-style="aurora"] .hero h1 span {background:linear-gradient(100deg,#dfbfff,#ff9cda 53%,#75f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+html[data-style="aurora"][data-theme="light"] .hero h1 span {background:linear-gradient(100deg,#5D34D0,#a00068 65%,#00656c);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-style="aurora"] .hero-role {font-family:var(--mono);font-size:clamp(1.05rem,1.7vw,1.35rem);font-weight:750;letter-spacing:-.03em;line-height:1.4}
+html[data-style="aurora"] .hero-description {font-size:1rem;color:var(--muted);line-height:1.7}
+html[data-style="aurora"] .hero-art {border:1px solid #e5c6ff45;border-radius:28px;padding:20px;background:linear-gradient(150deg,#251840dd,#1b1233c9 65%);box-shadow:0 32px 75px #0500127a,0 0 48px #ff006e26;backdrop-filter:blur(20px);color:var(--text)}
+html[data-style="aurora"][data-theme="light"] .hero-art {background:#fffffff0;border-color:#e5d3ff;box-shadow:var(--shadow)}
+html[data-style="aurora"] .hero-socials .social-icon {border-radius:50%;background:color-mix(in srgb,var(--surface) 80%,transparent)}
+html[data-style="aurora"] .terminal-header {font-size:.8rem;font-weight:700}
+html[data-style="aurora"] .terminal-header i {border-radius:50%;background:#00F0FF;box-shadow:0 0 9px #00F0FF}
+html[data-style="aurora"] .terminal-header span:last-child {font-size:.75rem}
+html[data-style="aurora"] .spotlight-choices {gap:5px}
+html[data-style="aurora"] .spotlight-choice {border-radius:999px;background:var(--surface-2);border:1px solid transparent;font-size:.68rem;font-weight:650}
+html[data-style="aurora"] .spotlight-choice[aria-pressed="true"] {color:var(--text);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 20%,var(--surface2,var(--surface)));box-shadow:0 0 12px #c79dff25}
+html[data-style="aurora"] .terminal-body {padding:15px 2px 2px}
+html[data-style="aurora"] #spotlight-title {font-size:1.06rem;font-weight:800;line-height:1.35}
+html[data-style="aurora"] .matrix {display:none}
+html[data-style="aurora"] .spotlight-visual {display:block;height:175px;border-radius:15px;overflow:hidden;background:#fff;box-shadow:0 10px 28px #0a061c28}
+html[data-style="aurora"] .spotlight-visual img {padding:5px}
+html[data-style="aurora"] .term-caption {font-size:.8rem}
+html[data-style="aurora"] .term-number {font:850 clamp(2.5rem,5vw,4rem)/1.05 var(--display);letter-spacing:-.065em;color:var(--accent);text-shadow:0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);margin:8px 0}
+html[data-style="aurora"] .term-sub,html[data-style="aurora"] .term-metric div:first-child {font-size:.79rem}
+html[data-style="aurora"] .term-bar {height:8px;border-radius:999px}
+html[data-style="aurora"] .term-bar i {border-radius:999px;background:linear-gradient(90deg,#5D34D0,#FF006E,#00F0FF)}
+html[data-style="aurora"] .term-footer {font-size:.73rem}
+html[data-style="aurora"] .term-footer a {text-decoration:none}
+html[data-style="aurora"] .tech-strip {background:var(--bg-soft);border-color:var(--line)}
+html[data-style="aurora"] .tech-group,html[data-style="aurora"] .tech-label {font-weight:700;letter-spacing:-.01em}
+html[data-style="aurora"] .motion-toggle {border-radius:999px}
+html[data-style="aurora"] .section-heading h2,html[data-style="aurora"] .subheading {font-family:var(--display);font-weight:850;letter-spacing:-.06em;line-height:1.05;text-shadow:none}
+html[data-style="aurora"] .section-heading h2 {font-size:clamp(2.55rem,4.8vw,3.9rem)}
+html[data-style="aurora"] .subheading {font-size:clamp(1.6rem,3vw,2.35rem)}
+html[data-style="aurora"] .filter-button {border-radius:999px;font-weight:650}
+html[data-style="aurora"] .filter-button[aria-pressed="true"] {background:linear-gradient(105deg,#5D34D0,#9e45d9);border-color:transparent;color:white}
+html[data-style="aurora"] .project-grid {gap:20px}
+html[data-style="aurora"] .project-card {border-radius:24px;background:linear-gradient(160deg,var(--surface-2),var(--surface) 55%);box-shadow:var(--shadow)}
+html[data-style="aurora"] .project-card--featured {grid-template-columns:minmax(0,.97fr) minmax(0,1.03fr)}
+html[data-style="aurora"] .project-card--featured h3,html[data-style="aurora"] .project-card h3 {font-family:var(--display);font-size:1.55rem;font-weight:800;line-height:1.15;letter-spacing:-.04em}
+html[data-style="aurora"] .project-card--featured h3 {font-size:clamp(1.7rem,3.2vw,2.5rem)}
+html[data-style="aurora"] .project-card p,html[data-style="aurora"] .about-copy {font-size:.91rem}
+html[data-style="aurora"] .project-label,html[data-style="aurora"] .tag,html[data-style="aurora"] .meta-pill {border-radius:999px}
+html[data-style="aurora"] .project-results {border-radius:16px}
+html[data-style="aurora"] .project-gallery {border-left:0;background:color-mix(in srgb,var(--surface-2) 70%,transparent)}
+html[data-style="aurora"] .project-gallery figure {border-radius:13px}
+html[data-style="aurora"] .result-item strong {font-family:var(--display);font-weight:800;font-size:1.38rem;letter-spacing:-.045em}
+html[data-style="aurora"] .skill-card,html[data-style="aurora"] .service-card,html[data-style="aurora"] .education-card,html[data-style="aurora"] .certificate-card,html[data-style="aurora"] .contact-card {border-radius:20px}
+html[data-style="aurora"] .service-icon,html[data-style="aurora"] .bottom-icon {border-radius:13px}
+html[data-style="aurora"] .bottom-panel:last-child {border-radius:24px;box-shadow:var(--shadow);border-color:var(--line)}
+html[data-style="aurora"] .footer {font-size:.8rem}
+@media(max-width:740px) {
+  html[data-style="aurora"] .hero {padding:42px 0 34px}
+  html[data-style="aurora"] .hero-grid {grid-template-columns:1fr;gap:28px}
+  html[data-style="aurora"] .hero h1 {font-size:clamp(3.3rem,12vw,5.8rem);letter-spacing:-.075em}
+  html[data-style="aurora"] .hero-art {padding:15px;border-radius:22px}
+  html[data-style="aurora"] .spotlight-visual {height:148px}
+  html[data-style="aurora"] .spotlight-choice {font-size:.58rem}
+  html[data-style="aurora"] .project-card--featured {grid-template-columns:1fr}
+  html[data-style="aurora"] .project-gallery {border-top:1px solid var(--line)}
+  html[data-style="aurora"] .section-heading h2 {font-size:2.6rem}
+}
+
+/* Swiss editorial: one sans family, white / neutral surfaces, Klein blue,
+   asymmetrical typography and visible hairline grid. No decorative effects. */
+html[data-style="swiss"] {
+  --bg:#FFFFFF; --bg-soft:#F7F7F8; --surface:#FFFFFF; --surface-2:#F7F7F8;
+  --text:#121212; --muted:#414141; --muted-2:#555; --line:#d4d4d7;
+  --accent:#002FA7; --accent-2:#002FA7; --accent-ink:#fff; --success:#002FA7;
+  --shadow:none; --mono:"Helvetica Neue",Helvetica,Arial,sans-serif; --display:var(--mono);
+}
+html[data-style="swiss"][data-theme="dark"] {
+  --bg:#101012; --bg-soft:#171719; --surface:#18181a; --surface-2:#212123;
+  --text:#fff; --muted:#d7d7dc; --muted-2:#b5b5bd; --line:#3c3c41;
+  --accent:#9bb0ff; --accent-2:#9bb0ff; --accent-ink:#101012; --success:#9bb0ff;
+}
+html[data-style="swiss"] body {font:16px/1.6 var(--mono);background:var(--bg)}
+html[data-style="swiss"] .site-header {backdrop-filter:none;background:var(--bg);border-bottom:1px solid var(--text);box-shadow:none}
+html[data-style="swiss"] .brand-mark {background:var(--accent);color:var(--accent-ink);border:0;box-shadow:none}
+html[data-style="swiss"] .brand {font-weight:800;letter-spacing:-.04em;font-size:1.06rem}
+html[data-style="swiss"] .nav-links {font-size:.79rem;font-weight:600;text-transform:none;color:var(--text)}
+html[data-style="swiss"] .nav-links a.is-active::after {height:1px}
+html[data-style="swiss"] .style-toggle,html[data-style="swiss"] .icon-button,html[data-style="swiss"] .menu-toggle {background:var(--bg);border-radius:0;border:1px solid var(--line)}
+html[data-style="swiss"] .button {min-height:48px;font-weight:750;border-radius:0}
+html[data-style="swiss"] .button-primary {background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:none}
+html[data-style="swiss"] .button-primary:hover {box-shadow:none;transform:none;filter:brightness(.9)}
+html[data-style="swiss"] .hero {padding:60px 0 54px;background:var(--bg);color:var(--text)}
+html[data-style="swiss"] .hero:before,html[data-style="swiss"] .hero:after {display:none}
+html[data-style="swiss"] .hero-grid {grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:42px;align-items:stretch}
+html[data-style="swiss"] .hero-copy {padding:26px 26px 20px 0;border-right:1px solid var(--line);border-top:1px solid var(--text)}
+html[data-style="swiss"] .hero-badge {color:var(--accent);font-size:.83rem;font-weight:600}
+html[data-style="swiss"] .hero-badge:before {background:var(--accent);box-shadow:none;width:9px;height:9px}
+html[data-style="swiss"] .hero h1 {font-family:var(--display);font-size:clamp(3.6rem,7.35vw,6.8rem);font-weight:800;line-height:.95;letter-spacing:-.085em;text-transform:none;text-shadow:none;overflow-wrap:normal;margin:26px 0 24px;color:var(--text)}
+html[data-style="swiss"] .hero h1 span {color:var(--accent);text-shadow:none}
+html[data-style="swiss"] .hero-role {font-size:clamp(1.08rem,1.8vw,1.38rem);line-height:1.35;font-weight:700;letter-spacing:-.035em}
+html[data-style="swiss"] .hero-description {color:var(--muted);font-size:1rem;line-height:1.65}
+html[data-style="swiss"] .hero-socials .social-icon {border:1px solid var(--line);background:var(--surface);color:var(--text)}
+html[data-style="swiss"] .hero-art {border:0;border-top:1px solid var(--text);border-bottom:1px solid var(--line);padding:12px 0 14px;background:var(--bg);box-shadow:none;align-self:stretch}
+html[data-style="swiss"] .terminal-header {font-size:.82rem;font-weight:600;text-transform:none;color:var(--text);border-bottom:1px solid var(--line)}
+html[data-style="swiss"] .terminal-header i {display:none}
+html[data-style="swiss"] .terminal-header span:last-child {font-size:.76rem}
+html[data-style="swiss"] .spotlight-choices {display:none;gap:3px;margin:9px 0 0;border-bottom:1px solid var(--line)}
+html[data-style="swiss"].js-ready .spotlight-choices {display:grid}
+html[data-style="swiss"] .spotlight-choice {border:0;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:36px;background:transparent;font-size:.74rem;color:var(--muted);padding:8px 3px}
+html[data-style="swiss"] .spotlight-choice[aria-pressed="true"] {background:transparent;color:var(--accent);border-bottom-color:var(--accent);box-shadow:none;font-weight:800}
+html[data-style="swiss"] .terminal-body {padding:15px 0 0}
+html[data-style="swiss"] #spotlight-title {font-size:1.14rem;font-weight:750;letter-spacing:-.02em}
+html[data-style="swiss"] .matrix {display:none}
+html[data-style="swiss"] .spotlight-visual {display:block;height:174px;border:1px solid var(--line);background:#fff;overflow:hidden}
+html[data-style="swiss"] .spotlight-visual img {padding:5px}
+html[data-style="swiss"] .term-caption {font-size:.8rem;color:var(--muted)}
+html[data-style="swiss"] .term-number {font:800 clamp(2.8rem,5.1vw,4.5rem)/1 var(--display);letter-spacing:-.085em;color:var(--accent);text-shadow:none;margin:7px 0 11px}
+html[data-style="swiss"] .term-sub {font-size:.82rem}
+html[data-style="swiss"] .term-bar {background:var(--surface-2)}
+html[data-style="swiss"] .term-bar i {background:var(--accent)}
+html[data-style="swiss"] .term-footer {font-size:.77rem}
+html[data-style="swiss"] .term-footer a {font-weight:750}
+html[data-style="swiss"] .tech-strip {background:var(--surface-2);border-block:1px solid var(--line)}
+html[data-style="swiss"] .tech-group,html[data-style="swiss"] .tech-label {font-size:.81rem;text-transform:none;letter-spacing:0;font-weight:650}
+html[data-style="swiss"] .tech-group span:before {color:var(--accent)}
+html[data-style="swiss"] .section {padding:64px 0}
+html[data-style="swiss"] .section-heading {border-bottom:1px solid var(--text);padding-bottom:18px}
+html[data-style="swiss"] .section-heading h2,html[data-style="swiss"] .subheading {font-family:var(--display);font-weight:800;letter-spacing:-.065em;line-height:1.03;text-shadow:none}
+html[data-style="swiss"] .section-heading h2 {font-size:clamp(2.4rem,5vw,4rem)}
+html[data-style="swiss"] .subheading {font-size:clamp(1.6rem,3.2vw,2.3rem)}
+html[data-style="swiss"] .section-heading p {font-size:.94rem}
+html[data-style="swiss"] .filter-button {border:1px solid var(--line);font-weight:650;background:var(--bg);border-radius:0}
+html[data-style="swiss"] .filter-button[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}
+html[data-style="swiss"] .project-grid {gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+html[data-style="swiss"] .project-card {background:var(--bg);box-shadow:none;border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);border-radius:0}
+html[data-style="swiss"] .project-card:hover {box-shadow:none;transform:none;background:var(--surface-2)}
+html[data-style="swiss"] .project-card h3,html[data-style="swiss"] .project-card--featured h3 {font:750 1.5rem/1.2 var(--display);letter-spacing:-.045em}
+html[data-style="swiss"] .project-card--featured h3 {font-size:clamp(1.8rem,3.2vw,2.4rem)}
+html[data-style="swiss"] .project-card p,html[data-style="swiss"] .about-copy {font-size:.94rem;line-height:1.6}
+html[data-style="swiss"] .project-label {border:0;border-left:3px solid var(--accent);padding:3px 8px;color:var(--accent);background:transparent;font-weight:750}
+html[data-style="swiss"] .project-results {border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-2)}
+html[data-style="swiss"] .result-item strong {font-family:var(--display);font-size:1.4rem;font-weight:800;letter-spacing:-.06em}
+html[data-style="swiss"] .result-item small {font-size:.75rem}
+html[data-style="swiss"] .project-gallery {background:var(--surface-2)}
+html[data-style="swiss"] .project-gallery figcaption {background:var(--bg)}
+html[data-style="swiss"] .tag,html[data-style="swiss"] .meta-pill {background:var(--bg);font-weight:600}
+html[data-style="swiss"] .skill-card,html[data-style="swiss"] .service-card,html[data-style="swiss"] .education-card,html[data-style="swiss"] .certificate-card,html[data-style="swiss"] .contact-card {background:var(--bg);border-radius:0}
+html[data-style="swiss"] .skill-card:hover,html[data-style="swiss"] .service-card:hover {transform:none}
+html[data-style="swiss"] .service-icon,html[data-style="swiss"] .bottom-icon {background:var(--surface-2)}
+html[data-style="swiss"] .bottom-panel:last-child {box-shadow:none;border-color:var(--line);background:var(--bg)}
+html[data-style="swiss"] .footer {font-size:.83rem}
+@media(max-width:740px) {
+  html[data-style="swiss"] .hero {padding:34px 0 24px}
+  html[data-style="swiss"] .hero-grid {grid-template-columns:1fr;gap:25px}
+  html[data-style="swiss"] .hero-copy {padding:17px 0 4px;border-right:0}
+  html[data-style="swiss"] .hero h1 {font-size:clamp(3.2rem,12vw,5.8rem);letter-spacing:-.075em}
+  html[data-style="swiss"] .spotlight-visual {height:150px}
+  html[data-style="swiss"] .spotlight-choice {font-size:.67rem}
+  html[data-style="swiss"] .section {padding:42px 0}
+  html[data-style="swiss"] .section-heading h2 {font-size:2.6rem}
+  html[data-style="swiss"] .section-heading {padding-bottom:13px}
+}
+@media(max-width:375px) {
+  html[data-style="aurora"] .hero h1,html[data-style="swiss"] .hero h1 {font-size:3.1rem}
+  html[data-style="aurora"] .hero-role,html[data-style="swiss"] .hero-role {font-size:1rem}
+  html[data-style="aurora"] .brand,html[data-style="swiss"] .brand {font-size:.85rem}
+}
+
 </style>
 </head>
 <body>
@@ -430,6 +685,11 @@ html[data-theme="light"] .hero:after {display:none}
         <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
+        <button class="style-toggle" id="style-toggle" type="button" aria-label="Change style. Current style: Retro CRT. Next style: Aurora" title="Change style: Retro CRT → Aurora">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v7M13.5 17.5h7"/></svg>
+          <span class="style-prefix">Style:</span><span id="style-label">Retro</span>
+        </button>
+        <span class="style-status" id="style-status" role="status" aria-live="polite"></span>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
@@ -477,6 +737,7 @@ html[data-theme="light"] .hero:after {display:none}
           <div class="terminal-body" aria-live="polite">
             <p id="spotlight-title">Healthcare &amp; Heart Disease Analysis</p>
             <div class="matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:2"></span><span class="data-cell" style="--i:3"></span><span class="data-cell" style="--i:4"></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="ai-cell" style="--i:14"></span><span class="ai-cell" style="--i:15"></span><span class="ai-cell" style="--i:16"></span><span class="ai-cell" style="--i:17"></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span class="ai-cell" style="--i:22"></span><span class="ai-cell" style="--i:23"></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:3"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="data-cell" style="--i:4"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span class="data-cell" style="--i:11"></span><span class="data-cell" style="--i:12"></span><span class="data-cell" style="--i:13"></span><span class="data-cell" style="--i:14"></span><span class="data-cell" style="--i:15"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:19"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:23"></span><span class="ai-cell" style="--i:24"></span><span class="ai-cell" style="--i:25"></span><span class="ai-cell" style="--i:26"></span><span class="ai-cell" style="--i:27"></span><span></span><span></span><span></span><span class="data-cell" style="--i:6"></span><span></span><span></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span class="data-cell" style="--i:12"></span><span></span><span></span><span></span><span class="data-cell" style="--i:16"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:20"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:24"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:0"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span></span><span></span><span class="data-cell" style="--i:11"></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="data-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:1"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="data-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div class="spotlight-visual"><img id="spotlight-image" src="assets/healthcare-cases-by-age.png" alt="Original notebook chart: heart attack cases by age category" width="1232" height="456" decoding="async"></div>
             <p class="term-caption" id="spotlight-metric">Raw healthcare records</p>
             <p class="term-number" id="spotlight-value">445,132</p>
             <p class="term-sub" id="spotlight-sub">40 source columns · 17 visualizations</p>
@@ -704,11 +965,11 @@ html[data-theme="light"] .hero:after {display:none}
     const root = document.documentElement;
     root.classList.add("js-ready");
     const spotlightData = [
-      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project"},
-      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse"},
-      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies"},
-      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle"},
-      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic"}
+      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project",art:"assets/healthcare-cases-by-age.png",alt:"Original notebook chart: heart attack cases by age category"},
+      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse",art:"assets/datapulse-project.svg",alt:"Illustration of paired clean and dirty synthetic datasets"},
+      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies",art:"assets/movies-top-grossing.png",alt:"Original notebook chart: top ten grossing movies"},
+      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle",art:"assets/motorcycle-top-prices.png",alt:"Original notebook chart: top twenty-five motorcycle prices"},
+      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic",art:"assets/titanic-survival-by-class.png",alt:"Original notebook chart: passenger survival rate by class"}
     ];
     const glyphs = {
       D:["11110","10001","10001","10001","10001","10001","11110"],
@@ -740,6 +1001,10 @@ html[data-theme="light"] .hero:after {display:none}
       setText("spotlight-detail-value",p.detailValue);
       setText("spotlight-note",p.note);
       document.getElementById("spotlight-link").href="https://github.com/AbdalluHAhmed387/"+p.repo;
+      const spotlightImage = document.getElementById("spotlight-image");
+      const matchingArt = [...document.querySelectorAll(".project-card img")].find(img => img.getAttribute("src") === p.art || img.src.endsWith("/"+p.art));
+      spotlightImage.src = matchingArt ? matchingArt.src : p.art;
+      spotlightImage.alt = p.alt;
       const bar = document.getElementById("spotlight-bar");
       bar.hidden = p.bar === null;
       bar.setAttribute("aria-label",p.barLabel || "");
@@ -796,13 +1061,53 @@ html[data-theme="light"] .hero:after {display:none}
     const copyStatus = document.getElementById("copy-status");
     const emailAddress = "abdalluhahmedfathy@gmail.com";
 
-    let savedTheme = null;
-    try { savedTheme = localStorage.getItem("portfolio-theme"); } catch (_) {}
-    const initialTheme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
-    root.dataset.theme = initialTheme;
+    const styles = [
+      {id:"retro",label:"Retro",name:"Retro CRT",defaultTheme:"dark"},
+      {id:"aurora",label:"Aurora",name:"Aurora",defaultTheme:"dark"},
+      {id:"swiss",label:"Swiss",name:"Swiss Editorial",defaultTheme:"light"}
+    ];
+    const styleToggle = document.getElementById("style-toggle");
+    const styleLabel = document.getElementById("style-label");
+    const styleStatus = document.getElementById("style-status");
+    const styleThemes = Object.create(null);
+    const storageRead = key => {try {return localStorage.getItem(key);} catch (_) {return null;}};
+    const storageWrite = (key,value) => {try {localStorage.setItem(key,value);} catch (_) {}};
+    const styleFor = id => styles.find(item => item.id === id) || styles[0];
+    function savedThemeFor(style) {
+      const pref = styleThemes[style.id] || storageRead("portfolio-theme-" + style.id) ||
+        (style.id === "retro" ? storageRead("portfolio-theme") : null);
+      return pref === "dark" || pref === "light" ? pref : style.defaultTheme;
+    }
+    const initialStyle = styleFor(storageRead("portfolio-style") || root.dataset.style);
+    root.dataset.style = initialStyle.id;
+    root.dataset.theme = savedThemeFor(initialStyle);
+    function updateStyleControl(announce=false) {
+      const current = styleFor(root.dataset.style);
+      const next = styles[(styles.indexOf(current)+1)%styles.length];
+      styleLabel.textContent = current.label;
+      styleToggle.setAttribute("aria-label","Change style. Current style: "+current.name+". Next style: "+next.name);
+      styleToggle.title = "Change style: "+current.name+" to "+next.name;
+      if (announce) styleStatus.textContent = current.name+" style selected.";
+    }
+    function applyStyle(style) {
+      styleThemes[root.dataset.style] = root.dataset.theme;
+      root.dataset.style = style.id;
+      root.dataset.theme = savedThemeFor(style);
+      storageWrite("portfolio-style",style.id);
+      updateStyleControl(true);
+      updateThemeControl();
+      window.requestAnimationFrame(updateScrollUI);
+    }
+    styleToggle.addEventListener("click", () => {
+      const current = styleFor(root.dataset.style);
+      applyStyle(styles[(styles.indexOf(current)+1)%styles.length]);
+    });
+    updateStyleControl();
 
     function updateThemeControl() {
       const isLight = root.dataset.theme === "light";
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) themeMeta.content = getComputedStyle(root).getPropertyValue("--bg").trim();
       themeToggle.setAttribute("aria-pressed", String(isLight));
       themeToggle.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
       themeIcon.innerHTML = isLight
@@ -812,7 +1117,8 @@ html[data-theme="light"] .hero:after {display:none}
     updateThemeControl();
     themeToggle.addEventListener("click", () => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      try { localStorage.setItem("portfolio-theme", root.dataset.theme); } catch (_) {}
+      styleThemes[root.dataset.style] = root.dataset.theme;
+      storageWrite("portfolio-theme-"+root.dataset.style,root.dataset.theme);
       updateThemeControl();
     });
 
