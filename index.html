@@ -939,6 +939,19 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
   .project-highlights .result-item small {font-size:.68rem}
 }
 
+
+/* Keep values, including percentages, intact in narrow metric columns. */
+@media (max-width:520px) {
+  html[data-style] .project-highlights .result-item strong {
+    font-size:clamp(.94rem,4vw,1.2rem);line-height:1.25;letter-spacing:-.045em;
+    white-space:nowrap;overflow-wrap:normal;
+  }
+  html[data-style] .project-highlights .result-item small {font-size:.7rem;overflow-wrap:normal;word-break:normal}
+}
+@media (max-width:355px) {
+  html[data-style] .project-highlights .result-item small {font-size:.68rem}
+}
+
 </style>
 </head>
 <body>
@@ -1047,7 +1060,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
               <span class="project-label">Healthcare · Data Analysis · Classification</span>
               <h3>Healthcare &amp; Heart Disease Analysis</h3>
               <p class="project-summary">Analyzed the CDC-style Indicators of Heart Disease dataset, including cleaning, exploratory analysis, visualization, and classification experiments.</p>
-              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>445,132</strong><small>Raw records</small></div><div class="result-item"><strong>273,614</strong><small>Cleaned records</small></div><div class="result-item"><strong>17</strong><small>Visualizations</small></div></div>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>445,132</strong><small>Raw records</small></div><div class="result-item"><strong>273,614</strong><small>Cleaned records</small></div><div class="result-item"><strong>17</strong><small>Visuals</small></div></div>
               <details class="project-details">
                 <summary>Project details</summary>
                 <div class="project-details-content"><div class="project-results-grid"><div class="result-item"><strong>40</strong><small>Source columns</small></div><div class="result-item"><strong>83.31%</strong><small>Baseline Logistic Regression accuracy</small></div><div class="result-item"><strong>0.33</strong><small>Baseline positive-class F1</small></div></div><ul class="project-insights"><li>Explored heart-attack patterns across age categories and smoking status.</li><li>Compared health, lifestyle, and state-level indicators through visual analysis.</li><li>Class imbalance reduced positive-class F1 to 0.33 in the baseline model, motivating resampling experiments.</li></ul><p class="project-note">Baseline metrics come from the original imbalanced holdout split. Later synthetic-data experiments are not presented as final performance because they require a separate untouched test set. This is an educational analysis, not a clinical tool.</p></div>
