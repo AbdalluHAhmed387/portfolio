@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100a24">
+  <meta name="theme-color" content="#0A0014">
   <meta name="description" content="AbdalluH Ahmed — Junior Data Analyst and aspiring Data Scientist. Explore projects in Python, data analysis, machine learning, and visualization.">
   <meta name="author" content="AbdalluH Ahmed">
   <meta property="og:type" content="website">
@@ -21,25 +21,30 @@
   <meta name="twitter:image" content="https://abdalluhahmed387.github.io/portfolio/assets/og-cover.svg">
   <title>AbdalluH Ahmed | Data Analyst Portfolio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=VT323&display=swap" rel="stylesheet">
   <style>
 /* Personal visual system: Signal / purple data terminal */
 :root {
-  color-scheme:dark;
-  --bg:#100a24; --bg-soft:#130e24; --surface:#19122b; --surface-2:#211833;
-  --text:#f8f5ff; --muted:#c4bbd6; --muted-2:#a99cbe; --line:#3c2e53;
-  --accent:#c6a0ff; --accent-2:#986aff; --accent-ink:#160b29; --success:#d7ff78;
-  --shadow:0 15px 40px #05020e55; --max:1230px;
-  --mono: "Courier New", ui-monospace, SFMono-Regular, monospace;
+  color-scheme:dark; --max:1230px;
+  --bg:#0A0014; --bg-soft:#10041e; --surface:#140820; --surface-2:#21102e;
+  --text:#faf4ff; --muted:#d4c5e1; --muted-2:#bca8cd; --line:#4c275b;
+  --accent:#00FFFF; --accent-2:#FF006E; --accent-ink:#0A0014; --success:#FF4999;
+  --shadow:0 0 32px #ff006e16;
+  --mono:"IBM Plex Mono","Courier New",ui-monospace,monospace;
+  --display:"VT323","IBM Plex Mono","Courier New",monospace;
 }
 html[data-theme="light"] {
-  color-scheme:light; --bg:#f2ecfa; --bg-soft:#eae1f5; --surface:#fbf7ff;
-  --surface-2:#e7dcf4; --text:#201437; --muted:#514365; --muted-2:#625278;
-  --line:#c5b4d8; --accent:#6534c1; --accent-2:#7953cf; --accent-ink:#fff;
-  --success:#3f6900; --shadow:0 15px 40px #38284b14;
+  color-scheme:light;
+  --bg:#f4f2f8; --bg-soft:#e9e3f0; --surface:#fff; --surface-2:#f0e9f6;
+  --text:#1c1230; --muted:#50435f; --muted-2:#655474; --line:#d0c1df;
+  --accent:#00656c; --accent-2:#b6004d; --accent-ink:#fff; --success:#a60047;
+  --shadow:0 0 24px #4c275b15;
 }
 * {box-sizing:border-box}
 html {scroll-behavior:smooth;scroll-padding-top:102px}
-body {margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body {margin:0;background:var(--bg);color:var(--text);font:15px/1.65 var(--mono)}
 button {font:inherit}
 button,a {-webkit-tap-highlight-color:transparent}
 button:focus-visible,a:focus-visible {outline:2px solid var(--success);outline-offset:4px}
@@ -124,7 +129,8 @@ img,svg {max-width:100%}
 .tech-group span {white-space:nowrap}
 .tech-group span::before {content:"+";color:var(--success);margin-right:8px}
 @keyframes ticker {to{transform:translateX(-50%)}}
-.motion-toggle {flex-shrink:0;padding:6px 9px;color:var(--muted);background:transparent;border:1px solid var(--line);font:700 .7rem var(--mono);cursor:pointer}
+.motion-toggle {display:none;flex-shrink:0;padding:6px 9px;color:var(--muted);background:transparent;border:1px solid var(--line);font:700 .7rem var(--mono);cursor:pointer}
+.js-ready .motion-toggle:not([hidden]) {display:block}
 .motion-toggle:hover {color:var(--accent);border-color:var(--accent)}
 .section {padding:76px 0}
 .section-alt {background:var(--bg-soft);border-block:1px solid var(--line)}
@@ -280,7 +286,136 @@ img,svg {max-width:100%}
   .tech-track {transform:none}
   .has-motion .reveal {opacity:1!important;transform:none!important}
 }
-  </style>
+  
+body {font:15px/1.65 var(--mono)}
+body:after {content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,0,0,.16) 3px 4px);opacity:.35}
+html[data-theme="light"] body:after {display:none}
+.site-header {background:color-mix(in srgb,var(--bg) 96%,transparent);backdrop-filter:blur(12px)}
+.nav {min-height:74px;gap:16px}
+.brand {font-weight:700;font-size:1.05rem;letter-spacing:-.04em}
+.brand-mark {background:var(--accent);box-shadow:0 0 14px color-mix(in srgb,var(--accent) 27%,transparent)}
+.nav-links {gap:clamp(10px,1.25vw,18px);font-size:.72rem}
+.button {font-weight:700}
+.button-primary {box-shadow:0 0 18px color-mix(in srgb,var(--accent) 26%,transparent)}
+.button-primary:hover {box-shadow:0 0 24px color-mix(in srgb,var(--accent) 42%,transparent);transform:translateY(-2px)}
+.hero {
+  padding:70px 0 54px;
+  background:radial-gradient(ellipse at 78% 38%,color-mix(in srgb,var(--accent-2) 12%,transparent),transparent 48%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 44%),var(--bg)
+}
+.hero:before {background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--accent) 11%,transparent) 3px 4px);opacity:.18;mask-image:none}
+.hero-grid {grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4.8vw,65px)}
+.hero-badge {font-weight:500;color:var(--accent);text-transform:none;letter-spacing:0}
+.hero-badge:before {width:8px;height:8px;background:var(--accent-2);box-shadow:0 0 10px var(--accent-2)}
+.hero h1 {
+  font-family:var(--display);font-size:clamp(4.4rem,8.7vw,8.4rem);font-weight:400;line-height:.78;
+  letter-spacing:-.035em;text-transform:uppercase;margin:27px 0 27px;text-shadow:2px 0 var(--accent-2),-1px 0 var(--accent);
+}
+.hero h1 span {color:var(--accent);text-shadow:0 0 24px color-mix(in srgb,var(--accent) 31%,transparent),2px 0 var(--accent-2)}
+.hero-role {font-size:clamp(.98rem,1.5vw,1.25rem);font-weight:600;letter-spacing:-.045em;line-height:1.5}
+.hero-description {font-size:.92rem;line-height:1.8;max-width:53ch}
+.hero-art {
+  border:1px solid color-mix(in srgb,var(--accent) 60%,var(--line));padding:17px;
+  box-shadow:0 0 30px color-mix(in srgb,var(--accent) 10%,transparent),inset 0 0 40px color-mix(in srgb,var(--accent-2) 5%,transparent);
+  background:linear-gradient(150deg,var(--surface-2),var(--surface) 50%);
+}
+.terminal-header {color:var(--text);font-size:.76rem;text-transform:none;letter-spacing:.01em}
+.terminal-header i {background:var(--accent-2);box-shadow:0 0 8px var(--accent-2)}
+.terminal-header span:last-child {color:var(--muted-2);font-size:.68rem}
+.spotlight-choices {display:none;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:13px 0 0}
+.js-ready .spotlight-choices {display:grid}
+.spotlight-choice {font:600 .65rem/1.2 var(--mono);min-height:36px;border:1px solid var(--line);background:var(--bg);color:var(--muted);padding:7px 3px;cursor:pointer;white-space:nowrap}
+.spotlight-choice:hover {border-color:var(--accent);color:var(--accent)}
+.spotlight-choice[aria-pressed="true"] {color:var(--accent-ink);background:var(--accent);border-color:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 22%,transparent)}
+.terminal-body {padding:14px 4px 5px}
+.terminal-body .term-caption {font-size:.77rem;text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500}
+#spotlight-title {color:var(--text);font-size:1rem;line-height:1.4;font-weight:600;margin:0}
+.matrix {
+  margin:12px 0 16px;padding:12px;position:relative;overflow:hidden;gap:4px;
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--accent) 6%,var(--bg)),var(--bg) 85%);
+  border:1px solid var(--line);
+}
+.matrix:after {content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#0003 3px 4px);opacity:.55}
+.matrix span {aspect-ratio:1;opacity:.34}
+.matrix span.data-cell {box-shadow:0 0 6px color-mix(in srgb,var(--accent) 72%,transparent)}
+.matrix span.ai-cell {background:var(--accent-2);box-shadow:0 0 6px color-mix(in srgb,var(--accent-2) 75%,transparent)}
+.term-number {
+  font-family:var(--display);font-weight:400;line-height:.92;font-size:clamp(3.25rem,5.4vw,5.6rem);letter-spacing:.015em;
+  color:var(--accent);margin:8px 0;text-shadow:0 0 15px color-mix(in srgb,var(--accent) 35%,transparent)
+}
+.term-sub {font-size:.74rem;font-weight:500;color:var(--text);margin-bottom:13px}
+.term-metric {margin-top:10px}
+.term-metric div:first-child {font-size:.73rem;font-weight:500;line-height:1.5}
+.term-metric strong {font-weight:600;font-size:.84rem}
+.term-bar {height:10px;background:var(--surface-2)}
+.term-bar i {background:repeating-linear-gradient(90deg,var(--accent-2) 0,var(--accent-2) 9px,transparent 9px,transparent 11px)}
+.spotlight-details {min-height:42px}
+.term-footer {margin-top:13px;padding:11px 0 0;gap:8px;align-items:center;font-size:.69rem;color:var(--muted-2);font-weight:400}
+.term-footer a {color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.tech-strip {margin-top:0;background:var(--bg-soft)}
+.tech-group span:before {content:"·";color:var(--accent-2)}
+.section {padding:67px 0}
+.section-heading h2,.subheading {
+  font-family:var(--display);font-weight:400;letter-spacing:.015em;line-height:.95;text-shadow:0 0 13px color-mix(in srgb,var(--accent) 16%,transparent)
+}
+.section-heading h2 {font-size:clamp(2.8rem,5.5vw,4.6rem)}
+.section-heading p {font-family:var(--mono);font-size:.84rem;line-height:1.6}
+.subheading {font-size:clamp(2rem,3.2vw,2.9rem);margin-bottom:20px}
+.project-filter {gap:7px;margin-bottom:19px}
+.filter-button[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:0 0 10px color-mix(in srgb,var(--accent) 17%,transparent)}
+.filter-button {font-size:.73rem;font-weight:500}
+.project-card {background:linear-gradient(150deg,var(--surface-2),var(--surface) 65%)}
+.project-card:hover {box-shadow:0 0 18px color-mix(in srgb,var(--accent) 8%,transparent)}
+.project-card h3 {font-family:var(--display);font-size:2.05rem;font-weight:400;letter-spacing:0;line-height:1}
+.project-card--featured h3 {font-size:clamp(2.25rem,3.2vw,3.2rem)}
+.project-card p {font-size:.83rem}
+.project-note {font-size:.74rem!important}
+.project-insights {font-size:.75rem}
+.project-results-title {text-transform:none;letter-spacing:0;color:var(--accent)}
+.result-item strong {font-size:1.3rem;font-weight:600;color:var(--accent)}
+.result-item small {font-size:.69rem}
+.project-link {color:var(--accent);font-weight:600;font-size:.8rem}
+.project-label {font-size:.65rem;text-transform:none}
+.about-copy {font-size:.86rem}
+.skill-card h3,.service-card h3 {font-weight:600}
+.meta-pill,.tag {font-size:.69rem;font-weight:500}
+.bottom-panel:last-child {box-shadow:0 0 22px color-mix(in srgb,var(--accent-2) 13%,transparent);border-color:color-mix(in srgb,var(--accent-2) 50%,var(--line))}
+.footer {font-size:.72rem}
+@media(max-width:1050px) {
+  .hero h1 {font-size:clamp(4.3rem,10.1vw,7.8rem)}
+  .hero-grid {gap:28px}
+}
+@media(max-width:740px) {
+  .hero {padding:38px 0 30px}
+  .hero-grid {grid-template-columns:1fr;gap:30px}
+  .hero h1 {font-size:clamp(4.25rem,14.5vw,7rem);line-height:.79;margin:22px 0}
+  .hero-role {font-size:.99rem}
+  .hero-description {font-size:.85rem}
+  .hero-art {padding:13px;box-shadow:0 0 20px color-mix(in srgb,var(--accent) 13%,transparent)}
+  .terminal-body {padding:12px 1px 0}
+  .matrix {gap:3px;padding:9px;margin:10px 0 14px}
+  .term-number {font-size:clamp(3.55rem,12vw,5rem)}
+  .spotlight-choice {font-size:.58rem;min-height:34px}
+  .spotlight-details {min-height:41px}
+  .section {padding:45px 0}
+  .section-heading h2 {font-size:3.4rem}
+  .section-heading p {font-size:.83rem}
+  .project-card--featured h3 {font-size:2.5rem}
+  .contact-intro {font-size:.85rem}
+  .nav {min-height:67px;gap:10px}
+}
+@media(max-width:375px) {
+ .brand {font-size:.82rem}
+ .hero h1 {font-size:3.95rem}
+ .spotlight-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .spotlight-choice {font-size:.65rem}
+ .terminal-header span:last-child {font-size:.6rem}
+ .term-footer {font-size:.64rem}
+ .section-heading h2 {font-size:2.8rem}
+}
+@media(prefers-reduced-motion:reduce) {
+ body:after {opacity:.24}
+}
+</style>
 </head>
 <body>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
@@ -301,7 +436,7 @@ img,svg {max-width:100%}
         <a class="button button-primary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Download CV
         </a>
-        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">☰</button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
       </div>
     </div>
   </header>
@@ -313,10 +448,10 @@ img,svg {max-width:100%}
           <span class="hero-badge">Available for internships & junior roles</span>
           <h1>AbdalluH <span>Ahmed.</span></h1>
           <p class="hero-role">Data Analyst / Aspiring Data Scientist</p>
-          <p class="hero-description">From messy data to meaningful insights. I build Python analytics workflows, explore real-world datasets, and experiment with machine learning.</p>
+          <p class="hero-description">I explore real-world datasets, build Python analytics workflows, and evaluate machine learning models.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>View My Work <span aria-hidden="true">→</span></a>
-            <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↓</span></a>
+            <a class="button button-primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>View Projects</a>
+            <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
           </div>
           <div class="hero-socials" aria-label="Social profiles">
             <a class="social-icon" href="https://github.com/AbdalluHAhmed387" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -330,32 +465,32 @@ img,svg {max-width:100%}
             </a>
           </div>
         </div>
-        <aside class="hero-art" aria-label="Healthcare project preview">
-          <div class="terminal-header"><span><i aria-hidden="true"></i>Project spotlight</span><span>Python · EDA · ML</span></div>
-          <div class="terminal-body">
-            <p class="term-caption">Healthcare analysis</p>
+        <aside class="hero-art" aria-label="Interactive project preview">
+          <div class="terminal-header"><span><i aria-hidden="true"></i>Project preview</span><span>5 projects</span></div>
+          <div class="spotlight-choices" role="group" aria-label="Choose a project to preview">
+            <button class="spotlight-choice" type="button" data-spotlight="0" aria-pressed="true">Healthcare</button>
+            <button class="spotlight-choice" type="button" data-spotlight="1" aria-pressed="false">DataPulse</button>
+            <button class="spotlight-choice" type="button" data-spotlight="2" aria-pressed="false">IMDb</button>
+            <button class="spotlight-choice" type="button" data-spotlight="3" aria-pressed="false">Bikes</button>
+            <button class="spotlight-choice" type="button" data-spotlight="4" aria-pressed="false">Titanic</button>
+          </div>
+          <div class="terminal-body" aria-live="polite">
+            <p id="spotlight-title">Healthcare &amp; Heart Disease Analysis</p>
             <div class="matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:2"></span><span class="data-cell" style="--i:3"></span><span class="data-cell" style="--i:4"></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="ai-cell" style="--i:14"></span><span class="ai-cell" style="--i:15"></span><span class="ai-cell" style="--i:16"></span><span class="ai-cell" style="--i:17"></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span class="ai-cell" style="--i:22"></span><span class="ai-cell" style="--i:23"></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:3"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="data-cell" style="--i:4"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span class="data-cell" style="--i:11"></span><span class="data-cell" style="--i:12"></span><span class="data-cell" style="--i:13"></span><span class="data-cell" style="--i:14"></span><span class="data-cell" style="--i:15"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:19"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:23"></span><span class="ai-cell" style="--i:24"></span><span class="ai-cell" style="--i:25"></span><span class="ai-cell" style="--i:26"></span><span class="ai-cell" style="--i:27"></span><span></span><span></span><span></span><span class="data-cell" style="--i:6"></span><span></span><span></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span class="data-cell" style="--i:12"></span><span></span><span></span><span></span><span class="data-cell" style="--i:16"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:20"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:24"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:0"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span></span><span></span><span class="data-cell" style="--i:11"></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="data-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:1"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="data-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <p class="term-caption">Raw healthcare records</p>
-            <p class="term-number">445,132</p>
-            <p class="term-sub">40 source columns · 17 visualizations</p>
-            <div class="term-metric">
-              <div><span>Rows retained after cleaning</span><strong>273,614</strong></div>
-              <div class="term-bar" role="img" aria-label="61.47 percent of original records retained"><i style="--value:61.47%"></i></div>
+            <p class="term-caption" id="spotlight-metric">Raw healthcare records</p>
+            <p class="term-number" id="spotlight-value">445,132</p>
+            <p class="term-sub" id="spotlight-sub">40 source columns · 17 visualizations</p>
+            <div class="spotlight-details">
+              <div class="term-metric">
+                <div><span id="spotlight-detail">Rows retained after cleaning</span><strong id="spotlight-detail-value">273,614</strong></div>
+                <div class="term-bar" id="spotlight-bar" role="img" aria-label="61.47 percent of original records retained"><i style="--value:61.47%"></i></div>
+              </div>
             </div>
-            <div class="term-footer"><strong>Educational project</strong><span>Source: linked notebook</span></div>
+            <div class="term-footer"><span id="spotlight-note">Educational analysis, not a clinical tool.</span><a id="spotlight-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">View project</a></div>
           </div>
         </aside>
       </div>
     </section>
-
-    <div class="container stats-wrap" aria-label="Portfolio highlights">
-      <div class="stats-bar">
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5m0 14h17M8 15l4-4 3 2 5-6"/></svg></span><span><strong>445,132</strong><small>Raw healthcare records</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 9 10-6 10 6-10 6L2 9Z"/><path d="M6 12v5c4 3 8 3 12 0v-5"/></svg></span><span><strong>17</strong><small>Saved visualizations</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="8" width="4" height="12" rx="1"/><rect x="17" y="2" width="4" height="18" rx="1"/></svg></span><span><strong>4</strong><small>DataPulse domains</small></span></div>
-        <div class="stat"><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 3 7v6c0 5 4 7 9 9 5-2 9-4 9-9V7l-9-4Z"/><path d="m8 12 3 3 5-6"/></svg></span><span><strong>5</strong><small>Featured projects</small></span></div>
-      </div>
-    </div>
 
     <div class="tech-strip">
       <div class="container tech-inner">
@@ -367,7 +502,7 @@ img,svg {max-width:100%}
 
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Explore the notebooks, outcomes, and limitations behind my work.</p></div>
+        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Five projects with original charts, notebooks and results.</p></div>
         <div class="project-filter" aria-label="Filter projects">
           <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
           <button class="filter-button" type="button" data-filter="analysis" aria-pressed="false">Data analysis</button>
@@ -399,7 +534,7 @@ img,svg {max-width:100%}
                 <p class="project-note">The baseline metrics come from the original imbalanced holdout split. Later synthetic-data experiments are not presented as final performance because they require a separate untouched test set. This is an educational analysis, not a clinical tool.</p>
               </div>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">Explore repository & notebooks ↗</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">Explore repository & notebooks</a>
             </div>
             <div class="project-gallery" aria-label="Original healthcare project charts">
               <figure><img src="assets/healthcare-cases-by-age.png" alt="Notebook chart showing heart attack cases by age category" width="1232" height="456" loading="lazy"><figcaption>Heart-attack cases by age category · Original notebook output</figcaption></figure>
@@ -424,7 +559,7 @@ img,svg {max-width:100%}
                 <p class="project-note">Eight synthetic CSV files cover completeness, uniqueness, validity, consistency, accuracy, and timeliness scenarios.</p>
               </div>
               <div class="tags"><span class="tag">Python</span><span class="tag">Synthetic Data</span><span class="tag">Data Quality</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer">Explore dataset specification ↗</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer">Explore dataset specification</a>
             </div>
           </article>
 
@@ -444,7 +579,7 @@ img,svg {max-width:100%}
                 <p class="project-note">The notebook compares top-grossing titles, ratings, votes, runtime, and director-level totals.</p>
               </div>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer">Explore notebook</a>
             </div>
           </article>
 
@@ -464,7 +599,7 @@ img,svg {max-width:100%}
                 <p class="project-note">The current notebook demonstrates scraping and EDA. Engine-capacity parsing still needs validation; no regression model result is claimed.</p>
               </div>
               <div class="tags"><span class="tag">Python</span><span class="tag">Requests</span><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer">Explore notebook</a>
             </div>
           </article>
 
@@ -484,7 +619,7 @@ img,svg {max-width:100%}
                 <p class="project-note">Evaluation used a 178-passenger test split. The notebook also compares survival patterns by passenger class, sex, and embarkation port.</p>
               </div>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer">Explore notebook ↗</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer">Explore notebook</a>
             </div>
           </article>
         </div>
@@ -500,11 +635,11 @@ img,svg {max-width:100%}
             <p>I'm a <strong>Computer and Data Science student at Alexandria University</strong>. Through DEPI Data Science training and academic projects, I've practiced Python-based data cleaning, exploratory analysis, visualization, and introductory machine learning.</p>
             <p>I enjoy investigating messy datasets, understanding patterns behind practical questions, and explaining findings clearly. I'm looking for a <strong>Data Analyst internship or junior opportunity</strong> in Alexandria or remote.</p>
           </div>
-          <div class="about-meta"><span class="meta-pill">⌖ Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
+          <div class="about-meta"><span class="meta-pill">Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
         </div>
         <div class="skills-area" id="skills">
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>My Skills</h2>
-          <p class="project-note">A practical toolkit demonstrated across the linked notebooks and applications.</p>
+          
           <div class="skill-groups">
             <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/></svg>Programming</h3><div class="tags"><span class="tag">Python</span></div></article>
             <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Data Analysis</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span><span class="tag">Data Cleaning</span></div></article>
@@ -536,8 +671,8 @@ img,svg {max-width:100%}
         </div>
         <div class="bottom-panel" id="certificates">
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="m8 13-1 9 5-3 5 3-1-9"/></svg></span>Certificates</h2>
-          <article class="certificate-card"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span><span><strong>Sprints x Microsoft Summer Camp</strong><small>AI & Machine Learning · 2025 · <a href="assets/Sprints_Microsoft_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a></small></span></article>
-          <article class="certificate-card"><span class="bottom-icon" style="font-weight:900;font-size:1.15rem">Q</span><span><strong>QWorld</strong><small>Quantum Computing Program · 2025 · <a href="assets/QWorld_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate ↗</a></small></span></article>
+          <article class="certificate-card"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span><span><strong>Sprints x Microsoft Summer Camp</strong><small>AI & Machine Learning · 2025 · <a href="assets/Sprints_Microsoft_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></small></span></article>
+          <article class="certificate-card"><span class="bottom-icon" style="font-weight:900;font-size:1.15rem">Q</span><span><strong>QWorld</strong><small>Quantum Computing Program · 2025 · <a href="assets/QWorld_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></small></span></article>
           <div class="training-label">Additional Training</div>
           <article class="certificate-card"><span class="bottom-icon">DEPI</span><span><strong>Digital Egypt Pioneers Initiative</strong><small>Data Science Training · 2025</small></span></article>
         </div>
@@ -548,7 +683,7 @@ img,svg {max-width:100%}
             <span>Data Analyst Internship</span><span>Junior Data Analyst</span><span>Remote Opportunities</span>
           </div>
           <div class="contact-actions">
-            <a class="button button-primary" href="mailto:abdalluhahmedfathy@gmail.com">Send an email <span class="button-arrow" aria-hidden="true">→</span></a>
+            <a class="button button-primary" href="mailto:abdalluhahmedfathy@gmail.com">Send an email</a>
             <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" download="AbdalluH-Ahmed-CV.pdf">Download CV</a>
             <button class="button button-secondary" id="copy-email" type="button">Copy email</button>
           </div>
@@ -563,11 +698,65 @@ img,svg {max-width:100%}
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> AbdalluH Ahmed. All rights reserved.</span><a class="back-top" href="#home">Back to top ↑</a></div></footer>
+  <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> AbdalluH Ahmed. All rights reserved.</span><a class="back-top" href="#home">Back to top</a></div></footer>
 
   <script>
     const root = document.documentElement;
     root.classList.add("js-ready");
+    const spotlightData = [
+      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project"},
+      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse"},
+      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies"},
+      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle"},
+      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic"}
+    ];
+    const glyphs = {
+      D:["11110","10001","10001","10001","10001","10001","11110"],
+      A:["01110","10001","10001","11111","10001","10001","10001"],
+      T:["11111","00100","00100","00100","00100","00100","00100"],
+      P:["11110","10001","10001","11110","10000","10000","10000"],
+      U:["10001","10001","10001","10001","10001","10001","01110"],
+      L:["10000","10000","10000","10000","10000","10000","11111"],
+      S:["01111","10000","10000","01110","00001","00001","11110"],
+      I:["11111","00100","00100","00100","00100","00100","11111"],
+      M:["10001","11011","10101","10101","10001","10001","10001"],
+      B:["11110","10001","10001","11110","10001","10001","11110"],
+      K:["10001","10010","10100","11000","10100","10010","10001"],
+      E:["11111","10000","10000","11110","10000","10000","11111"],
+      H:["10001","10001","10001","11111","10001","10001","10001"]
+    };
+    const spotlightButtons = [...document.querySelectorAll(".spotlight-choice")];
+    const matrixCells = [...document.querySelectorAll(".matrix span")];
+    const setText = (id,text) => { document.getElementById(id).textContent = text; };
+    function showSpotlight(index) {
+      const p = spotlightData[index];
+      if (!p) return;
+      spotlightButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+      setText("spotlight-title",p.title);
+      setText("spotlight-metric",p.metric);
+      setText("spotlight-value",p.value);
+      setText("spotlight-sub",p.sub);
+      setText("spotlight-detail",p.detail);
+      setText("spotlight-detail-value",p.detailValue);
+      setText("spotlight-note",p.note);
+      document.getElementById("spotlight-link").href="https://github.com/AbdalluHAhmed387/"+p.repo;
+      const bar = document.getElementById("spotlight-bar");
+      bar.hidden = p.bar === null;
+      bar.setAttribute("aria-label",p.barLabel || "");
+      bar.querySelector("i").style.setProperty("--value",(p.bar || 0)+"%");
+      let pixels="";
+      for (let row=0;row<9;row++) {
+        pixels += "0"+(row===0 || row===8 ? "0".repeat(23) : [...p.word].map(char=>glyphs[char][row-1]).join("0"))+"00";
+      }
+      matrixCells.forEach((cell,i)=>{
+        const col=i%26;
+        const row=Math.floor(i/26);
+        cell.className=pixels[i]==="1" ? (col<13 ? "data-cell" : "ai-cell") : "";
+        cell.style.setProperty("--i",String((row+col)%28));
+      });
+    }
+    spotlightButtons.forEach(button=>button.addEventListener("click",()=>showSpotlight(Number(button.dataset.spotlight))));
+
     const motionToggle = document.getElementById("motion-toggle");
     const techTrack = document.getElementById("tech-track");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
