@@ -829,7 +829,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
  html[data-style="retro"] .section-heading h2 {font-size:clamp(2.8rem,11.4vw,3.7rem);line-height:1}
  html[data-style="aurora"] .section-heading h2,html[data-style="swiss"] .section-heading h2 {font-size:clamp(2.25rem,9vw,3rem);line-height:1.05}
  .section-heading p {font-size:.89rem!important;line-height:1.5!important;margin:0}
- .project-filter,.js-ready .project-filter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:15px}
+ .js-ready .project-filter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:15px}
  .filter-button {min-height:44px;font-size:.76rem!important;white-space:normal;padding:8px;min-width:0}
  .filter-count {grid-column:1/-1;margin:1px 0 0;font-size:.75rem;text-align:right}
  .project-grid,html[data-style="aurora"] .project-grid,html[data-style="swiss"] .project-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
@@ -902,6 +902,43 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
  .project-details summary:after {transition:none}
 }
 
+
+/* Mobile QA: compact identity, touch targets, and a dedicated tablet layout. */
+@media (max-width:1180px) {
+  html[data-style] .filter-button,
+  html[data-style] .spotlight-choice {min-height:44px}
+  html[data-style] .spotlight-choice {white-space:normal;overflow-wrap:anywhere}
+  .hero-socials .social-icon {width:44px;height:44px}
+  .motion-toggle {min-height:44px}
+  .brand {min-height:44px}
+}
+@media (min-width:741px) and (max-width:900px) {
+  html[data-style] .spotlight-choices {grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  html[data-style] .spotlight-choice {font-size:.75rem;line-height:1.2;padding:9px 4px}
+  html[data-style] .project-card--featured {display:flex;flex-direction:column;grid-column:1/-1}
+  html[data-style] .project-card--featured .project-cover {display:block;border-right:0;border-bottom:1px solid var(--line)}
+  .project-card--featured .project-body {padding:22px}
+  .project-card--featured .project-highlights .result-item {padding:14px}
+  .project-card--featured .project-highlights .result-item strong {font-size:1.35rem}
+}
+@media(max-width:740px) {
+  .hero-socials .social-icon {width:44px;height:44px}
+  html.has-motion .reveal:not(.hero-copy):not(.hero-art) {opacity:1;transform:none;transition:none}
+  .project-highlights .result-item small {font-size:.72rem}
+  .project-card:hover {transform:none}
+  .hero-badge::before {flex-shrink:0}
+  .nav-actions .style-toggle {flex-shrink:0}
+}
+@media(max-width:420px) {
+  html[data-style] .brand {flex:1 1 auto;gap:7px;font-size:.86rem}
+  .brand>span.brand-name {display:block;max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;flex-shrink:0}
+  .brand-surname {display:none}
+}
+@media(max-width:355px) {
+  html[data-style] .brand {font-size:.73rem;gap:6px}
+  .project-highlights .result-item small {font-size:.68rem}
+}
+
 </style>
 </head>
 <body>
@@ -911,7 +948,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
     <div class="container nav">
       <a class="brand" href="#home" aria-label="AbdalluH Ahmed home">
         <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V12h4v7H4Zm6 0V6h4v13h-4Zm6 0V3h4v16h-4Z" fill="currentColor"/></svg></span>
-        <span>AbdalluH Ahmed</span>
+        <span class="brand-name">AbdalluH<span class="brand-surname"> Ahmed</span></span>
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
         <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
