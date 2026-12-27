@@ -670,6 +670,238 @@ html[data-style="swiss"] .footer {font-size:.83rem}
   html[data-style="aurora"] .brand,html[data-style="swiss"] .brand {font-size:.85rem}
 }
 
+/* Compact project cards and a mobile-first layout at every style. */
+:root { --project-art-ratio: 2.25; }
+html {scroll-padding-top:90px}
+body {min-width:0}
+.container {width:min(var(--max),calc(100% - 48px))}
+.hero-grid,.project-grid,.intro-grid,.skill-groups,.services-grid,.bottom-grid,.contact-list {min-width:0}
+.hero-copy,.hero-art,.project-body,.bottom-panel,.skills-area,.skill-card,.service-card {min-width:0}
+.hero-description,.project-card p,.contact-intro,.contact-card,.result-item,.project-details {overflow-wrap:anywhere}
+a,button {touch-action:manipulation}
+.nav-actions {flex:0 0 auto}
+.brand {min-width:0}
+.style-toggle,.icon-button,.menu-toggle {min-height:44px}
+.style-toggle {min-width:109px}
+.style-toggle svg {width:17px;height:17px}
+.icon-button,.menu-toggle {width:44px;height:44px}
+.nav-links a {min-height:44px;display:flex;align-items:center}
+.button {min-height:44px}
+.project-art,.spotlight-visual.project-art {
+  position:relative;isolation:isolate;overflow:hidden;aspect-ratio:var(--project-art-ratio);width:100%;height:auto;
+  background:var(--surface-2);min-width:0;--tile-col:0;--tile-row:0;
+}
+.project-art[data-project="0"] {--tile-col:0;--tile-row:0}
+.project-art[data-project="1"] {--tile-col:1;--tile-row:0}
+.project-art[data-project="2"] {--tile-col:0;--tile-row:1}
+.project-art[data-project="3"] {--tile-col:1;--tile-row:1}
+.project-art[data-project="4"] {--tile-col:0;--tile-row:2}
+.project-art .atlas-img {
+  display:none;position:absolute;width:200%;height:300%;max-width:none!important;max-height:none!important;
+  left:calc(-100% * var(--tile-col));top:calc(-100% * var(--tile-row));object-fit:fill!important;padding:0!important;margin:0;
+  pointer-events:none;user-select:none;
+}
+html[data-style="retro"] .project-art .atlas-retro,
+html[data-style="aurora"] .project-art .atlas-aurora,
+html[data-style="swiss"] .project-art .atlas-swiss {display:block}
+html[data-style="retro"] .spotlight-visual.project-art {display:none}
+html[data-style="aurora"] .spotlight-visual.project-art,
+html[data-style="swiss"] .spotlight-visual.project-art {display:block;height:auto;aspect-ratio:var(--project-art-ratio);margin:12px 0 15px}
+html[data-style="aurora"] .spotlight-visual.project-art {border-radius:13px;background:#1f1139}
+html[data-style="swiss"] .spotlight-visual.project-art {border-radius:0;background:#fff}
+.project-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.project-card {min-width:0;position:relative;display:flex;flex-direction:column;align-self:start;overflow:hidden}
+.project-card--featured {grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);align-items:stretch}
+.project-cover {min-width:0;border-bottom:1px solid var(--line)}
+.project-cover .project-art {display:block}
+.project-card--featured .project-cover {display:grid;align-content:center;border-bottom:0;border-right:1px solid var(--line);background:var(--surface-2)}
+.project-card .project-body {padding:22px 24px;display:flex;flex-direction:column;gap:0;min-width:0}
+.project-card--featured .project-body {padding:24px}
+.project-card .project-label {margin-bottom:10px;max-width:100%;white-space:normal;align-self:flex-start}
+.project-card h3 {font-size:clamp(1.7rem,3vw,2.2rem);margin-bottom:10px;line-height:1.08}
+.project-card--featured h3 {font-size:clamp(2rem,3.5vw,3rem)}
+.project-card .project-summary {margin-bottom:16px;line-height:1.65}
+.project-highlights {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--bg);border:1px solid var(--line);margin:0 0 14px}
+.project-highlights .result-item {min-width:0;padding:12px 10px}
+.project-highlights .result-item+.result-item {border-left:1px solid var(--line)}
+.project-highlights .result-item strong {font-size:clamp(1rem,2vw,1.35rem);font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.project-highlights .result-item small {font-size:.68rem;line-height:1.4;margin-top:5px}
+.project-details {border-block:1px solid var(--line);margin:0 0 15px}
+.project-details summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;cursor:pointer;color:var(--text);font-size:.8rem;font-weight:600;list-style:none;padding:9px 0}
+.project-details summary::-webkit-details-marker {display:none}
+.project-details summary:after {content:"";width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 0;flex-shrink:0;transition:transform .2s}
+.project-details[open] summary:after {transform:rotate(225deg);margin-top:7px}
+.project-details summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.project-details-content {padding:0 0 14px}
+.project-details-content .project-results-grid {gap:9px;margin-bottom:12px}
+.project-details-content .project-insights {margin:10px 0 0}
+.project-details-content .project-note {margin:9px 0 0!important;font-size:.77rem!important;line-height:1.6!important}
+.project-card .tags {margin:0 0 16px}
+.project-card .project-link {
+  display:flex;align-items:center;justify-content:space-between;gap:9px;align-self:stretch;min-height:44px;
+  font-weight:700;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid var(--line);margin:0;padding:10px 13px;transition:background-color .18s,border-color .18s;
+}
+.project-card .project-link:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.project-card .project-link svg {width:16px;height:16px;flex-shrink:0}
+html[data-style="retro"] .project-cover {background:#0A0014}
+html[data-style="retro"] .project-card .project-link {border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+html[data-style="aurora"] .project-card {border-radius:22px;box-shadow:0 15px 40px #09031830}
+html[data-style="aurora"] .project-card--featured {grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
+html[data-style="aurora"] .project-card .project-cover {background:linear-gradient(135deg,#27134d,#17122f);border:0}
+html[data-style="aurora"] .project-highlights {border-radius:15px;overflow:hidden}
+html[data-style="aurora"] .project-card h3 {font-family:var(--display);font-size:1.55rem;font-weight:800;letter-spacing:-.045em}
+html[data-style="aurora"] .project-card--featured h3 {font-size:clamp(1.75rem,3.2vw,2.5rem)}
+html[data-style="aurora"] .project-card .project-link {border-radius:12px;font-weight:750}
+html[data-style="swiss"] .project-grid {gap:0}
+html[data-style="swiss"] .project-card {background:var(--bg)}
+html[data-style="swiss"] .project-cover {background:#fff;border-color:var(--line)}
+html[data-style="swiss"] .project-highlights {background:var(--surface-2);border:0;border-block:1px solid var(--line)}
+html[data-style="swiss"] .project-card h3 {font-family:var(--display);font-size:1.55rem;line-height:1.13;font-weight:800}
+html[data-style="swiss"] .project-card--featured h3 {font-size:clamp(1.8rem,3.2vw,2.5rem)}
+html[data-style="swiss"] .project-card .project-link {border-radius:0;background:transparent;border-color:var(--line)}
+html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);border-color:var(--accent)}
+@media(min-width:741px) {
+ .project-card--featured .project-cover .project-art {aspect-ratio:var(--project-art-ratio)}
+ .project-card--featured .project-cover {position:relative;align-content:center}
+}
+@media(max-width:1180px) {
+ .nav {gap:12px;min-height:72px}
+ .nav-links {left:24px;right:24px;max-height:calc(100dvh - 84px);overflow-y:auto;gap:0;padding:7px 13px}
+ .nav-links a {min-height:44px;padding:8px 9px;border-bottom:1px solid var(--line)}
+ .nav-links a:last-child {border-bottom:0}
+}
+@media(max-width:850px) {
+ .container {width:calc(100% - 40px)}
+ .project-card .project-body {padding:18px}
+ .project-card--featured .project-body {padding:20px}
+ .project-highlights .result-item {padding:10px 8px}
+ .project-highlights .result-item small {font-size:.66rem}
+}
+@media(max-width:740px) {
+ html {scroll-padding-top:82px}
+ .container {width:calc(100% - 32px)}
+ .site-header .nav {min-height:65px;gap:8px}
+ .nav-actions {gap:6px}
+ .brand {flex:1 1 auto;gap:8px;min-width:0;letter-spacing:-.04em}
+ .brand-mark {width:34px;height:34px;flex-shrink:0}
+ .brand>span:last-child {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .nav-actions .style-toggle {min-width:74px;font-size:.69rem;min-height:44px;padding:7px 8px;gap:5px}
+ .nav-actions .icon-button,.nav-actions .menu-toggle {width:44px;height:44px;min-height:44px;flex-shrink:0}
+ .style-prefix {display:none}
+ .nav-actions>.button {display:none}
+ .nav-links {left:16px;right:16px;top:100%;max-height:calc(100dvh - 79px)}
+ .hero,.hero-grid {min-width:0}
+ html[data-style="retro"] .hero,html[data-style="aurora"] .hero,html[data-style="swiss"] .hero {padding:30px 0 28px}
+ html[data-style="retro"] .hero-grid,html[data-style="aurora"] .hero-grid,html[data-style="swiss"] .hero-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:23px;align-items:start}
+ .hero-copy {max-width:100%;margin:0}
+ .hero-badge {font-size:.73rem;max-width:100%;line-height:1.45}
+ html[data-style="retro"] .hero h1 {font-size:clamp(4.1rem,15.6vw,6.75rem);line-height:.8;margin:20px 0}
+ html[data-style="aurora"] .hero h1,html[data-style="swiss"] .hero h1 {font-size:clamp(3.1rem,12.5vw,5.5rem);line-height:.98;margin:18px 0}
+ .hero h1 {max-width:100%;overflow-wrap:anywhere}
+ html[data-style="retro"] .hero-role,html[data-style="aurora"] .hero-role,html[data-style="swiss"] .hero-role {font-size:clamp(1rem,4vw,1.12rem);line-height:1.45;margin-bottom:10px;letter-spacing:-.025em}
+ html[data-style="retro"] .hero-description,html[data-style="aurora"] .hero-description,html[data-style="swiss"] .hero-description {font-size:.9rem;line-height:1.65}
+ .hero-actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+ .hero-actions .button {min-width:0;width:100%;min-height:46px;font-size:.8rem;padding:10px 8px;gap:7px}
+ .hero-actions .button svg {width:15px;height:15px}
+ .hero-socials {margin-top:16px;gap:9px}
+ .hero-socials .social-icon {width:42px;height:42px}
+ html[data-style="retro"] .hero-art,html[data-style="aurora"] .hero-art {width:100%;max-width:100%;padding:13px}
+ html[data-style="swiss"] .hero-art {width:100%;max-width:100%;padding:10px 0 12px}
+ html[data-style="swiss"] .hero-copy {padding:16px 0 0;border-right:0}
+ .terminal-header {gap:8px;padding-bottom:10px}
+ .terminal-header span:last-child {font-size:.68rem}
+ .spotlight-choices {gap:6px}
+ .spotlight-choice {min-height:44px!important;font-size:.73rem!important;line-height:1.1;white-space:normal;overflow-wrap:anywhere;padding:7px 3px}
+ .terminal-body {padding:12px 0 0!important}
+ #spotlight-title {font-size:1.04rem!important;line-height:1.4!important}
+ .matrix {margin:10px 0 12px;padding:8px;gap:3px}
+ html[data-style="retro"] .term-number {font-size:clamp(3.4rem,13vw,4.75rem)}
+ html[data-style="aurora"] .term-number,html[data-style="swiss"] .term-number {font-size:clamp(2.65rem,11vw,3.65rem)}
+ .term-caption,.term-sub {font-size:.76rem!important}
+ .term-metric div:first-child {font-size:.75rem!important;gap:7px}
+ .term-footer {font-size:.72rem!important;line-height:1.45;gap:8px}
+ .term-footer a {display:inline-flex;align-items:center;min-height:36px;padding:3px 0;white-space:nowrap}
+ .tech-inner {min-height:56px;gap:8px}
+ .tech-group {font-size:.81rem}
+ .motion-toggle {min-height:44px;min-width:52px;padding:7px 8px}
+ .section,html[data-style="swiss"] .section {padding:39px 0}
+ .section-heading {margin-bottom:18px;gap:8px;align-items:flex-start}
+ html[data-style="retro"] .section-heading h2 {font-size:clamp(2.8rem,11.4vw,3.7rem);line-height:1}
+ html[data-style="aurora"] .section-heading h2,html[data-style="swiss"] .section-heading h2 {font-size:clamp(2.25rem,9vw,3rem);line-height:1.05}
+ .section-heading p {font-size:.89rem!important;line-height:1.5!important;margin:0}
+ .project-filter,.js-ready .project-filter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:15px}
+ .filter-button {min-height:44px;font-size:.76rem!important;white-space:normal;padding:8px;min-width:0}
+ .filter-count {grid-column:1/-1;margin:1px 0 0;font-size:.75rem;text-align:right}
+ .project-grid,html[data-style="aurora"] .project-grid,html[data-style="swiss"] .project-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:15px}
+ html[data-style="swiss"] .project-grid {gap:0}
+ .project-card,.project-card--featured,html[data-style="aurora"] .project-card--featured {display:flex;flex-direction:column;grid-column:auto;min-width:0}
+ .project-card--featured .project-cover {border-right:0;border-bottom:1px solid var(--line);display:block}
+ .project-card .project-body,.project-card--featured .project-body {padding:17px 16px}
+ .project-card h3,.project-card--featured h3 {font-size:2rem;line-height:1.05;margin-bottom:9px}
+ html[data-style="aurora"] .project-card h3,html[data-style="aurora"] .project-card--featured h3,
+ html[data-style="swiss"] .project-card h3,html[data-style="swiss"] .project-card--featured h3 {font-size:1.38rem;line-height:1.16}
+ .project-card .project-summary {font-size:.88rem;line-height:1.6;margin-bottom:13px}
+ .project-card .project-label {font-size:.66rem;margin-bottom:8px}
+ .project-highlights {margin-bottom:12px}
+ .project-highlights .result-item {padding:10px 7px}
+ .project-highlights .result-item strong {font-size:1.06rem;font-weight:700;letter-spacing:-.05em}
+ .project-highlights .result-item small {font-size:.67rem;line-height:1.35}
+ .project-details {margin-bottom:12px}
+ .project-details summary {font-size:.83rem}
+ .project-details-content .project-results-grid {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .project-card .tags {margin-bottom:13px}
+ .tag {font-size:.71rem!important}
+ .project-card .project-link {font-size:.83rem;min-height:46px}
+ html[data-style="aurora"] .project-card {border-radius:17px}
+ .intro-grid,.bottom-grid,.contact-list {display:grid;grid-template-columns:minmax(0,1fr);gap:19px}
+ .skill-groups {gap:9px}
+ .services-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .service-card {padding:15px 13px;min-height:0;gap:11px}
+ .service-card p {font-size:.84rem}
+ .skills-area {padding:0;border:0}
+ .skill-card {padding:14px;min-width:0}
+ .subheading {font-size:clamp(1.8rem,8vw,2.45rem);margin-bottom:13px}
+ .education-card,.certificate-card,.contact-card {padding:13px;min-height:70px;flex-direction:row;align-items:center}
+ .contact-list {gap:9px}
+ .bottom-panel:last-child {padding:17px;min-width:0;box-shadow:none}
+ .contact-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .contact-actions .button {min-width:0;padding:10px 7px;font-size:.8rem}
+ .contact-actions .button:last-child {grid-column:1/-1}
+ .footer-inner {gap:8px;font-size:.72rem;align-items:flex-start}
+}
+@media(max-width:520px) {
+ .spotlight-choices,html[data-style="swiss"] .spotlight-choices {grid-template-columns:repeat(3,minmax(0,1fr))}
+ .skill-groups {grid-template-columns:minmax(0,1fr)}
+ .services-grid {grid-template-columns:minmax(0,1fr)}
+ .service-card {display:flex;flex-direction:row;align-items:center;padding:14px;gap:12px}
+ .service-icon {flex:0 0 40px}
+ .project-highlights .result-item strong {font-size:clamp(.94rem,4.05vw,1.18rem)}
+ .contact-actions {grid-template-columns:minmax(0,1fr)}
+ .contact-actions .button:last-child {grid-column:auto}
+}
+@media(max-width:400px) {
+ .container {width:calc(100% - 28px)}
+ .brand>span:last-child {max-width:112px}
+ .nav-actions .style-toggle {min-width:70px;font-size:.65rem;padding:7px 6px;gap:4px}
+ .nav-actions {gap:5px}
+ .nav-actions .icon-button,.nav-actions .menu-toggle {width:44px;height:44px}
+ .brand-mark {width:32px;height:32px}
+}
+@media(max-width:355px) {
+ .brand>span:last-child {display:none}
+ .brand {flex:0 0 auto}
+ .site-header .nav {justify-content:space-between}
+ .hero-actions .button {font-size:.76rem;gap:5px}
+ .hero-role {font-size:.97rem!important}
+ .project-card .project-body {padding:14px}
+ .project-highlights .result-item small {font-size:.62rem}
+ .term-metric div:first-child {font-size:.67rem!important}
+ .term-footer {font-size:.67rem!important}
+}
+@media(prefers-reduced-motion:reduce) {
+ .project-details summary:after {transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -737,7 +969,7 @@ html[data-style="swiss"] .footer {font-size:.83rem}
           <div class="terminal-body" aria-live="polite">
             <p id="spotlight-title">Healthcare &amp; Heart Disease Analysis</p>
             <div class="matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:2"></span><span class="data-cell" style="--i:3"></span><span class="data-cell" style="--i:4"></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="ai-cell" style="--i:14"></span><span class="ai-cell" style="--i:15"></span><span class="ai-cell" style="--i:16"></span><span class="ai-cell" style="--i:17"></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span class="ai-cell" style="--i:22"></span><span class="ai-cell" style="--i:23"></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:3"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="data-cell" style="--i:4"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span class="data-cell" style="--i:11"></span><span class="data-cell" style="--i:12"></span><span class="data-cell" style="--i:13"></span><span class="data-cell" style="--i:14"></span><span class="data-cell" style="--i:15"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:19"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:23"></span><span class="ai-cell" style="--i:24"></span><span class="ai-cell" style="--i:25"></span><span class="ai-cell" style="--i:26"></span><span class="ai-cell" style="--i:27"></span><span></span><span></span><span></span><span class="data-cell" style="--i:6"></span><span></span><span></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span class="data-cell" style="--i:12"></span><span></span><span></span><span></span><span class="data-cell" style="--i:16"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:20"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:24"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:0"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span></span><span></span><span class="data-cell" style="--i:11"></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="data-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:1"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="data-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="spotlight-visual"><img id="spotlight-image" src="assets/healthcare-cases-by-age.png" alt="Original notebook chart: heart attack cases by age category" width="1232" height="456" decoding="async"></div>
+            <div class="spotlight-visual project-art" id="spotlight-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div>
             <p class="term-caption" id="spotlight-metric">Raw healthcare records</p>
             <p class="term-number" id="spotlight-value">445,132</p>
             <p class="term-sub" id="spotlight-sub">40 source columns · 17 visualizations</p>
@@ -763,7 +995,7 @@ html[data-style="swiss"] .footer {font-size:.83rem}
 
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Five projects with original charts, notebooks and results.</p></div>
+        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Five projects with original notebooks and measured results.</p></div>
         <div class="project-filter" aria-label="Filter projects">
           <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
           <button class="filter-button" type="button" data-filter="analysis" aria-pressed="false">Data analysis</button>
@@ -773,114 +1005,82 @@ html[data-style="swiss"] .footer {font-size:.83rem}
         </div>
         <div class="project-grid">
           <article class="project-card project-card--featured" data-category="analysis ml">
+            <div class="project-cover"><div class="project-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Healthcare · Data Analysis · Classification</span>
-              <h3>Healthcare & Heart Disease Analysis</h3>
-              <p>Analyzed the CDC-style Indicators of Heart Disease dataset, covering data cleaning, exploratory analysis, visualization, preprocessing, and classification experiments.</p>
-              <div class="project-results">
-                <div class="project-results-title">Key Results</div>
-                <div class="project-results-grid">
-                  <div class="result-item"><strong>445,132</strong><small>Raw records</small></div>
-                  <div class="result-item"><strong>40</strong><small>Source columns</small></div>
-                  <div class="result-item"><strong>273,614</strong><small>Rows retained after cleaning</small></div>
-                  <div class="result-item"><strong>17</strong><small>Saved visualizations</small></div>
-                  <div class="result-item"><strong>83.31%</strong><small>Baseline Logistic Regression accuracy</small></div>
-                  <div class="result-item"><strong>0.33</strong><small>Baseline positive-class F1</small></div>
-                </div>
-                <ul class="project-insights">
-                  <li>Explored heart-attack patterns across age categories and smoking status.</li>
-                  <li>Compared health, lifestyle, and state-level indicators through visual analysis.</li>
-                  <li>Class imbalance reduced positive-class F1 to 0.33 in the baseline model, motivating resampling experiments.</li>
-                </ul>
-                <p class="project-note">The baseline metrics come from the original imbalanced holdout split. Later synthetic-data experiments are not presented as final performance because they require a separate untouched test set. This is an educational analysis, not a clinical tool.</p>
-              </div>
+              <h3>Healthcare &amp; Heart Disease Analysis</h3>
+              <p class="project-summary">Analyzed the CDC-style Indicators of Heart Disease dataset, including cleaning, exploratory analysis, visualization, and classification experiments.</p>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>445,132</strong><small>Raw records</small></div><div class="result-item"><strong>273,614</strong><small>Cleaned records</small></div><div class="result-item"><strong>17</strong><small>Visualizations</small></div></div>
+              <details class="project-details">
+                <summary>Project details</summary>
+                <div class="project-details-content"><div class="project-results-grid"><div class="result-item"><strong>40</strong><small>Source columns</small></div><div class="result-item"><strong>83.31%</strong><small>Baseline Logistic Regression accuracy</small></div><div class="result-item"><strong>0.33</strong><small>Baseline positive-class F1</small></div></div><ul class="project-insights"><li>Explored heart-attack patterns across age categories and smoking status.</li><li>Compared health, lifestyle, and state-level indicators through visual analysis.</li><li>Class imbalance reduced positive-class F1 to 0.33 in the baseline model, motivating resampling experiments.</li></ul><p class="project-note">Baseline metrics come from the original imbalanced holdout split. Later synthetic-data experiments are not presented as final performance because they require a separate untouched test set. This is an educational analysis, not a clinical tool.</p></div>
+              </details>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">Explore repository & notebooks</a>
-            </div>
-            <div class="project-gallery" aria-label="Original healthcare project charts">
-              <figure><img src="assets/healthcare-cases-by-age.png" alt="Notebook chart showing heart attack cases by age category" width="1232" height="456" loading="lazy"><figcaption>Heart-attack cases by age category · Original notebook output</figcaption></figure>
-              <figure><img src="assets/healthcare-heart-attack-rate.png" alt="Notebook chart showing heart attack rate by smoker status" width="1232" height="456" loading="lazy"><figcaption>Heart-attack rate by smoking status · Original notebook output</figcaption></figure>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer"><span>Explore repository &amp; notebooks</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
           </article>
 
           <article class="project-card" data-category="quality">
-            <img class="project-image" src="assets/datapulse-project.svg" alt="Illustration of paired clean and dirty data quality benchmark files" width="640" height="300" loading="lazy">
+            <div class="project-cover"><div class="project-art" data-project="1" role="img" aria-label="Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Data Quality · Synthetic Benchmark</span>
               <h3>DataPulse Benchmark Suite</h3>
-              <p>Designed paired clean and dirty synthetic datasets to test data-quality rules across healthcare, finance, education, and e-commerce. This repository currently contains benchmark data and specifications, not a running analytics application.</p>
-              <div class="project-results">
-                <div class="project-results-title">Key Results</div>
-                <div class="project-results-grid">
-                  <div class="result-item"><strong>4</strong><small>Business domains</small></div>
-                  <div class="result-item"><strong>4,700</strong><small>Clean records</small></div>
-                  <div class="result-item"><strong>4,700</strong><small>Dirty records</small></div>
-                  <div class="result-item"><strong>6</strong><small>Quality dimensions</small></div>
-                </div>
-                <p class="project-note">Eight synthetic CSV files cover completeness, uniqueness, validity, consistency, accuracy, and timeliness scenarios.</p>
-              </div>
+              <p class="project-summary">Paired clean and dirty synthetic datasets to test data-quality rules across healthcare, finance, education, and e-commerce.</p>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>4</strong><small>Business domains</small></div><div class="result-item"><strong>4,700</strong><small>Clean records</small></div><div class="result-item"><strong>4,700</strong><small>Dirty records</small></div></div>
+              <details class="project-details">
+                <summary>Project details</summary>
+                <div class="project-details-content"><div class="project-results-grid"><div class="result-item"><strong>6</strong><small>Quality dimensions</small></div></div><p class="project-note">Eight synthetic CSV files cover completeness, uniqueness, validity, consistency, accuracy, and timeliness scenarios. The repository contains benchmark data and specifications, not a running analytics application.</p></div>
+              </details>
               <div class="tags"><span class="tag">Python</span><span class="tag">Synthetic Data</span><span class="tag">Data Quality</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer">Explore dataset specification</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer"><span>Explore dataset specification</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
           </article>
 
           <article class="project-card" data-category="analysis">
-            <img class="project-image" src="assets/movies-top-grossing.png" alt="Original notebook chart comparing the top ten grossing movies" width="1120" height="630" loading="lazy">
+            <div class="project-cover"><div class="project-art" data-project="2" role="img" aria-label="Concept illustration of cinema, film and ratings and revenue analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Exploratory Data Analysis</span>
               <h3>IMDb Movies Analysis</h3>
-              <p>Analyzed an IMDb dataset to explore movie ratings, gross collections, runtime, votes, genres, and director-level patterns.</p>
-              <div class="project-results">
-                <div class="project-results-title">Key Results</div>
-                <div class="project-results-grid">
-                  <div class="result-item"><strong>1,000</strong><small>Movie records</small></div>
-                  <div class="result-item"><strong>10</strong><small>Dataset columns</small></div>
-                  <div class="result-item"><strong>11</strong><small>Notebook chart outputs</small></div>
-                </div>
-                <p class="project-note">The notebook compares top-grossing titles, ratings, votes, runtime, and director-level totals.</p>
-              </div>
+              <p class="project-summary">Analyzed movie ratings, gross collections, runtime, votes, genres, and director-level patterns in an IMDb dataset.</p>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>1,000</strong><small>Movie records</small></div><div class="result-item"><strong>10</strong><small>Dataset columns</small></div><div class="result-item"><strong>11</strong><small>Notebook charts</small></div></div>
+              <details class="project-details">
+                <summary>Project details</summary>
+                <div class="project-details-content"><p class="project-note">The notebook compares top-grossing titles, ratings, votes, runtime, and director-level totals.</p></div>
+              </details>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer">Explore notebook</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Movies" target="_blank" rel="noopener noreferrer"><span>Explore notebook</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
           </article>
 
           <article class="project-card" data-category="analysis">
-            <img class="project-image" src="assets/motorcycle-top-prices.png" alt="Original notebook chart ranking the top twenty-five motorcycle prices" width="1180" height="630" loading="lazy">
+            <div class="project-cover"><div class="project-art" data-project="3" role="img" aria-label="Concept illustration of a motorcycle, listing comparisons, and pricing analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Web Scraping · Exploratory Analysis</span>
               <h3>Motorcycle Listings Analysis</h3>
-              <p>Collected motorcycle listing details and explored prices, brands, engine specifications, power, weight, ratings, and review counts.</p>
-              <div class="project-results">
-                <div class="project-results-title">Key Results</div>
-                <div class="project-results-grid">
-                  <div class="result-item"><strong>173</strong><small>Parsed listings retained</small></div>
-                  <div class="result-item"><strong>7</strong><small>Dataset fields</small></div>
-                  <div class="result-item"><strong>10</strong><small>Notebook chart outputs</small></div>
-                </div>
-                <p class="project-note">The current notebook demonstrates scraping and EDA. Engine-capacity parsing still needs validation; no regression model result is claimed.</p>
-              </div>
+              <p class="project-summary">Collected motorcycle listings and explored prices, brands, engine specifications, power, weight, ratings, and review counts.</p>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>173</strong><small>Parsed listings</small></div><div class="result-item"><strong>7</strong><small>Dataset fields</small></div><div class="result-item"><strong>10</strong><small>Notebook charts</small></div></div>
+              <details class="project-details">
+                <summary>Project details</summary>
+                <div class="project-details-content"><p class="project-note">The current notebook demonstrates scraping and EDA. Engine-capacity parsing still needs validation; no regression model result is claimed.</p></div>
+              </details>
               <div class="tags"><span class="tag">Python</span><span class="tag">Requests</span><span class="tag">BeautifulSoup</span><span class="tag">Pandas</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer">Explore notebook</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/motrocycle" target="_blank" rel="noopener noreferrer"><span>Explore notebook</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
           </article>
 
           <article class="project-card" data-category="ml">
-            <img class="project-image" src="assets/titanic-survival-by-class.png" alt="Original notebook chart comparing Titanic passenger survival rate by class" width="560" height="420" loading="lazy">
+            <div class="project-cover"><div class="project-art" data-project="4" role="img" aria-label="Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Classification · Learning Project</span>
               <h3>Titanic Survival Prediction</h3>
-              <p>Prepared passenger features and compared Decision Tree and Logistic Regression classifiers on the classic Titanic dataset.</p>
-              <div class="project-results">
-                <div class="project-results-title">Key Results</div>
-                <div class="project-results-grid">
-                  <div class="result-item"><strong>891</strong><small>Original passengers</small></div>
-                  <div class="result-item"><strong>84.27%</strong><small>Logistic Regression accuracy</small></div>
-                  <div class="result-item"><strong>0.81</strong><small>Survival-class F1 score</small></div>
-                </div>
-                <p class="project-note">Evaluation used a 178-passenger test split. The notebook also compares survival patterns by passenger class, sex, and embarkation port.</p>
-              </div>
+              <p class="project-summary">Prepared passenger features and compared Decision Tree and Logistic Regression classifiers on the classic Titanic dataset.</p>
+              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>891</strong><small>Passengers</small></div><div class="result-item"><strong>84.27%</strong><small>Logistic Regression accuracy</small></div><div class="result-item"><strong>0.81</strong><small>Survival-class F1</small></div></div>
+              <details class="project-details">
+                <summary>Project details</summary>
+                <div class="project-details-content"><p class="project-note">Evaluation used a 178-passenger test split. The notebook also compares survival patterns by passenger class, sex, and embarkation port.</p></div>
+              </details>
               <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Scikit-learn</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer">Explore notebook</a>
+              <a class="project-link" href="https://github.com/AbdalluHAhmed387/Titanic" target="_blank" rel="noopener noreferrer"><span>Explore notebook</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
             </div>
           </article>
         </div>
@@ -965,11 +1165,11 @@ html[data-style="swiss"] .footer {font-size:.83rem}
     const root = document.documentElement;
     root.classList.add("js-ready");
     const spotlightData = [
-      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project",art:"assets/healthcare-cases-by-age.png",alt:"Original notebook chart: heart attack cases by age category"},
-      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse",art:"assets/datapulse-project.svg",alt:"Illustration of paired clean and dirty synthetic datasets"},
-      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies",art:"assets/movies-top-grossing.png",alt:"Original notebook chart: top ten grossing movies"},
-      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle",art:"assets/motorcycle-top-prices.png",alt:"Original notebook chart: top twenty-five motorcycle prices"},
-      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic",art:"assets/titanic-survival-by-class.png",alt:"Original notebook chart: passenger survival rate by class"}
+      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project",alt:"Concept illustration of a heart, health records, and exploratory data analysis."},
+      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse",alt:"Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."},
+      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies",alt:"Concept illustration of cinema, film and ratings and revenue analysis."},
+      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle",alt:"Concept illustration of a motorcycle, listing comparisons, and pricing analysis."},
+      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic",alt:"Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."}
     ];
     const glyphs = {
       D:["11110","10001","10001","10001","10001","10001","11110"],
@@ -1001,10 +1201,9 @@ html[data-style="swiss"] .footer {font-size:.83rem}
       setText("spotlight-detail-value",p.detailValue);
       setText("spotlight-note",p.note);
       document.getElementById("spotlight-link").href="https://github.com/AbdalluHAhmed387/"+p.repo;
-      const spotlightImage = document.getElementById("spotlight-image");
-      const matchingArt = [...document.querySelectorAll(".project-card img")].find(img => img.getAttribute("src") === p.art || img.src.endsWith("/"+p.art));
-      spotlightImage.src = matchingArt ? matchingArt.src : p.art;
-      spotlightImage.alt = p.alt;
+      const spotlightArt = document.getElementById("spotlight-art");
+      spotlightArt.dataset.project = String(index);
+      spotlightArt.setAttribute("aria-label",p.alt);
       const bar = document.getElementById("spotlight-bar");
       bar.hidden = p.bar === null;
       bar.setAttribute("aria-label",p.barLabel || "");
@@ -1133,6 +1332,13 @@ html[data-style="swiss"] .footer {font-size:.83rem}
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", "Open navigation");
     }));
+    document.addEventListener("click", (event) => {
+      if (nav.classList.contains("open") && !header.contains(event.target)) {
+        nav.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded","false");
+        menuToggle.setAttribute("aria-label","Open navigation");
+      }
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && nav.classList.contains("open")) {
         nav.classList.remove("open");
