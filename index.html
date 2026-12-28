@@ -29,7 +29,7 @@
       try {
         const root = document.documentElement;
         const allowed = ["signal","aurora","swiss"];
-        const saved = localStorage.getItem("portfolio-style");
+        const saved = location.hash.match(/^#view-(signal|aurora|swiss)$/)?.[1] || localStorage.getItem("portfolio-style");
         const style = allowed.includes(saved) ? saved : "signal";
         const theme = localStorage.getItem("portfolio-theme-" + style) || (style === "signal" ? localStorage.getItem("portfolio-theme") : null);
         root.dataset.style = style;
@@ -1000,7 +1000,7 @@ html[data-style=signal] {
  & .project-card:has(.inspect-work:hover){border-color:var(--accent);transform:rotateX(2deg) translateZ(14px);box-shadow:none}
  & .project-card .project-link{margin-top:12px}
  & .intro-grid,& .bottom-grid{display:flex;flex-direction:column;gap:36vh}
- & #about,& #education{background:transparent;padding:22vh 0}
+ & #profile,& #education{background:transparent;padding:22vh 0}
  & .intro-grid>div,& .bottom-panel{width:min(600px,100%);padding:clamp(20px,4vw,48px);background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--line);border-radius:18px}
  & .skills-area,& #contact{align-self:flex-end}
  & .skill-card,& .service-card,& .contact-card,& .education-card,& .certificate-card{border-radius:10px}
@@ -1036,7 +1036,7 @@ html:has(#case-view[open]){overflow:hidden}
  & .project-card .project-body{padding:16px}
  & .section-heading h2{font-size:clamp(2rem,9vw,3.1rem)}
  & .intro-grid,& .bottom-grid{gap:26vh}
- & #about,& #education{padding:16vh 0}
+ & #profile,& #education{padding:16vh 0}
  & .section-heading p{font-size:.85rem}
  & .project-card .project-summary{font-size:.9rem}
  }
@@ -1168,6 +1168,40 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
  html[data-style=signal] .hero-actions{max-width:100%}
 }
 
+
+html[data-style] #about,html[data-style] #skills{scroll-margin-top:36px}
+html[data-style] .skill-card h3{font-size:clamp(.93rem,1.18vw,1.08rem);line-height:1.35;letter-spacing:-.02em}
+html[data-style] .skill-card .tags{display:flex;gap:6px;flex-wrap:wrap;margin:0}
+html[data-style] .skill-card .tag{font-size:.78rem!important;white-space:normal;overflow-wrap:anywhere;max-width:100%;padding:4px 7px}
+html[data-style] .courses{padding:15px 4px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted);margin:20px 0 0}
+.courses strong{color:var(--text);margin-right:12px;display:block}
+html:not([data-style=signal]) .intro-grid{display:block}
+html:not([data-style=signal]) #skills{width:100%}
+html:not([data-style=signal]) #profile{padding:42px 0 54px}
+html:not([data-style=signal]) .skill-groups{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+html[data-style=aurora] #about{background:linear-gradient(140deg,var(--surface-2),var(--surface));border-radius:26px;padding:clamp(20px,3vw,42px);border:1px solid var(--line);box-shadow:var(--shadow)}
+html[data-style=swiss] #about{border-block:1px solid var(--text);padding:26px 0}
+html[data-style=signal] #profile{padding:10svh 0}
+html[data-style=signal] #skills{width:min(65%,810px)}
+html[data-style=signal] .intro-grid{gap:32svh}
+html[data-style=signal] #about .chapter{margin-bottom:8px}
+html[data-style] #about .about-copy{font-size:clamp(.95rem,1.18vw,1.07rem);line-height:1.63}
+html[data-style] .skill-card{padding:17px}
+@media(max-width:1100px){
+ html:not([data-style=signal]) .skill-groups{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html[data-style=signal] #skills{width:84%}
+}
+@media(max-width:740px){
+ html[data-style=signal] #skills{width:100%}
+ html[data-style] #profile{padding:28px 0}
+ html[data-style] .courses{font-size:.85rem}
+ html[data-style] .skill-card{padding:14px}
+ html[data-style] .intro-grid{gap:22svh}
+ html[data-style] .skill-card .tag{font-size:.76rem!important}
+}
+@media(max-width:560px){
+ html[data-style] #skills .skill-groups{grid-template-columns:minmax(0,1fr);gap:10px}
+}
 </style>
 </head>
 <body>
@@ -1181,7 +1215,7 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
         <span class="brand-name">AbdalluH<span class="brand-surname"> Ahmed</span></span>
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
-        <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
         <button class="style-toggle" id="style-toggle" type="button" aria-label="Change style. Current style: Signal. Next style: Aurora" title="Change style: Signal → Aurora">
@@ -1207,10 +1241,10 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
           <span class="hero-badge">Available for internships & junior roles</span>
           <h1>AbdalluH <span>Ahmed<b style="font-weight:inherit">.</b></span><i aria-hidden="true" class="signature signal-only">AbdalluH</i></h1>
 <p class="signal-only hero-role">Data Scientist &amp; AI Engineer</p>
-          <p class="hero-role">Data Analyst / Aspiring Data Scientist</p>
-          <p class="hero-description">I explore real-world datasets, build Python analytics workflows, and evaluate machine learning models.</p>
+          <p class="hero-role">Data Scientist &amp; AI Engineer</p>
+          <p class="hero-description">I use Python and SQL to explore data, build predictive models and turn results into interactive dashboards.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>View Projects</a>
+            <a class="button button-primary" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>About Me</a>
             <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV.pdf" target="_blank" rel="noopener noreferrer">Download CV</a>
           </div>
           <div class="hero-socials" aria-label="Social profiles">
@@ -1225,38 +1259,43 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
             </a>
           </div>
         </div>
-        <aside class="hero-art" aria-label="Interactive project preview">
-          <div class="terminal-header"><span><i aria-hidden="true"></i>Project preview</span><span>5 projects</span></div>
-          <div class="spotlight-choices" role="group" aria-label="Choose a project to preview">
-            <button class="spotlight-choice" type="button" data-spotlight="0" aria-pressed="true">Healthcare</button>
-            <button class="spotlight-choice" type="button" data-spotlight="1" aria-pressed="false">DataPulse</button>
-            <button class="spotlight-choice" type="button" data-spotlight="2" aria-pressed="false">IMDb</button>
-            <button class="spotlight-choice" type="button" data-spotlight="3" aria-pressed="false">Bikes</button>
-            <button class="spotlight-choice" type="button" data-spotlight="4" aria-pressed="false">Titanic</button>
+        <button type="button" class="signal-only flight-control" aria-pressed="false">Pause motion</button>
+      </div>
+    </section>
+
+    <section class="section" id="profile">
+      <div class="container intro-grid">
+        <div id="about">
+          
+          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>About Me</h2>
+          <div class="about-copy">
+            <p>I'm AbdalluH, a <strong>Computer and Data Science student at Alexandria University</strong>. I completed the IBM Data Scientist track through Egypt’s Digital Egypt Pioneers Initiative.</p>
+            <p>I like working through the whole question, from finding gaps in a dataset to testing a model and explaining its predictions. For a heart health project, I compared three classifiers and built a Streamlit app with a Gemini chatbot.</p>
           </div>
-          <div class="terminal-body" aria-live="polite">
-            <p id="spotlight-title">Healthcare &amp; Heart Disease Analysis</p>
-            <div class="matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:2"></span><span class="data-cell" style="--i:3"></span><span class="data-cell" style="--i:4"></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="ai-cell" style="--i:14"></span><span class="ai-cell" style="--i:15"></span><span class="ai-cell" style="--i:16"></span><span class="ai-cell" style="--i:17"></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span class="ai-cell" style="--i:22"></span><span class="ai-cell" style="--i:23"></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:3"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="data-cell" style="--i:4"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span class="data-cell" style="--i:11"></span><span class="data-cell" style="--i:12"></span><span class="data-cell" style="--i:13"></span><span class="data-cell" style="--i:14"></span><span class="data-cell" style="--i:15"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:19"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:23"></span><span class="ai-cell" style="--i:24"></span><span class="ai-cell" style="--i:25"></span><span class="ai-cell" style="--i:26"></span><span class="ai-cell" style="--i:27"></span><span></span><span></span><span></span><span class="data-cell" style="--i:6"></span><span></span><span></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span class="data-cell" style="--i:12"></span><span></span><span></span><span></span><span class="data-cell" style="--i:16"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:20"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:24"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:0"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span></span><span></span><span class="data-cell" style="--i:11"></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="data-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:1"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="data-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="spotlight-visual project-art" id="spotlight-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div>
-            <p class="term-caption" id="spotlight-metric">Raw healthcare records</p>
-            <p class="term-number" id="spotlight-value">445,132</p>
-            <p class="term-sub" id="spotlight-sub">40 source columns · 17 visualizations</p>
-            <div class="spotlight-details">
-              <div class="term-metric">
-                <div><span id="spotlight-detail">Rows retained after cleaning</span><strong id="spotlight-detail-value">273,614</strong></div>
-                <div class="term-bar" id="spotlight-bar" role="img" aria-label="61.47 percent of original records retained"><i style="--value:61.47%"></i></div>
-              </div>
-            </div>
-            <div class="term-footer"><span id="spotlight-note">Educational analysis, not a clinical tool.</span><a id="spotlight-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">View project</a></div>
+          <div class="about-meta"><span class="meta-pill">Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
+        </div>
+        <div class="skills-area" id="skills">
+          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>My Skills</h2>
+          
+          <div class="skill-groups">
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/></svg>Programming &amp; databases</h3><div class="tags"><span class="tag">Python</span><span class="tag">R</span><span class="tag">SQL</span><span class="tag">MySQL</span><span class="tag">MongoDB</span><span class="tag">Joins</span><span class="tag">Stored procedures</span><span class="tag">Transactions</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Data analysis</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Data cleaning</span><span class="tag">EDA</span><span class="tag">Probability</span><span class="tag">Statistical analysis</span><span class="tag">Web scraping</span><span class="tag">BeautifulSoup</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg>Dashboards &amp; BI</h3><div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Power Query</span><span class="tag">Excel</span><span class="tag">Matplotlib</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Dash</span><span class="tag">Streamlit</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg>Machine learning</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Feature engineering</span><span class="tag">SMOTE</span></div></article>
+            <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 19h18M5 16l5-6 4 3 6-9m-6 0h6v6"/></svg>Model evaluation</h3><div class="tags"><span class="tag">Cross-validation</span><span class="tag">GridSearchCV</span><span class="tag">ROC AUC</span><span class="tag">Precision</span><span class="tag">Recall</span><span class="tag">F1 score</span><span class="tag">MLflow</span></div></article>
+            <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11v11H4zM9 20h11V9M8 9h3m-1.5-1.5v3"/></svg>Generative AI &amp; search</h3><div class="tags"><span class="tag">OpenAI API</span><span class="tag">Gemini API</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Prompt engineering</span><span class="tag">Embeddings</span><span class="tag">Semantic search</span><span class="tag">Pinecone</span></div></article>
+            <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7l11 3M6 7l4 12m7-9-7 9M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M14 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0M7 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>Graph analysis</h3><div class="tags"><span class="tag">NetworkX</span><span class="tag">Centrality</span><span class="tag">Community detection</span><span class="tag">Louvain</span><span class="tag">Label propagation</span><span class="tag">Modularity</span></div></article>
+            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>Development tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter Notebook</span></div></article>
           </div>
-        </aside><button type="button" class="signal-only flight-control" aria-pressed="false">Pause motion</button>
+          <p class="courses"><strong>University coursework</strong>Deep learning, data mining, big data analytics and cloud computing with AWS.</p>
+        </div>
       </div>
     </section>
 
     <div class="tech-strip">
       <div class="container tech-inner">
         <span class="tech-label">Toolkit</span>
-        <div class="tech-window"><div class="tech-track" id="tech-track"><div class="tech-group"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Streamlit</span><span>Git</span></div><div class="tech-group" aria-hidden="true"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Streamlit</span><span>Git</span></div></div></div>
+        <div class="tech-window"><div class="tech-track" id="tech-track"><div class="tech-group"><span>Python</span><span>SQL</span><span>Power BI</span><span>LangChain</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Streamlit</span><span>Git</span></div><div class="tech-group" aria-hidden="true"><span>Python</span><span>SQL</span><span>Power BI</span><span>LangChain</span><span>Pandas</span><span>NumPy</span><span>Scikit-learn</span><span>XGBoost</span><span>Matplotlib</span><span>Seaborn</span><span>Jupyter</span><span>Streamlit</span><span>Git</span></div></div></div>
         <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" aria-label="Pause toolkit animation">Pause</button>
       </div>
     </div>
@@ -1355,31 +1394,6 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container intro-grid">
-        <div>
-          
-          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>About Me</h2>
-          <div class="about-copy">
-            <p>I'm a <strong>Computer and Data Science student at Alexandria University</strong>. Through DEPI Data Science training and academic projects, I've practiced Python-based data cleaning, exploratory analysis, visualization, and introductory machine learning.</p>
-            <p>I enjoy investigating messy datasets, understanding patterns behind practical questions, and explaining findings clearly. I'm looking for a <strong>Data Analyst internship or junior opportunity</strong> in Alexandria or remote.</p>
-          </div>
-          <div class="about-meta"><span class="meta-pill">Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
-        </div>
-        <div class="skills-area" id="skills">
-          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>My Skills</h2>
-          
-          <div class="skill-groups">
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m8 8-5 4 5 4m8-8 5 4-5 4m-2-11-4 14"/></svg>Programming</h3><div class="tags"><span class="tag">Python</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/></svg>Data Analysis</h3><div class="tags"><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">EDA</span><span class="tag">Data Cleaning</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 22h8m-4-4v4m-5-9 3-3 3 2 4-5"/></svg>Visualization</h3><div class="tags"><span class="tag">Matplotlib</span><span class="tag">Seaborn</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg>Machine Learning</h3><div class="tags"><span class="tag">Scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Classification</span></div></article>
-            <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>Tools & Workflow</h3><div class="tags"><span class="tag">Jupyter</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Streamlit</span><span class="tag">BeautifulSoup</span><span class="tag">Requests</span></div></article>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="section section-alt" id="focus">
       <div class="container">
         <div class="section-heading"><div><h2>Areas of Focus</h2></div><p>Practical work across the data workflow, from preparing datasets to communicating patterns.</p></div>
@@ -1432,63 +1446,6 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
   <script>
     const root = document.documentElement;
     root.classList.add("js-ready");
-    const spotlightData = [
-      {word:"DATA",title:"Healthcare & Heart Disease Analysis",metric:"Raw healthcare records",value:"445,132",sub:"40 source columns · 17 visualizations",detail:"Rows retained after cleaning",detailValue:"273,614",bar:61.47,barLabel:"61.47 percent of original records retained",note:"Educational analysis, not a clinical tool.",repo:"Health-Care-Project",alt:"Concept illustration of a heart, health records, and exploratory data analysis."},
-      {word:"PULS",title:"DataPulse Benchmark Suite",metric:"Clean synthetic records",value:"4,700",sub:"4 domains · 6 quality dimensions",detail:"Paired dirty records",detailValue:"4,700",bar:null,note:"Synthetic benchmark datasets.",repo:"DataPulse",alt:"Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."},
-      {word:"IMDB",title:"IMDb Movies Analysis",metric:"Movie records",value:"1,000",sub:"10 dataset columns · 11 charts",detail:"Analysis topics",detailValue:"Ratings & revenue",bar:null,note:"Exploratory analysis.",repo:"Movies",alt:"Concept illustration of cinema, film and ratings and revenue analysis."},
-      {word:"BIKE",title:"Motorcycle Listings Analysis",metric:"Parsed listings retained",value:"173",sub:"7 dataset fields · 10 charts",detail:"Methods",detailValue:"Scraping & EDA",bar:null,note:"Engine-capacity parsing needs validation.",repo:"motrocycle",alt:"Concept illustration of a motorcycle, listing comparisons, and pricing analysis."},
-      {word:"SHIP",title:"Titanic Survival Prediction",metric:"Original passengers",value:"891",sub:"Decision Tree & Logistic Regression",detail:"Logistic Regression accuracy",detailValue:"84.27%",bar:84.27,barLabel:"84.27 percent accuracy on the 178-passenger test split",note:"178-passenger test split.",repo:"Titanic",alt:"Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."}
-    ];
-    const glyphs = {
-      D:["11110","10001","10001","10001","10001","10001","11110"],
-      A:["01110","10001","10001","11111","10001","10001","10001"],
-      T:["11111","00100","00100","00100","00100","00100","00100"],
-      P:["11110","10001","10001","11110","10000","10000","10000"],
-      U:["10001","10001","10001","10001","10001","10001","01110"],
-      L:["10000","10000","10000","10000","10000","10000","11111"],
-      S:["01111","10000","10000","01110","00001","00001","11110"],
-      I:["11111","00100","00100","00100","00100","00100","11111"],
-      M:["10001","11011","10101","10101","10001","10001","10001"],
-      B:["11110","10001","10001","11110","10001","10001","11110"],
-      K:["10001","10010","10100","11000","10100","10010","10001"],
-      E:["11111","10000","10000","11110","10000","10000","11111"],
-      H:["10001","10001","10001","11111","10001","10001","10001"]
-    };
-    const spotlightButtons = [...document.querySelectorAll(".spotlight-choice")];
-    const matrixCells = [...document.querySelectorAll(".matrix span")];
-    const setText = (id,text) => { document.getElementById(id).textContent = text; };
-    function showSpotlight(index) {
-      const p = spotlightData[index];
-      if (!p) return;
-      spotlightButtons.forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
-      setText("spotlight-title",p.title);
-      setText("spotlight-metric",p.metric);
-      setText("spotlight-value",p.value);
-      setText("spotlight-sub",p.sub);
-      setText("spotlight-detail",p.detail);
-      setText("spotlight-detail-value",p.detailValue);
-      setText("spotlight-note",p.note);
-      document.getElementById("spotlight-link").href="https://github.com/AbdalluHAhmed387/"+p.repo;
-      const spotlightArt = document.getElementById("spotlight-art");
-      spotlightArt.dataset.project = String(index);
-      spotlightArt.setAttribute("aria-label",p.alt);
-      const bar = document.getElementById("spotlight-bar");
-      bar.hidden = p.bar === null;
-      bar.setAttribute("aria-label",p.barLabel || "");
-      bar.querySelector("i").style.setProperty("--value",(p.bar || 0)+"%");
-      let pixels="";
-      for (let row=0;row<9;row++) {
-        pixels += "0"+(row===0 || row===8 ? "0".repeat(23) : [...p.word].map(char=>glyphs[char][row-1]).join("0"))+"00";
-      }
-      matrixCells.forEach((cell,i)=>{
-        const col=i%26;
-        const row=Math.floor(i/26);
-        cell.className=pixels[i]==="1" ? (col<13 ? "data-cell" : "ai-cell") : "";
-        cell.style.setProperty("--i",String((row+col)%28));
-      });
-    }
-    spotlightButtons.forEach(button=>button.addEventListener("click",()=>showSpotlight(Number(button.dataset.spotlight))));
-
     const motionToggle = document.getElementById("motion-toggle");
     const techTrack = document.getElementById("tech-track");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1545,7 +1502,7 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
         (style.id === "signal" ? storageRead("portfolio-theme") : null);
       return pref === "dark" || pref === "light" ? pref : style.defaultTheme;
     }
-    const initialStyle = styleFor(storageRead("portfolio-style") || root.dataset.style);
+    const initialStyle = styleFor(root.dataset.style || storageRead("portfolio-style"));
     root.dataset.style = initialStyle.id;
     root.dataset.theme = savedThemeFor(initialStyle);
     function updateStyleControl(announce=false) {
@@ -1726,7 +1683,7 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
  const deck=$('.deck-nav'),stage=$('.stage'),metal=$('#metal'),mc=metal.getContext('2d');
  const scenes=[...document.querySelectorAll('#projects>.container,.intro-grid>div,#focus>.container,.bottom-panel')];
  scenes.forEach((el,i)=>{
-  el.classList.add('scene');el.querySelector('h2')?.insertAdjacentHTML('afterbegin','<em class="signal-only chapter">'+['Selected work','My story','My toolkit','What I do','My studies','Training','Get in touch'][i]+'</em>');
+  el.classList.add('scene');el.querySelector('h2')?.insertAdjacentHTML('afterbegin','<em class="signal-only chapter">'+['My story','My toolkit','Selected work','What I do','My studies','Training','Get in touch'][i]+'</em>');
  });
  let index=0,visible=[],turn=0,tilt=0,still=false,time=0,w,h,dpr,last=0,raf=0,dist=0,px=0,py=0,x=0,y=0;
  const clamp=v=>Math.min(1,Math.max(0,v)),{sin,cos,PI,abs}=Math;
@@ -1866,7 +1823,7 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
   let offset=0;
   const rects=scenes.map(el=>{let top=0;for(let p=el;p;p=p.offsetParent)top+=p.offsetTop;top-=scrollY;return [el,{top,bottom:top+el.offsetHeight}]});
   for(let i=0;i<rects.length;i++){
-   const [el,r]=rects[i],mid=(r.top+r.bottom)*.5/h,sign=[0,1,-1,0,-1,1,-1][i];
+   const [el,r]=rects[i],mid=(r.top+r.bottom)*.5/h,sign=[1,-1,0,0,-1,1,-1][i];
    const near=clamp(Math.min(1-r.top/h,r.bottom/h)*2.25);
    offset-=sign*near*(w>740?.245:.12);
    const fade=quiet?1:clamp(Math.min(1-r.top/h,r.bottom/h)*3.4);
@@ -1882,6 +1839,10 @@ html[data-style=signal] .hero-copy .tool-orbit{top:var(--desktop-y)}
   if(!quiet)start();
  }
  function sync(){
+  const bio=$('#about'), host=signal()?$('.intro-grid'):$('.hero-grid');
+  if(bio.parentElement!==host){
+   if(signal())host.prepend(bio);else host.insertBefore(bio,control);
+  }
   root.classList.toggle('quiet',signal()&&(still||reducedMotion.matches));
   if(!signal()){hero.style.cssText='';layout();return}
   dist=scrollY/h;size();
