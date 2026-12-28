@@ -1202,6 +1202,8 @@ html[data-style] .skill-card{padding:17px}
 @media(max-width:560px){
  html[data-style] #skills .skill-groups{grid-template-columns:minmax(0,1fr);gap:10px}
 }
+@media(min-width:561px){.skill-groups>.skill-card:last-child{grid-column:1/-1}}
+@media(min-width:1101px){html:not([data-style=signal]) .skill-groups>.skill-card:last-child{grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -1284,7 +1286,6 @@ html[data-style] .skill-card{padding:17px}
             <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a4 4 0 0 0-4 4v1a4 4 0 0 0-3 4v2a3 3 0 0 0 3 3h1v3h3v-6H9v-3h3V3Zm0 0a4 4 0 0 1 4 4v1a4 4 0 0 1 3 4v2a3 3 0 0 1-3 3h-1v3h-3v-6h3v-3h-3V3Z"/></svg>Machine learning</h3><div class="tags"><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Regression</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Feature engineering</span><span class="tag">SMOTE</span></div></article>
             <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 19h18M5 16l5-6 4 3 6-9m-6 0h6v6"/></svg>Model evaluation</h3><div class="tags"><span class="tag">Cross-validation</span><span class="tag">GridSearchCV</span><span class="tag">ROC AUC</span><span class="tag">Precision</span><span class="tag">Recall</span><span class="tag">F1 score</span><span class="tag">MLflow</span></div></article>
             <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h11v11H4zM9 20h11V9M8 9h3m-1.5-1.5v3"/></svg>Generative AI &amp; search</h3><div class="tags"><span class="tag">OpenAI API</span><span class="tag">Gemini API</span><span class="tag">LangChain</span><span class="tag">Hugging Face</span><span class="tag">Prompt engineering</span><span class="tag">Embeddings</span><span class="tag">Semantic search</span><span class="tag">Pinecone</span></div></article>
-            <article class="skill-card"><h3><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7l11 3M6 7l4 12m7-9-7 9M3 7a3 3 0 1 0 6 0 3 3 0 1 0-6 0M14 10a3 3 0 1 0 6 0 3 3 0 1 0-6 0M7 19a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>Graph analysis</h3><div class="tags"><span class="tag">NetworkX</span><span class="tag">Centrality</span><span class="tag">Community detection</span><span class="tag">Louvain</span><span class="tag">Label propagation</span><span class="tag">Modularity</span></div></article>
             <article class="skill-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6M7 16h10"/></svg>Development tools</h3><div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Jupyter Notebook</span></div></article>
           </div>
           <p class="courses"><strong>University coursework</strong>Deep learning, data mining, big data analytics and cloud computing with AWS.</p>
