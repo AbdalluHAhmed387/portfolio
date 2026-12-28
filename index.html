@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-style="retro">
+<html lang="en" data-theme="dark" data-style="signal">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -23,15 +23,15 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=VT323&display=swap" rel="stylesheet">
   <script>
     (() => {
       try {
         const root = document.documentElement;
-        const allowed = ["retro","aurora","swiss"];
+        const allowed = ["signal","aurora","swiss"];
         const saved = localStorage.getItem("portfolio-style");
-        const style = allowed.includes(saved) ? saved : "retro";
-        const theme = localStorage.getItem("portfolio-theme-" + style) || (style === "retro" ? localStorage.getItem("portfolio-theme") : null);
+        const style = allowed.includes(saved) ? saved : "signal";
+        const theme = localStorage.getItem("portfolio-theme-" + style) || (style === "signal" ? localStorage.getItem("portfolio-theme") : null);
         root.dataset.style = style;
         root.dataset.theme = theme === "dark" || theme === "light" ? theme : (style === "swiss" ? "light" : "dark");
       } catch (_) {}
@@ -701,10 +701,10 @@ a,button {touch-action:manipulation}
   left:calc(-100% * var(--tile-col));top:calc(-100% * var(--tile-row));object-fit:fill!important;padding:0!important;margin:0;
   pointer-events:none;user-select:none;
 }
-html[data-style="retro"] .project-art .atlas-retro,
+html[data-style="signal"] .project-art .atlas-signal,
 html[data-style="aurora"] .project-art .atlas-aurora,
 html[data-style="swiss"] .project-art .atlas-swiss {display:block}
-html[data-style="retro"] .spotlight-visual.project-art {display:none}
+html[data-style="signal"] .spotlight-visual.project-art {display:none}
 html[data-style="aurora"] .spotlight-visual.project-art,
 html[data-style="swiss"] .spotlight-visual.project-art {display:block;height:auto;aspect-ratio:var(--project-art-ratio);margin:12px 0 15px}
 html[data-style="aurora"] .spotlight-visual.project-art {border-radius:13px;background:#1f1139}
@@ -743,8 +743,8 @@ html[data-style="swiss"] .spotlight-visual.project-art {border-radius:0;backgrou
 }
 .project-card .project-link:hover {border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
 .project-card .project-link svg {width:16px;height:16px;flex-shrink:0}
-html[data-style="retro"] .project-cover {background:#0A0014}
-html[data-style="retro"] .project-card .project-link {border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
+html[data-style="signal"] .project-cover {background:#0A0014}
+html[data-style="signal"] .project-card .project-link {border-color:color-mix(in srgb,var(--accent) 32%,var(--line))}
 html[data-style="aurora"] .project-card {border-radius:22px;box-shadow:0 15px 40px #09031830}
 html[data-style="aurora"] .project-card--featured {grid-template-columns:minmax(0,1fr) minmax(0,1.04fr)}
 html[data-style="aurora"] .project-card .project-cover {background:linear-gradient(135deg,#27134d,#17122f);border:0}
@@ -791,21 +791,21 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
  .nav-actions>.button {display:none}
  .nav-links {left:16px;right:16px;top:100%;max-height:calc(100dvh - 79px)}
  .hero,.hero-grid {min-width:0}
- html[data-style="retro"] .hero,html[data-style="aurora"] .hero,html[data-style="swiss"] .hero {padding:30px 0 28px}
- html[data-style="retro"] .hero-grid,html[data-style="aurora"] .hero-grid,html[data-style="swiss"] .hero-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:23px;align-items:start}
+ html[data-style="signal"] .hero,html[data-style="aurora"] .hero,html[data-style="swiss"] .hero {padding:30px 0 28px}
+ html[data-style="signal"] .hero-grid,html[data-style="aurora"] .hero-grid,html[data-style="swiss"] .hero-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:23px;align-items:start}
  .hero-copy {max-width:100%;margin:0}
  .hero-badge {font-size:.73rem;max-width:100%;line-height:1.45}
- html[data-style="retro"] .hero h1 {font-size:clamp(4.1rem,15.6vw,6.75rem);line-height:.8;margin:20px 0}
+ html[data-style="signal"] .hero h1 {font-size:clamp(4.1rem,15.6vw,6.75rem);line-height:.8;margin:20px 0}
  html[data-style="aurora"] .hero h1,html[data-style="swiss"] .hero h1 {font-size:clamp(3.1rem,12.5vw,5.5rem);line-height:.98;margin:18px 0}
  .hero h1 {max-width:100%;overflow-wrap:anywhere}
- html[data-style="retro"] .hero-role,html[data-style="aurora"] .hero-role,html[data-style="swiss"] .hero-role {font-size:clamp(1rem,4vw,1.12rem);line-height:1.45;margin-bottom:10px;letter-spacing:-.025em}
- html[data-style="retro"] .hero-description,html[data-style="aurora"] .hero-description,html[data-style="swiss"] .hero-description {font-size:.9rem;line-height:1.65}
+ html[data-style="signal"] .hero-role,html[data-style="aurora"] .hero-role,html[data-style="swiss"] .hero-role {font-size:clamp(1rem,4vw,1.12rem);line-height:1.45;margin-bottom:10px;letter-spacing:-.025em}
+ html[data-style="signal"] .hero-description,html[data-style="aurora"] .hero-description,html[data-style="swiss"] .hero-description {font-size:.9rem;line-height:1.65}
  .hero-actions {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
  .hero-actions .button {min-width:0;width:100%;min-height:46px;font-size:.8rem;padding:10px 8px;gap:7px}
  .hero-actions .button svg {width:15px;height:15px}
  .hero-socials {margin-top:16px;gap:9px}
  .hero-socials .social-icon {width:42px;height:42px}
- html[data-style="retro"] .hero-art,html[data-style="aurora"] .hero-art {width:100%;max-width:100%;padding:13px}
+ html[data-style="signal"] .hero-art,html[data-style="aurora"] .hero-art {width:100%;max-width:100%;padding:13px}
  html[data-style="swiss"] .hero-art {width:100%;max-width:100%;padding:10px 0 12px}
  html[data-style="swiss"] .hero-copy {padding:16px 0 0;border-right:0}
  .terminal-header {gap:8px;padding-bottom:10px}
@@ -815,7 +815,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
  .terminal-body {padding:12px 0 0!important}
  #spotlight-title {font-size:1.04rem!important;line-height:1.4!important}
  .matrix {margin:10px 0 12px;padding:8px;gap:3px}
- html[data-style="retro"] .term-number {font-size:clamp(3.4rem,13vw,4.75rem)}
+ html[data-style="signal"] .term-number {font-size:clamp(3.4rem,13vw,4.75rem)}
  html[data-style="aurora"] .term-number,html[data-style="swiss"] .term-number {font-size:clamp(2.65rem,11vw,3.65rem)}
  .term-caption,.term-sub {font-size:.76rem!important}
  .term-metric div:first-child {font-size:.75rem!important;gap:7px}
@@ -826,7 +826,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
  .motion-toggle {min-height:44px;min-width:52px;padding:7px 8px}
  .section,html[data-style="swiss"] .section {padding:39px 0}
  .section-heading {margin-bottom:18px;gap:8px;align-items:flex-start}
- html[data-style="retro"] .section-heading h2 {font-size:clamp(2.8rem,11.4vw,3.7rem);line-height:1}
+ html[data-style="signal"] .section-heading h2 {font-size:clamp(2.8rem,11.4vw,3.7rem);line-height:1}
  html[data-style="aurora"] .section-heading h2,html[data-style="swiss"] .section-heading h2 {font-size:clamp(2.25rem,9vw,3rem);line-height:1.05}
  .section-heading p {font-size:.89rem!important;line-height:1.5!important;margin:0}
  .js-ready .project-filter {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-bottom:15px}
@@ -952,9 +952,105 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
   html[data-style] .project-highlights .result-item small {font-size:.68rem}
 }
 
+.signal-only,#flight,.inspect-work{display:none}
+html[data-style=signal]{
+ --bg:#060708;--bg-soft:#0a0b0d;--surface:#101214;--surface-2:#181b1c;--text:#fafbf8;--muted:#c7cac8;--muted-2:#acb1ad;--line:#343839;--accent:#c4ff27;--accent-ink:#090c01;--accent-2:var(--accent);--success:var(--accent);--display:Inter,Arial,sans-serif;--mono:var(--display);--shadow:none
+}
+html[data-style=signal][data-theme=light]{--bg:#f6f8f2;--bg-soft:#eff3ea;--surface:#fff;--surface-2:#e9eee5;--text:#11160c;--muted:#374030;--muted-2:#515d49;--line:#c6cfbe;--accent:#426900;--accent-ink:white}
+html[data-style=signal] {
+ & .signal-only{display:block}
+ & #flight{display:block;position:fixed;inset:0;width:100%;height:100%;pointer-events:none;background:radial-gradient(ellipse at 72% 45%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 46%)}
+ & main,& footer{position:relative}
+ & .site-header{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+ & .brand-mark{background:transparent;color:var(--accent);border:0;box-shadow:none;width:50px;font:900 1.65rem Inter,sans-serif;letter-spacing:-.15em;transform:skew(-12deg)}
+ & .brand-mark svg,& .brand-name,& .hero-art,& .hero-description,& .hero:after,& .hero:before,& .tech-strip,& .hero-role:not(.signal-only){display:none}
+ & .brand-mark:before{content:'/AA'}
+ & .nav-links{text-transform:none;font-size:.81rem;font-weight:550}
+ & .button,& .icon-button,& .style-toggle,& .menu-toggle,& .social-icon,& .filter-button{border-radius:9px;box-shadow:none;font-weight:650}
+ & .hero{background:transparent;overflow:visible;padding:0;min-height:198svh}
+ & .hero-grid{display:flex;align-items:center;position:sticky;top:76px;min-height:calc(100svh - 76px);padding:42px 0}
+ & .hero-copy{width:fit-content;position:relative;transform-origin:left center}
+ & .hero-badge{font:550 .9rem var(--display);color:var(--text);text-transform:none;letter-spacing:-.02em}
+ & .hero-badge:before{border-radius:50%}
+ & .hero h1{position:relative;width:fit-content;text-transform:none;letter-spacing:-.08em;font:900 clamp(4.5rem,8.75vw,8.6rem)/.91 var(--display);letter-spacing:-.081em;text-shadow:none;margin:30px 0 56px}
+ & .hero h1 span{color:inherit;text-shadow:none}
+ & .hero h1 b{color:var(--accent);font-weight:inherit}
+ & .signature{position:absolute;bottom:-.75em;right:0;font:400 .56em/1 'Caveat',cursive;color:var(--accent);letter-spacing:-.07em;transform:rotate(-11deg);animation:sign 1.55s ease-out both}
+ & .hero-role.signal-only{font-size:clamp(1.25rem,2vw,1.8rem);font-weight:650;letter-spacing:-.05em}
+ & .hero-actions .button{padding:14px 24px;font-size:.93rem}
+ & .button-secondary,& .social-icon{background:var(--bg)}
+ & .flight-control{position:absolute;right:0;bottom:22px;padding:10px 15px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:25px;min-height:44px;cursor:pointer}
+ & .section{position:relative;padding:9vh 0;background:color-mix(in srgb,var(--bg) 84%,transparent)}
+ & .section-heading h2,& .subheading{font:800 clamp(2.35rem,5vw,4.5rem)/1 var(--display);letter-spacing:-.065em;text-shadow:none}
+ & .section-heading h2:after,& .subheading:after{content:'.';color:var(--accent)}
+ & .section-heading p{font-size:.95rem}
+ & .project-grid{perspective:1250px;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+ & .project-card{border-radius:16px;background:var(--surface);transition:transform .35s,border-color .35s;align-self:stretch}
+ & .project-card--featured{display:flex;grid-column:1/-1}
+ & .project-card--featured .project-cover{display:block;border-right:none}
+ & .project-card--featured .project-art{max-width:780px;margin:auto}
+ & .project-cover{background:#000;border-bottom:1px solid var(--line)}
+ & .project-card h3{font:750 clamp(1.4rem,2.25vw,2.25rem)/1.1 var(--display);letter-spacing:-.045em;margin:0}
+ & .project-card .project-body{padding:20px;gap:12px}
+ & .project-card .project-label{background:transparent;padding:0;border:0;color:var(--muted);font-size:.78rem;margin:0}
+ & .project-grid .project-body>:is(.project-details,.tags,.project-summary,.project-highlights,.project-link){display:none}
+ & .inspect-work{display:flex;align-items:center;justify-content:space-between;background:transparent;color:var(--accent);border:0;border-top:1px solid var(--line);padding:12px 0 0;font:600 .92rem var(--display);min-height:44px;cursor:pointer;margin-top:auto}
+ & .inspect-work:after{content:'';width:10px;height:10px;border-top:2px solid;border-right:2px solid;margin-right:5px}
+ & .inspect-work:before{position:absolute;inset:0;content:''}
+ & .project-card:has(.inspect-work:hover){border-color:var(--accent);transform:rotateX(2deg) translateZ(14px);box-shadow:none}
+ & .project-card .project-link{margin-top:12px}
+ & .intro-grid,& .bottom-grid{display:flex;flex-direction:column;gap:36vh}
+ & #about,& #education{background:transparent;padding:22vh 0}
+ & .intro-grid>div,& .bottom-panel{width:min(600px,100%);padding:clamp(20px,4vw,48px);background:color-mix(in srgb,var(--bg) 94%,transparent);border:1px solid var(--line);border-radius:18px}
+ & .skills-area,& #contact{align-self:flex-end}
+ & .skill-card,& .service-card,& .contact-card,& .education-card,& .certificate-card{border-radius:10px}
+ & .subheading{font-size:clamp(2.2rem,4vw,3.6rem)}
+ & .about-copy{font-size:1rem}
+ & .filter-button{min-height:44px}
+ & .section-heading{margin-bottom:24px}
+ & .project-card .project-summary{font-size:1rem}
+ & .footer{background:var(--bg)}
+}
+@keyframes sign{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+#case-view{background:var(--bg);color:var(--text);border:none;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;overflow:auto}
+#case-view[open]{animation:enterCase .32s ease-out}
+@keyframes enterCase{from{opacity:0;transform:scale(.9)}}
+#case-view .case-bar{position:sticky;top:0;z-index:5;padding:14px 5%;background:var(--bg);display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+#case-view button{min-height:44px;padding:10px 16px;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:24px;cursor:pointer}
+#case-view .project-card{max-width:1080px;margin:4vh auto;display:flex;border:0;transform:none;box-shadow:none}
+#case-view .project-body{padding:clamp(16px,4vw,48px)}
+#case-view .project-art{max-width:860px;margin:auto}
+html:has(#case-view[open]){overflow:hidden}
+@media(max-width:740px){
+ html[data-style=signal]{
+ & .hero{min-height:186svh}
+ & .hero-grid{top:66px;min-height:calc(100svh - 66px);align-items:flex-start;padding:5svh 0 33svh}
+ & .hero-copy{width:100%}
+ & .hero h1{font-size:clamp(3.75rem,min(18.7vw,10svh),6rem);margin:20px 0 39px}
+ & .hero-badge{font-size:.77rem}
+ & .hero-role.signal-only{font-size:clamp(1rem,4.9vw,1.35rem)}
+ & .hero-actions .button{padding:10px 4px;font-size:.81rem}
+ & .hero-socials{margin-top:12px}
+ & .flight-control{font-size:.75rem;bottom:10px}
+ & .project-grid{grid-template-columns:1fr;gap:16px}
+ & .project-card .project-body{padding:16px}
+ & .section-heading h2{font-size:clamp(2rem,9vw,3.1rem)}
+ & .intro-grid,& .bottom-grid{gap:26vh}
+ & #about,& #education{padding:16vh 0}
+ & .section-heading p{font-size:.85rem}
+ & .project-card .project-summary{font-size:.9rem}
+ }
+}
+@media(prefers-reduced-motion:reduce){html[data-style=signal] .hero{min-height:0}html[data-style=signal] .flight-control{display:none}}
+html[data-style=signal] .hero-copy:focus-within{opacity:1!important}
+html[data-style=signal] .hero:has(.flight-control[aria-pressed=true]){min-height:0}
+html[data-style=signal] .hero-copy{max-width:100%}
+html[data-style=signal] body{overflow-x:clip}
+
 </style>
 </head>
 <body>
+<canvas id="flight" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
@@ -967,9 +1063,9 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
         <a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="style-toggle" id="style-toggle" type="button" aria-label="Change style. Current style: Retro CRT. Next style: Aurora" title="Change style: Retro CRT → Aurora">
+        <button class="style-toggle" id="style-toggle" type="button" aria-label="Change style. Current style: Signal. Next style: Aurora" title="Change style: Signal → Aurora">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v7M13.5 17.5h7"/></svg>
-          <span class="style-prefix">Style:</span><span id="style-label">Retro</span>
+          <span class="style-prefix">Style:</span><span id="style-label">Signal</span>
         </button>
         <span class="style-status" id="style-status" role="status" aria-live="polite"></span>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
@@ -988,7 +1084,8 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
       <div class="container hero-grid">
         <div class="hero-copy">
           <span class="hero-badge">Available for internships & junior roles</span>
-          <h1>AbdalluH <span>Ahmed.</span></h1>
+          <h1>AbdalluH <span>Ahmed<b style="font-weight:inherit">.</b></span><i aria-hidden="true" class="signature signal-only">AbdalluH</i></h1>
+<p class="signal-only hero-role">Data Scientist &amp; AI Engineer</p>
           <p class="hero-role">Data Analyst / Aspiring Data Scientist</p>
           <p class="hero-description">I explore real-world datasets, build Python analytics workflows, and evaluate machine learning models.</p>
           <div class="hero-actions">
@@ -1019,7 +1116,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
           <div class="terminal-body" aria-live="polite">
             <p id="spotlight-title">Healthcare &amp; Heart Disease Analysis</p>
             <div class="matrix" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:2"></span><span class="data-cell" style="--i:3"></span><span class="data-cell" style="--i:4"></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="ai-cell" style="--i:14"></span><span class="ai-cell" style="--i:15"></span><span class="ai-cell" style="--i:16"></span><span class="ai-cell" style="--i:17"></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span class="ai-cell" style="--i:22"></span><span class="ai-cell" style="--i:23"></span><span></span><span></span><span></span><span></span><span class="data-cell" style="--i:3"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="data-cell" style="--i:4"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="data-cell" style="--i:5"></span><span></span><span></span><span></span><span class="data-cell" style="--i:9"></span><span></span><span class="data-cell" style="--i:11"></span><span class="data-cell" style="--i:12"></span><span class="data-cell" style="--i:13"></span><span class="data-cell" style="--i:14"></span><span class="data-cell" style="--i:15"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:19"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:23"></span><span class="ai-cell" style="--i:24"></span><span class="ai-cell" style="--i:25"></span><span class="ai-cell" style="--i:26"></span><span class="ai-cell" style="--i:27"></span><span></span><span></span><span></span><span class="data-cell" style="--i:6"></span><span></span><span></span><span></span><span class="data-cell" style="--i:10"></span><span></span><span class="data-cell" style="--i:12"></span><span></span><span></span><span></span><span class="data-cell" style="--i:16"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:20"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:24"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:0"></span><span></span><span></span><span></span><span class="data-cell" style="--i:7"></span><span></span><span></span><span></span><span class="data-cell" style="--i:11"></span><span></span><span class="data-cell" style="--i:13"></span><span></span><span></span><span></span><span class="data-cell" style="--i:17"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:21"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:25"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:1"></span><span></span><span></span><span></span><span class="data-cell" style="--i:8"></span><span class="data-cell" style="--i:9"></span><span class="data-cell" style="--i:10"></span><span class="data-cell" style="--i:11"></span><span></span><span></span><span class="data-cell" style="--i:14"></span><span></span><span></span><span></span><span class="data-cell" style="--i:18"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:22"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:26"></span><span></span><span></span><span></span><span class="ai-cell" style="--i:2"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-            <div class="spotlight-visual project-art" id="spotlight-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div>
+            <div class="spotlight-visual project-art" id="spotlight-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div>
             <p class="term-caption" id="spotlight-metric">Raw healthcare records</p>
             <p class="term-number" id="spotlight-value">445,132</p>
             <p class="term-sub" id="spotlight-sub">40 source columns · 17 visualizations</p>
@@ -1031,7 +1128,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
             </div>
             <div class="term-footer"><span id="spotlight-note">Educational analysis, not a clinical tool.</span><a id="spotlight-link" href="https://github.com/AbdalluHAhmed387/Health-Care-Project" target="_blank" rel="noopener noreferrer">View project</a></div>
           </div>
-        </aside>
+        </aside><button type="button" class="signal-only flight-control" aria-pressed="false">Pause motion</button>
       </div>
     </section>
 
@@ -1055,7 +1152,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
         </div>
         <div class="project-grid">
           <article class="project-card project-card--featured" data-category="analysis ml">
-            <div class="project-cover"><div class="project-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Healthcare · Data Analysis · Classification</span>
               <h3>Healthcare &amp; Heart Disease Analysis</h3>
@@ -1071,7 +1168,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
           </article>
 
           <article class="project-card" data-category="quality">
-            <div class="project-cover"><div class="project-art" data-project="1" role="img" aria-label="Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="1" role="img" aria-label="Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Data Quality · Synthetic Benchmark</span>
               <h3>DataPulse Benchmark Suite</h3>
@@ -1087,7 +1184,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
           </article>
 
           <article class="project-card" data-category="analysis">
-            <div class="project-cover"><div class="project-art" data-project="2" role="img" aria-label="Concept illustration of cinema, film and ratings and revenue analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="2" role="img" aria-label="Concept illustration of cinema, film and ratings and revenue analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Exploratory Data Analysis</span>
               <h3>IMDb Movies Analysis</h3>
@@ -1103,7 +1200,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
           </article>
 
           <article class="project-card" data-category="analysis">
-            <div class="project-cover"><div class="project-art" data-project="3" role="img" aria-label="Concept illustration of a motorcycle, listing comparisons, and pricing analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="3" role="img" aria-label="Concept illustration of a motorcycle, listing comparisons, and pricing analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Web Scraping · Exploratory Analysis</span>
               <h3>Motorcycle Listings Analysis</h3>
@@ -1119,7 +1216,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
           </article>
 
           <article class="project-card" data-category="ml">
-            <div class="project-cover"><div class="project-art" data-project="4" role="img" aria-label="Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."><img class="atlas-img atlas-retro" src="assets/project-art-retro.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="4" role="img" aria-label="Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Classification · Learning Project</span>
               <h3>Titanic Survival Prediction</h3>
@@ -1207,7 +1304,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
         </div>
       </div>
     </section>
-  </main>
+  </main><dialog id="case-view"><div class="case-bar"><button type="button" class="close-case">Close</button><button type="button" class="next-case">Next project</button></div><div class="case-content"></div></dialog>
 
   <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> AbdalluH Ahmed. All rights reserved.</span><a class="back-top" href="#home">Back to top</a></div></footer>
 
@@ -1311,7 +1408,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
     const emailAddress = "abdalluhahmedfathy@gmail.com";
 
     const styles = [
-      {id:"retro",label:"Retro",name:"Retro CRT",defaultTheme:"dark"},
+      {id:"signal",label:"Signal",name:"Signal",defaultTheme:"dark"},
       {id:"aurora",label:"Aurora",name:"Aurora",defaultTheme:"dark"},
       {id:"swiss",label:"Swiss",name:"Swiss Editorial",defaultTheme:"light"}
     ];
@@ -1324,7 +1421,7 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
     const styleFor = id => styles.find(item => item.id === id) || styles[0];
     function savedThemeFor(style) {
       const pref = styleThemes[style.id] || storageRead("portfolio-theme-" + style.id) ||
-        (style.id === "retro" ? storageRead("portfolio-theme") : null);
+        (style.id === "signal" ? storageRead("portfolio-theme") : null);
       return pref === "dark" || pref === "light" ? pref : style.defaultTheme;
     }
     const initialStyle = styleFor(storageRead("portfolio-style") || root.dataset.style);
@@ -1467,6 +1564,132 @@ html[data-style="swiss"] .project-card .project-link:hover {color:var(--accent);
     updateScrollUI();
 
     document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  
+;(()=>{
+ const canvas=document.querySelector('#flight'), hero=document.querySelector('.hero-copy'), control=document.querySelector('.flight-control');
+ const modal=document.querySelector('#case-view'), slot=modal.querySelector('.case-content');
+ let current=0;
+ function openCase(i){
+  current=i;
+  const copy=projectCards[i].cloneNode(true);
+  copy.className='project-card';copy.hidden=false;
+  copy.querySelector('.inspect-work').remove();
+  copy.querySelector('details').open=true;
+  copy.querySelectorAll('img:not(.atlas-signal)').forEach(el=>el.remove());
+  copy.querySelector('img').loading='eager';
+  slot.replaceChildren(copy);
+  modal.setAttribute('aria-label',copy.querySelector('h3').textContent);
+  if(!modal.open)modal.showModal();
+  modal.scrollTop=0;modal.querySelector('button').focus({preventScroll:true});
+ }
+ projectCards.forEach((card,i)=>{
+  let btn=document.createElement('button');btn.className='inspect-work';btn.textContent='View project';
+  btn.setAttribute('aria-label','View '+card.querySelector('h3').textContent);
+  btn.onclick=()=>openCase(i);card.querySelector('.project-body').append(btn);
+ });
+ modal.querySelector('.close-case').onclick=()=>modal.close();
+ modal.querySelector('.next-case').onclick=()=>{
+  let i=current;do{i=(i+1)%projectCards.length}while(projectCards[i].hidden);openCase(i);
+ };
+ modal.addEventListener('close',()=>{slot.replaceChildren();start()});
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:false});
+ const ctx=gl?null:canvas.getContext('2d');
+ let draw;
+ if(gl){
+  const prog=gl.createProgram();
+  function shader(type,src){const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);gl.attachShader(prog,sh)}
+  shader(gl.VERTEX_SHADER,`attribute vec3 p; attribute vec3 props;
+   uniform vec2 scale,center; uniform float ratio;
+   varying vec2 color;void main(){
+    gl_Position=vec4(p.xy*scale+center*p.z,0.,p.z);
+    gl_PointSize=clamp(props.x*ratio/p.z,1.,9.*ratio);
+    color=props.yz;
+   }`);
+  shader(gl.FRAGMENT_SHADER,`precision mediump float;varying vec2 color;uniform float light;
+   void main(){float d=length(gl_PointCoord-0.5);if(d>.5)discard;
+   vec3 ink=mix(vec3(.93,.97,1.),vec3(.73,1.,.025),color.x);
+   ink=mix(ink,mix(vec3(.14,.2,.14),vec3(.22,.43,.0),color.x),light);
+   gl_FragColor=vec4(ink,color.y*(1.-smoothstep(.18,.5,d)));}`);
+  gl.linkProgram(prog);gl.useProgram(prog);gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  ['p','props'].forEach((name,i)=>{let a=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,i*12)});
+  const loc=k=>gl.getUniformLocation(prog,k),scale=loc('scale'),center=loc('center'),ratio=loc('ratio'),light=loc('light');
+  draw=(data,count,cx,cy,f,day)=>{
+   gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT);
+   gl.uniform2f(scale,2*f/w,-2*f/h);gl.uniform2f(center,2*cx/w-1,1-2*cy/h);gl.uniform1f(ratio,dpr);gl.uniform1f(light,day?1:0);
+   gl.bufferData(gl.ARRAY_BUFFER,data.subarray(0,count),gl.DYNAMIC_DRAW);gl.drawArrays(gl.POINTS,0,count/6);
+  };
+ }else if(ctx){
+  draw=(a,n,cx,cy,f,day)=>{
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+   for(let i=0;i<n;i+=6){let z=a[i+2],size=Math.max(.72,Math.min(6,a[i+3]/z)*.66);
+    ctx.fillStyle=a[i+4]?(day?'#426900':'#c2ff22'):(day?'#1f2f25':'#f4f8ff');ctx.globalAlpha=a[i+5];
+    ctx.fillRect(cx+a[i]*f/z,cy+a[i+1]*f/z,size,size);
+   }
+  };
+ }else return;
+ let w,h,dpr,raf=0,last=0,time=0,dist=0,px=0,py=0,x=0,y=0,still=false;
+ const a=new Float32Array(42000*6),stars=Array.from({length:1250},()=>[Math.random()*6.28,1.45+Math.random()*4,Math.random()*26,Math.random()]);
+ const clamp=t=>Math.max(0,Math.min(1,t)),sin=Math.sin,cos=Math.cos;
+ function size(){w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.65);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ function active(){return root.dataset.style==='signal'&&!document.hidden&&!modal.open}
+ function start(){if(!raf&&active())raf=requestAnimationFrame(frame)}
+ function frame(now){
+  raf=0;if(!active())return;
+  const frozen=still||reducedMotion.matches,small=w<=740;
+  if(!frozen&&now-last<(small||!gl?32:16)){start();return}
+  const dt=Math.min(.06,(now-last)/1000);last=now;
+  if(!frozen){time+=dt;dist+=(scrollY/h-dist)*(1-Math.exp(-dt*9));x+=(px-x)*.065;y+=(py-y)*.065}
+  const dive=clamp(dist*2.45),cam=dist*10+time*.33;
+  const cx=w*((small?.53:.757)*(1-dive)+(.52+.19*sin(dist*2))*dive)+x*w*.035;
+  const cy=h*((small?.795:.48)*(1-dive)+.5*dive)+y*h*.035;
+  const f=Math.min(w*.73,h*.76)*(small?.93:1);
+  let n=0;
+  function point(X,Y,Z,r,c,alpha){
+   if(Z<.42||alpha<.018)return;
+   const sx=cx+X*f/Z,sy=cy+Y*f/Z;
+   if(sx<0||sx>w||sy<0||sy>h)return;
+   const mask=small?clamp((sy/h-.51)*5):clamp((sx/w-.35)*4.6);
+   a[n++]=X;a[n++]=Y;a[n++]=Z;a[n++]=r;a[n++]=c;a[n++]=alpha*(mask+(1-mask)*(.032+.87*dive));
+  }
+  const speed=small||!gl?216:326,cols=small||!gl?25:39;
+  for(let i=speed;i>=0;i--){
+   const z=(i+1-(cam*speed/24)%1)*24/speed;
+   if(z<.43)continue;
+   const world=z+cam,tw=world*.57+time*.13;
+   const bx=.93*sin(world*.36)-.93*sin(cam*.36)+x*.23;
+   const by=.66*cos(world*.4)-.66*cos(cam*.4)+y*.18;
+   const opacity=clamp((z-.44)/1.6)*clamp((24-z)/12);
+   for(let side=0;side<2;side++){
+    const t=tw+side*Math.PI;
+    for(let j=0;j<cols;j++){
+     const u=j/(cols-1)-.5,angle=t+u*(1.2+.44*sin(world*.52)),r=1.28+.25*sin(world*.7+u*5);
+     let X=bx+r*cos(angle),Y=by+r*sin(angle);
+     const wave=sin(world*.86+u*2+side*2.65+time*.28);
+     X=X*dive+(1-dive)*((z-5.6)*.64+.17*sin(t)+.27*u);
+     Y=Y*dive+(1-dive)*(.61*wave+u*.93-(z-5.6)*.265);
+     const Z=z+(1-dive)*(2.18+.34*cos(t+u*2));
+     const edge=j===0||j===cols-1;
+     point(X,Y,Z,edge?19:12+4*sin(i*27+j*57),side,opacity*(edge?.98:.65+.29*cos(u*8))*(dive+(1-dive)*clamp((13-z)/4)));
+    }
+   }
+  }
+  for(const [ang,r,z0,l] of stars){
+   const z=(z0+26-cam%26)%26;
+   point(cos(ang)*r,sin(ang)*r,z,6+l*12,l>.52?1:0,clamp(z-.43)*(.13+l*.65));
+  }
+  draw(a,n,cx,cy,f,root.dataset.theme==='light');
+  hero.style.transform=frozen?'':'translate3d(0,'+(-dive*45)+'px,0) scale('+(1+dive*.1)+')';
+  hero.style.opacity=frozen?'1':String(1-.86*dive);
+  if(!frozen)start();
+ }
+ control.onclick=()=>{still=!still;control.textContent=still?'Resume motion':'Pause motion';control.setAttribute('aria-pressed',String(still));start()};
+ window.addEventListener('pointermove',e=>{px=e.clientX/w-.5;py=e.clientY/h-.5},{passive:true});
+ window.addEventListener('resize',()=>{size();start()});document.addEventListener('visibilitychange',start);reducedMotion.addEventListener('change',start);
+ new MutationObserver(()=>{if(root.dataset.style!=='signal'){hero.style.removeProperty('opacity');hero.style.removeProperty('transform')}else{dist=scrollY/h;start()}}).observe(root,{attributes:true,attributeFilter:['data-style','data-theme']});
+ size();start();
+})();
+</script>
 </body>
 </html>
