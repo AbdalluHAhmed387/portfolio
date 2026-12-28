@@ -1,0 +1,30 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AbdalluH Ahmed · مقارنة التصميمات</title>
+<style>
+*{box-sizing:border-box}body{background:#17191e;color:#f5f5f6;font:15px Arial,sans-serif;margin:0;height:100dvh;display:flex;flex-direction:column}header,nav,.bar{display:flex;align-items:center;gap:6px}header{padding:12px 16px;justify-content:space-between;flex-wrap:wrap}strong{font-size:18px}button,a{color:inherit;font:inherit;border:none;cursor:pointer;text-decoration:none}button{background:#2c3038;border-radius:9px;min-height:42px;padding:7px 14px}button[aria-pressed=true]{background:#f6f7fa;color:#191a1f}main{direction:ltr;display:flex;gap:12px;min-height:0;flex:1;padding:0 12px 12px}section{min-width:0;flex:1;display:flex;flex-direction:column;background:#24272f;border:1px solid #41434c;border-radius:16px;overflow:hidden}iframe{border:0;flex:1;width:100%;min-height:0;background:#121319}a{display:flex;padding:13px 14px;justify-content:space-between;font-weight:600}a span{font-size:13px;color:#c6c9cf}a:hover span{color:white}.bar{display:none}
+@media(max-width:999px){.bar{display:flex;direction:ltr;justify-content:center;padding:0 6px 8px}.bar button{flex:1}section:not(.current){display:none}header{justify-content:center;padding:7px 5px}header strong{display:none}nav{width:100%;justify-content:center}button{font-size:14px;flex:1;white-space:nowrap;padding:6px}main{padding:0 5px 5px}a{padding:9px 12px}}
+</style>
+<header><strong>عبدالله أحمد · مقارنة التصميمات</strong><nav><button data-id="home">البداية</button><button data-id="about">عني</button><button data-id="skills" aria-pressed="true">المهارات</button><button data-id="projects">المشاريع</button><button data-id="contact">التواصل</button></nav></header>
+<div class="bar"></div><main></main>
+<script>
+const rootURL='https://htmlpreview.github.io/?https://github.com/AbdalluHAhmed387/portfolio/blob/f02b84b16beb27b4eb8390f143b20bc787b7eac0/index.html#view-';
+const main=document.querySelector('main'), bar=document.querySelector('.bar');
+let part='skills';
+function jump(frame){
+ const d=frame.contentDocument;if(!d?.documentElement.classList.contains('js-ready'))return;
+ d.querySelector('dialog[open]')?.close();
+ const target=d.getElementById(part);if(!target)return;
+ let y=0;for(let p=target;p;p=p.offsetParent)y+=p.offsetTop;
+ frame.contentWindow.scrollTo({top:Math.max(0,y-(part==='projects'?68:102)),behavior:'instant'});
+ if(part==='skills'&&d.documentElement.dataset.style==='swiss')requestAnimationFrame(()=>d.getElementById('skill-layout')?.click());
+}
+for(const name of ['Signal','Aurora','Swiss']){
+ const section=document.createElement('section'),f=document.createElement('iframe'),url=rootURL+name.toLowerCase(),link=document.createElement('a'),btn=document.createElement('button');
+ btn.textContent=name;bar.append(btn);btn.setAttribute('aria-pressed',name==='Signal');
+ if(name==='Signal')section.className='current';
+ btn.onclick=()=>{for(const b of bar.children)b.setAttribute('aria-pressed',b===btn);for(const s of main.children)s.classList.toggle('current',s===section);requestAnimationFrame(()=>jump(f))};
+ link.href=url;link.target='_blank';link.rel='noopener';link.innerHTML=name+'<span>↗ فتح بالحجم الكامل</span>';
+ f.title=name;f.onload=async()=>{for(let i=0;i<100&&!f.contentDocument?.documentElement.classList.contains('js-ready');i++)await new Promise(r=>setTimeout(r,120));await f.contentDocument.fonts.ready;jump(f)};
+ f.src=url;section.append(link,f);main.append(section);
+}
+for(const b of document.querySelectorAll('nav button'))b.onclick=()=>{part=b.dataset.id;for(const el of b.parentElement.children)el.setAttribute('aria-pressed',el===b);document.querySelectorAll('iframe').forEach(jump)};
+</script></html>
