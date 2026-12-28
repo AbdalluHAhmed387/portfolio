@@ -972,7 +972,7 @@ html[data-style=signal] {
  & .hero-copy{width:fit-content;position:relative;transform-origin:left center}
  & .hero-badge{font:550 .9rem var(--display);color:var(--text);text-transform:none;letter-spacing:-.02em}
  & .hero-badge:before{border-radius:50%}
- & .hero h1{position:relative;width:fit-content;text-transform:none;letter-spacing:-.08em;font:900 clamp(4.5rem,8.75vw,8.6rem)/.91 var(--display);letter-spacing:-.081em;text-shadow:none;margin:30px 0 56px}
+ & .hero h1{position:relative;width:fit-content;text-transform:none;letter-spacing:-.08em;font:900 clamp(4.5rem,8.75vw,8.6rem)/.91 var(--display);letter-spacing:-.058em;text-shadow:none;margin:30px 0 56px}
  & .hero h1 span{color:inherit;text-shadow:none}
  & .hero h1 b{color:var(--accent);font-weight:inherit}
  & .signature{position:absolute;bottom:-.75em;right:0;font:400 .56em/1 'Caveat',cursive;color:var(--accent);letter-spacing:-.07em;transform:rotate(-11deg);animation:sign 1.55s ease-out both}
@@ -1011,7 +1011,7 @@ html[data-style=signal] {
  & .project-card .project-summary{font-size:1rem}
  & .footer{background:var(--bg)}
 }
-@keyframes sign{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes sign{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(-30%)}}
 #case-view{background:var(--bg);color:var(--text);border:none;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;overflow:auto}
 #case-view[open]{animation:enterCase .32s ease-out}
 @keyframes enterCase{from{opacity:0;transform:scale(.9)}}
@@ -1514,7 +1514,7 @@ html[data-style=signal] body{overflow-x:clip}
       if (!motionPreference.matches) {
         root.classList.add("has-motion");
         const revealTargets = document.querySelectorAll(
-          ".hero-copy, .hero-art, .stats-bar, .section-heading, .intro-grid > div, .service-card, .project-card, .bottom-panel"
+          ".hero-art, .stats-bar, .section-heading, .intro-grid > div, .service-card, .project-card, .bottom-panel"
         );
         const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
@@ -1642,7 +1642,7 @@ html[data-style=signal] body{overflow-x:clip}
   const dt=Math.min(.06,(now-last)/1000);last=now;
   if(!frozen){time+=dt;dist+=(scrollY/h-dist)*(1-Math.exp(-dt*9));x+=(px-x)*.065;y+=(py-y)*.065}
   const dive=clamp(dist*2.45),cam=dist*10+time*.33;
-  const cx=w*((small?.53:.757)*(1-dive)+(.52+.19*sin(dist*2))*dive)+x*w*.035;
+  const cx=w*((small?.53:.757)*(1-dive)+(.50+.08*sin(dist*2))*dive)+x*w*.035;
   const cy=h*((small?.795:.48)*(1-dive)+.5*dive)+y*h*.035;
   const f=Math.min(w*.73,h*.76)*(small?.93:1);
   let n=0;
@@ -1675,19 +1675,25 @@ html[data-style=signal] body{overflow-x:clip}
     }
    }
   }
+  if(dive>.02) for(let k=0;k<5;k++){
+   for(let i=0;i<720;i++){
+    const z=.44+(i+1-(cam*30)%1)/30,world=z+cam,angle=world*.37+k*1.2566+time*.12;
+    point(.76*(sin(world*.36)-sin(cam*.36))+1.47*cos(angle),.58*(cos(world*.4)-cos(cam*.4))+1.47*sin(angle),z,10,k%2,dive*.74*clamp(z-.45)*clamp((23-z)/12));
+   }
+  }
   for(const [ang,r,z0,l] of stars){
    const z=(z0+26-cam%26)%26;
    point(cos(ang)*r,sin(ang)*r,z,6+l*12,l>.52?1:0,clamp(z-.43)*(.13+l*.65));
   }
   draw(a,n,cx,cy,f,root.dataset.theme==='light');
   hero.style.transform=frozen?'':'translate3d(0,'+(-dive*45)+'px,0) scale('+(1+dive*.1)+')';
-  hero.style.opacity=frozen?'1':String(1-.86*dive);
+  hero.style.opacity=frozen?'1':String(1-dive);hero.style.pointerEvents=!frozen&&dive>.85?"none":"";
   if(!frozen)start();
  }
  control.onclick=()=>{still=!still;control.textContent=still?'Resume motion':'Pause motion';control.setAttribute('aria-pressed',String(still));start()};
  window.addEventListener('pointermove',e=>{px=e.clientX/w-.5;py=e.clientY/h-.5},{passive:true});
  window.addEventListener('resize',()=>{size();start()});document.addEventListener('visibilitychange',start);reducedMotion.addEventListener('change',start);
- new MutationObserver(()=>{if(root.dataset.style!=='signal'){hero.style.removeProperty('opacity');hero.style.removeProperty('transform')}else{dist=scrollY/h;start()}}).observe(root,{attributes:true,attributeFilter:['data-style','data-theme']});
+ new MutationObserver(()=>{if(root.dataset.style!=='signal'){hero.style.removeProperty("pointer-events");hero.style.removeProperty("opacity");hero.style.removeProperty('transform')}else{dist=scrollY/h;start()}}).observe(root,{attributes:true,attributeFilter:['data-style','data-theme']});
  size();start();
 })();
 </script>
