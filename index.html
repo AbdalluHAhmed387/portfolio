@@ -1058,7 +1058,7 @@ html[data-style=signal]{
  & .stage{position:relative;display:block;width:fit-content;margin:auto;touch-action:pan-y;cursor:grab;user-select:none;font-size:min(20vw,29vh,286px);line-height:1;font-weight:900;letter-spacing:-.076em}
  & .stage:active{cursor:grabbing}
  & .word{display:flex;align-items:baseline;padding-right:.07em;perspective:750px;white-space:nowrap}
- & .word i{font-style:normal;display:inline-block;background:linear-gradient(170deg,var(--text) 34%,var(--muted-2) 97%);background-clip:text;color:transparent;animation:arrive 1.25s cubic-bezier(.16,.79,.22,1) backwards;animation-delay:calc(var(--i)*.068s)}
+ & .word i{padding-right:.115em;margin-right:-.115em;font-style:normal;display:inline-block;background:linear-gradient(170deg,var(--text) 34%,var(--muted-2) 97%);background-clip:text;color:transparent;animation:arrive 1.25s cubic-bezier(.16,.79,.22,1) backwards;animation-delay:calc(var(--i)*.068s)}
  & .word canvas{display:block;width:.645em;height:.645em;margin:0 -.047em -.054em;filter:drop-shadow(0 0 14px #c6ff2922)}
  & .ink{position:absolute;right:4%;bottom:-.42em;transform:rotate(-8deg);font:600 .255em/1 Caveat,cursive;color:var(--accent);letter-spacing:-.052em;white-space:nowrap;animation:writeName 1.35s .85s both;filter:drop-shadow(1px 2px 4px #10160077)}
  & .ink svg{position:absolute;width:108%;left:-4%;top:89%;overflow:visible;stroke-dasharray:400;animation:underlineName .9s 1.72s both}
@@ -1078,7 +1078,7 @@ html[data-style=signal]{
  & .section{background:transparent}
  & #projects{overflow:clip;padding:14vh 0 18vh}
  & .project-grid{position:relative;display:block;perspective:1150px;touch-action:pan-y;isolation:isolate;margin:36px auto 0}
- & .project-grid .project-card{position:absolute;left:50%;top:0;width:min(47vw,560px);display:flex;transition:transform .72s cubic-bezier(.21,.78,.2,1),filter .6s,opacity .5s;transform:translateX(-50%) translateX(calc(var(--slot)*99%)) translateZ(var(--z)) rotateY(calc(var(--slot)*-34deg));opacity:var(--alpha)!important;filter:brightness(var(--lit));z-index:var(--order);background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 42px #0003}
+ & .project-grid .project-card{position:absolute;left:50%;top:0;width:min(47vw,560px);display:flex;transition:transform .72s cubic-bezier(.21,.78,.2,1),filter .6s,opacity .5s!important;transform:translateX(-50%) translateX(calc(var(--slot)*99%)) translateZ(var(--z)) rotateY(calc(var(--slot)*-34deg))!important;opacity:var(--alpha)!important;filter:brightness(var(--lit));z-index:var(--order);background:var(--surface);border:1px solid var(--line);box-shadow:0 24px 42px #0003}
  & .project-grid .project-card[data-slot="0"]{border-color:color-mix(in srgb,var(--accent) 54%,var(--line))}
  & .project-grid .project-card:not([data-slot="0"]){cursor:pointer}
  & .project-card .project-art{transition:transform .7s}
@@ -1132,6 +1132,27 @@ html[data-style=signal] .scene .service-card{opacity:1!important;transform:none}
 html[data-style=signal] .scene .subheading{white-space:normal}
 html[data-style=signal] .scene .chapter{display:block}
 @media(max-height:680px){html[data-style=signal] .hero-badge,html[data-style=signal] .tool-orbit{display:none}}
+html[data-style=signal] #projects .project-card{opacity:var(--alpha)!important}
+html[data-style=signal] .hero-badge{margin-bottom:clamp(70px,8svh,95px)}
+html[data-style=signal] .stage{font-size:min(19.7vw,26vh,277px)}
+html[data-style=signal] .tool-orbit{font-size:clamp(11px,1.45vw,20px)}
+html[data-style=signal] #projects{padding-top:7svh}
+html[data-style=signal] #projects .section-heading p{display:none}
+html[data-style=signal] .scene .section-heading{opacity:1!important;transform:none!important}
+html[data-style=signal] .scene .chapter{margin-bottom:7px}
+html[data-style=signal] .project-grid .project-card .project-art{aspect-ratio:2.25}
+html[data-style=signal] .project-grid .project-card .project-body{padding:16px}
+html[data-style=signal] .project-grid{margin-top:24px}
+html[data-style=signal] .project-grid .project-card{width:min(46vw,510px)}
+@media(max-width:740px){
+ html[data-style=signal] .hero-badge{margin-bottom:15svh;font-size:11px}
+ html[data-style=signal] .tool-orbit{translate:0 -25px}
+ html[data-style=signal] .stage{font-size:19.8vw}
+ html[data-style=signal] .project-grid .project-card{width:79vw}
+ html[data-style=signal] .hero-actions{margin-top:15svh}
+ html[data-style=signal] .hero-actions .button{font-size:12px}
+ html[data-style=signal] .scene .chapter{font-size:24px}
+}
 
 </style>
 </head>
@@ -1600,7 +1621,7 @@ html[data-style=signal] .scene .chapter{display:block}
       if (!motionPreference.matches) {
         root.classList.add("has-motion");
         const revealTargets = document.querySelectorAll(
-          ".hero-art, .stats-bar, .section-heading, .intro-grid > div, .service-card, .project-card, .bottom-panel"
+          ".hero-art, .stats-bar, .section-heading, .intro-grid > div, .service-card, .bottom-panel"
         );
         const revealObserver = new IntersectionObserver((entries, observer) => {
           entries.forEach((entry) => {
@@ -1685,7 +1706,7 @@ html[data-style=signal] .scene .chapter{display:block}
  <div class="stage-role">Data Scientist &amp; AI Engineer</div>
  <div class="word" aria-hidden="true">${[...'Portfolio'].map((c,i)=>'<i style="--i:'+i+'">'+(i===5?'<canvas width="240" height="240" id="metal"></canvas>':c)+'</i>').join('')}</div>
  <div class="ink">AbdalluH Ahmed<svg viewBox="0 0 350 24"><path d="M4 21Q160 -2 346 5" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
- ${['Py','SQL','∑','{ }','ML','</>'].map((s,i)=>'<small aria-hidden="true" class="tool-orbit" style="--delay:-'+i+'.3s;left:'+[1,29,70,93,7,85][i]+'%;top:'+[-80,-64,-70,-74,169,173][i]+'%">'+s+'</small>').join('')}</div>`);
+ ${['Py','SQL','∑','{ }','ML','</>'].map((s,i)=>'<small aria-hidden="true" class="tool-orbit" style="--delay:-'+i+'.3s;left:'+[1,29,70,93,7,85][i]+'%;top:'+[innerWidth<741?-120:-48,innerWidth<741?-112:-53,innerWidth<741?-113:-56,innerWidth<741?-119:-48,169,173][i]+'%">'+s+'</small>').join('')}</div>`);
  control.insertAdjacentHTML('beforebegin','<div class="signal-only scene-hint"><b>↓</b>Scroll to explore</div>');
  grid.insertAdjacentHTML('afterend','<div class="deck-nav"><button aria-label="Previous project">←</button><output aria-live="polite"></output><button aria-label="Next project">→</button></div>');
  const deck=$('.deck-nav'),stage=$('.stage'),metal=$('#metal'),mc=metal.getContext('2d');
@@ -1837,9 +1858,9 @@ html[data-style=signal] .scene .chapter{display:block}
    el.style.setProperty('--fade',fade);el.style.setProperty('--shift',remain*sign*60+'px');
    el.style.setProperty('--depth',-remain*400+'px');el.style.setProperty('--yaw',-remain*sign*17+'deg');
   }
-  const zoom=clamp(dive*1.27);
+  const zoom=clamp((dive-.21)*1.57);
   hero.style.opacity=1-zoom;hero.style.pointerEvents=zoom>.8?'none':'';
-  hero.style.transform=quiet?'':`translateZ(${zoom*670}px) rotateX(${-y*9+tilt*40}deg) rotateY(${x*14+sin(turn)*13}deg)`;
+  hero.style.transform=quiet?'':`translateZ(${zoom*550}px) rotateX(${-y*9+tilt*40}deg) rotateY(${x*14+sin(turn)*13}deg)`;
   if(dist<1.4||quiet)chrome(time);
   draw(time,dist*11,dive,offset,root.dataset.theme==='light');
   if(!quiet)start();
