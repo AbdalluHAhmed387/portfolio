@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark" data-style="signal">
+<html lang="en" data-theme="dark" data-style="aurora">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,12 +28,7 @@
     (() => {
       try {
         const root = document.documentElement;
-        const allowed = ["signal","aurora","swiss"];
-        const saved = location.hash.match(/^#view-(signal|aurora|swiss)$/)?.[1] || localStorage.getItem("portfolio-style");
-        const style = allowed.includes(saved) ? saved : "signal";
-        const theme = localStorage.getItem("portfolio-theme-" + style) || (style === "signal" ? localStorage.getItem("portfolio-theme") : null);
-        root.dataset.style = style;
-        root.dataset.theme = theme === "dark" || theme === "light" ? theme : (style === "swiss" ? "light" : "dark");
+        root.dataset.theme = localStorage.getItem('portfolio-theme-aurora') === 'light' ? 'light' : 'dark';
       } catch (_) {}
     })();
   </script>
@@ -1271,7 +1266,17 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
 .lab-links .project-link:first-child{background:var(--accent);color:var(--bg)}
 .lab-links .project-link:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:480px){.lab-links .project-link:first-child{flex-basis:100%}}
-</style></head>
+</style><style>
+.lab-preview{display:block;width:100%;overflow:hidden;border-radius:14px}
+.lab-preview img{width:100%;height:auto;display:block}
+.depi img{border-radius:6px;flex:none;max-width:26%;height:auto}
+.depi .view-cert{display:block;margin-top:7px;color:var(--accent);font-weight:700;font-size:.84rem;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:1101px){
+ html[data-style=aurora] .project-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html[data-style=aurora] .project-card--featured{grid-column:1/-1}
+}
+</style>
+</head>
 <body>
 <canvas id="route" aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span></span></div>
@@ -1286,11 +1291,6 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
         <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#focus">Focus</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="style-toggle" id="style-toggle" type="button" aria-label="Change style. Current style: Signal. Next style: Aurora" title="Change style: Signal → Aurora">
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><path d="M17 14v7M13.5 17.5h7"/></svg>
-          <span class="style-prefix">Style:</span><span id="style-label">Signal</span>
-        </button>
-        <span class="style-status" id="style-status" role="status" aria-live="polite"></span>
         <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch to light theme" aria-pressed="false">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
         </button>
@@ -1308,7 +1308,6 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
         <div class="hero-copy">
           <span class="hero-badge">Available for internships & junior roles</span>
           <h1>AbdalluH <span>Ahmed<b style="font-weight:inherit">.</b></span><i aria-hidden="true" class="signature signal-only">AbdalluH</i></h1>
-<p class="signal-only hero-role">Data Analyst &amp; Data Scientist</p>
           <p class="hero-role">Data Analyst &amp; Data Scientist</p>
           <p class="hero-description">I use Python and SQL to investigate patterns in data. I build dashboards and interactive demos that let people test what changes a model’s predictions.</p>
           <div class="hero-actions">
@@ -1327,7 +1326,6 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
             </a>
           </div>
         </div>
-        <button type="button" class="signal-only flight-control" aria-pressed="false">Pause motion</button>
       </div>
     </section>
 
@@ -1359,17 +1357,16 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
 
     <section class="section projects-section" id="projects">
       <div class="container">
-        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Five projects with original notebooks and measured results.</p></div>
+        <div class="section-heading"><div><h2>Featured Projects</h2></div><p>Four projects with original notebooks and measured results.</p></div>
         <div class="project-filter" aria-label="Filter projects">
           <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All projects</button>
           <button class="filter-button" type="button" data-filter="analysis" aria-pressed="false">Data analysis</button>
           <button class="filter-button" type="button" data-filter="ml" aria-pressed="false">Machine learning</button>
-          <button class="filter-button" type="button" data-filter="quality" aria-pressed="false">Data quality</button>
-          <span class="filter-count" id="filter-count" role="status" aria-live="polite">5 projects</span>
+          <span class="filter-count" id="filter-count" role="status" aria-live="polite">4 projects</span>
         </div>
         <div class="project-grid">
           <article class="project-card project-card--featured" data-category="analysis ml">
-            <div class="project-cover"><div class="project-art" data-project="0" role="img" aria-label="Concept illustration of a heart, health records, and exploratory data analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><a class="lab-preview" href="assets/health-model-lab.png" target="_blank" rel="noopener"><img src="assets/health-model-lab.png" alt="Open full Health Model Lab screenshot showing simulated inputs and model results" width="1360" height="1145" loading="lazy"></a></div>
             <div class="project-body">
               <span class="project-label">Machine learning · Interactive demo</span>
 <h3>Health Model Lab</h3>
@@ -1386,24 +1383,8 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
 </div>
 </article>
 
-          <article class="project-card" data-category="quality">
-            <div class="project-cover"><div class="project-art" data-project="1" role="img" aria-label="Concept illustration of two paired datasets, with clean and inconsistent records for data-quality benchmarking."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
-            <div class="project-body">
-              <span class="project-label">Data Quality · Synthetic Benchmark</span>
-              <h3>DataPulse Benchmark Suite</h3>
-              <p class="project-summary">Paired clean and dirty synthetic datasets to test data-quality rules across healthcare, finance, education, and e-commerce.</p>
-              <div class="project-highlights" aria-label="Key project metrics"><div class="result-item"><strong>4</strong><small>Business domains</small></div><div class="result-item"><strong>4,700</strong><small>Clean records</small></div><div class="result-item"><strong>4,700</strong><small>Dirty records</small></div></div>
-              <details class="project-details">
-                <summary>Project details</summary>
-                <div class="project-details-content"><div class="project-results-grid"><div class="result-item"><strong>6</strong><small>Quality dimensions</small></div></div><p class="project-note">Eight synthetic CSV files cover completeness, uniqueness, validity, consistency, accuracy, and timeliness scenarios. The repository contains benchmark data and specifications, not a running analytics application.</p></div>
-              </details>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Synthetic Data</span><span class="tag">Data Quality</span></div>
-              <a class="project-link" href="https://github.com/AbdalluHAhmed387/DataPulse" target="_blank" rel="noopener noreferrer"><span>Explore dataset specification</span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-            </div>
-          </article>
-
           <article class="project-card" data-category="analysis">
-            <div class="project-cover"><div class="project-art" data-project="2" role="img" aria-label="Concept illustration of cinema, film and ratings and revenue analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="2" role="img" aria-label="Concept illustration of cinema, film and ratings and revenue analysis."><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Exploratory Data Analysis</span>
               <h3>IMDb Movies Analysis</h3>
@@ -1419,7 +1400,7 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
           </article>
 
           <article class="project-card" data-category="analysis">
-            <div class="project-cover"><div class="project-art" data-project="3" role="img" aria-label="Concept illustration of a motorcycle, listing comparisons, and pricing analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="3" role="img" aria-label="Concept illustration of a motorcycle, listing comparisons, and pricing analysis."><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Web Scraping · Exploratory Analysis</span>
               <h3>Motorcycle Listings Analysis</h3>
@@ -1435,7 +1416,7 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
           </article>
 
           <article class="project-card" data-category="ml">
-            <div class="project-cover"><div class="project-art" data-project="4" role="img" aria-label="Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."><img class="atlas-img atlas-signal" src="assets/project-art-signal.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"><img class="atlas-img atlas-swiss" src="assets/project-art-swiss.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
+            <div class="project-cover"><div class="project-art" data-project="4" role="img" aria-label="Concept illustration of the Titanic ocean liner and a branching decision-tree classifier for passenger survival analysis."><img class="atlas-img atlas-aurora" src="assets/project-art-aurora.webp" alt="" aria-hidden="true" width="1536" height="1024" loading="lazy" decoding="async" draggable="false"></div></div>
             <div class="project-body">
               <span class="project-label">Classification · Learning Project</span>
               <h3>Titanic Survival Prediction</h3>
@@ -1475,8 +1456,10 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="m8 13-1 9 5-3 5 3-1-9"/></svg></span>Certificates</h2>
           <article class="certificate-card"><span class="bottom-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/></svg></span><span><strong>Sprints x Microsoft Summer Camp</strong><small>AI & Machine Learning · 2025 · <a href="assets/Sprints_Microsoft_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></small></span></article>
           <article class="certificate-card"><span class="bottom-icon" style="font-weight:900;font-size:1.15rem">Q</span><span><strong>QWorld</strong><small>Quantum Computing Program · 2025 · <a href="assets/QWorld_Certificate.pdf" target="_blank" rel="noopener noreferrer">View certificate</a></small></span></article>
-          <div class="training-label">Additional Training</div>
-          <article class="certificate-card"><span class="bottom-icon">DEPI</span><span><strong>Digital Egypt Pioneers Initiative</strong><small>Data Science Training · 2025</small></span></article>
+          <a class="certificate-card depi" href="assets/depi-certificate.jpg" target="_blank" rel="noopener">
+            <img width="92" height="65" loading="lazy" alt="" src="assets/depi-certificate.jpg">
+            <span><strong>Digital Egypt Pioneers Program (DEPI)</strong><small>AI &amp; Data Science · Data Scientist<br>June – December 2025</small><span class="view-cert">View certificate ↗</span></span>
+          </a>
         </div>
         <div class="bottom-panel" id="contact">
           <div class="reach-head">
@@ -1512,7 +1495,7 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
         </div>
       </div>
     </section>
-  </main><dialog id="case-view"><div class="case-bar"><button type="button" class="close-case">Close</button><button type="button" class="next-case">Next project</button></div><div class="case-content"></div></dialog>
+  </main>
 
   <footer class="footer"><div class="container footer-inner"><span>© <span id="year">2026</span> AbdalluH Ahmed. All rights reserved.</span><a class="back-top" href="#home">Back to top</a></div></footer>
 
@@ -1544,48 +1527,8 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
     const copyStatus = document.getElementById("copy-status");
     const emailAddress = "abdalluhahmedfathy@gmail.com";
 
-    const styles = [
-      {id:"signal",label:"Signal",name:"Signal",defaultTheme:"dark"},
-      {id:"aurora",label:"Aurora",name:"Aurora",defaultTheme:"dark"},
-      {id:"swiss",label:"Swiss",name:"Swiss Editorial",defaultTheme:"light"}
-    ];
-    const styleToggle = document.getElementById("style-toggle");
-    const styleLabel = document.getElementById("style-label");
-    const styleStatus = document.getElementById("style-status");
-    const styleThemes = Object.create(null);
-    const storageRead = key => {try {return localStorage.getItem(key);} catch (_) {return null;}};
     const storageWrite = (key,value) => {try {localStorage.setItem(key,value);} catch (_) {}};
-    const styleFor = id => styles.find(item => item.id === id) || styles[0];
-    function savedThemeFor(style) {
-      const pref = styleThemes[style.id] || storageRead("portfolio-theme-" + style.id) ||
-        (style.id === "signal" ? storageRead("portfolio-theme") : null);
-      return pref === "dark" || pref === "light" ? pref : style.defaultTheme;
-    }
-    const initialStyle = styleFor(root.dataset.style || storageRead("portfolio-style"));
-    root.dataset.style = initialStyle.id;
-    root.dataset.theme = savedThemeFor(initialStyle);
-    function updateStyleControl(announce=false) {
-      const current = styleFor(root.dataset.style);
-      const next = styles[(styles.indexOf(current)+1)%styles.length];
-      styleLabel.textContent = current.label;
-      styleToggle.setAttribute("aria-label","Change style. Current style: "+current.name+". Next style: "+next.name);
-      styleToggle.title = "Change style: "+current.name+" to "+next.name;
-      if (announce) styleStatus.textContent = current.name+" style selected.";
-    }
-    function applyStyle(style) {
-      styleThemes[root.dataset.style] = root.dataset.theme;
-      root.dataset.style = style.id;
-      root.dataset.theme = savedThemeFor(style);
-      storageWrite("portfolio-style",style.id);
-      updateStyleControl(true);
-      updateThemeControl();
-      window.requestAnimationFrame(updateScrollUI);
-    }
-    styleToggle.addEventListener("click", () => {
-      const current = styleFor(root.dataset.style);
-      applyStyle(styles[(styles.indexOf(current)+1)%styles.length]);
-    });
-    updateStyleControl();
+
 
     function updateThemeControl() {
       const isLight = root.dataset.theme === "light";
@@ -1600,7 +1543,6 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
     updateThemeControl();
     themeToggle.addEventListener("click", () => {
       root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
-      styleThemes[root.dataset.style] = root.dataset.theme;
       storageWrite("portfolio-theme-"+root.dataset.style,root.dataset.theme);
       updateThemeControl();
     });
@@ -1702,216 +1644,26 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
 
     document.getElementById("year").textContent = new Date().getFullYear();
   
-;(()=>{
- const hero=document.querySelector('.hero-copy'), control=document.querySelector('.flight-control');
- const modal=document.querySelector('#case-view'), slot=modal.querySelector('.case-content');
- let current=0;
- function openCase(i){
-  current=i;
-  const copy=projectCards[i].cloneNode(true);
-  copy.inert=false;copy.removeAttribute("data-slot");copy.className='project-card';copy.hidden=false;
-  copy.querySelector('.inspect-work').remove();
-  copy.querySelector('details').open=true;
-  copy.querySelectorAll('img:not(.atlas-signal)').forEach(el=>el.remove());
-  copy.querySelector('img').loading='eager';
-  slot.replaceChildren(copy);
-  modal.setAttribute('aria-label',copy.querySelector('h3').textContent);
-  if(!modal.open)modal.showModal();
-  modal.scrollTop=0;modal.querySelector('button').focus({preventScroll:true});
- }
- projectCards.forEach((card,i)=>{
-  let btn=document.createElement('button');btn.className='inspect-work';btn.textContent='View project';
-  btn.setAttribute('aria-label','View '+card.querySelector('h3').textContent);
-  btn.onclick=()=>openCase(i);card.querySelector('.project-body').append(btn);
- });
- modal.querySelector('.close-case').onclick=()=>modal.close();
- modal.querySelector('.next-case').onclick=()=>{
-  let i=current;do{i=(i+1)%projectCards.length}while(projectCards[i].hidden);openCase(i);
- };
- modal.addEventListener('close',()=>{slot.replaceChildren();start()});
- const $=s=>document.querySelector(s), signal=()=>root.dataset.style==='signal';
- const grid=$('.project-grid'),role=$('.signal-only.hero-role');
- role.insertAdjacentHTML('afterend',`<div class="signal-only stage" aria-label="Portfolio by AbdalluH Ahmed">
- <div class="bound">${[0,50,100].flatMap(x=>[0,100].map(y=>'<u style="left:'+x+'%;top:'+y+'%"></u>')).join('')}<small class="drag">↔ Drag me</small></div>
- <div class="stage-role">Data Analyst &amp; Data Scientist</div>
- <div class="word" aria-hidden="true">${[...'Portfolio'].map((c,i)=>'<i style="--i:'+i+'">'+(i===5?'<canvas width="240" height="240" id="metal"></canvas>':c)+'</i>').join('')}</div>
- <div class="ink">AbdalluH Ahmed<svg viewBox="0 0 350 24"><path d="M4 21Q160 -2 346 5" stroke="currentColor" stroke-width="2" fill="none"/></svg></div>
- ${['Py','SQL','∑','{ }','ML','</>'].map((s,i)=>'<small aria-hidden="true" class="tool-orbit" style="--delay:-'+i+'.3s;left:'+[1,29,70,93,7,85][i]+'%;--desktop-y:'+[-48,-53,-56,-48,169,173][i]+'%;--phone-y:'+[-113,-105,-110,-111,169,173][i]+'%">'+s+'</small>').join('')}</div>`);
- control.insertAdjacentHTML('beforebegin','<div class="signal-only scene-hint"><b>↓</b>Scroll to explore</div>');
- grid.insertAdjacentHTML('afterend','<div class="deck-nav"><button aria-label="Previous project">←</button><output aria-live="polite"></output><button aria-label="Next project">→</button></div>');
- const deck=$('.deck-nav'),stage=$('.stage'),metal=$('#metal'),mc=metal.getContext('2d');
- const scenes=[...document.querySelectorAll('#projects>.container,.intro-grid>div,#focus>.container,.bottom-panel')];
- scenes.forEach((el,i)=>{
-  el.classList.add('scene');el.querySelector('h2')?.insertAdjacentHTML('afterbegin','<em class="signal-only chapter">'+['My story','My toolkit','Selected work','What I do','My studies','Training','Get in touch'][i]+'</em>');
- });
- let index=0,visible=[],turn=0,tilt=0,still=false,time=0,w,h,dpr,last=0,raf=0,dist=0,px=0,py=0,x=0,y=0;
- const clamp=v=>Math.min(1,Math.max(0,v)),{sin,cos,PI,abs}=Math;
- function layout(i=0){
-  visible=projectCards.filter(c=>!c.hidden);const n=visible.length;if(!n)return;
-  if(!signal()){grid.style.height='';projectCards.forEach(c=>{c.inert=false;c.querySelector('.inspect-work').tabIndex=0});return}
-  index=(i+n)%n;deck.hidden=n<2;
-  deck.querySelector('output').textContent='0'+(index+1)+' / 0'+n;
-  let height=0;
-  visible.forEach((c,k)=>{
-   let j=k-index;if(j>n/2)j-=n;if(j< -n/2)j+=n;
-   c.dataset.slot=j;c.inert=abs(j)>1;c.querySelector('.inspect-work').tabIndex=j? -1:0;
-   Object.entries({slot:j,z:-abs(j)*220+'px',order:5-abs(j),alpha:abs(j)>1?0:1,lit:j?.58:1}).forEach(([a,v])=>c.style.setProperty('--'+a,v));
-   height=Math.max(height,c.offsetHeight);
-  });grid.style.height=height+'px';
- }
- deck.firstChild.onclick=()=>layout(index-1);deck.lastChild.onclick=()=>layout(index+1);
- filterButtons.forEach(b=>b.addEventListener('click',()=>layout()));
- let suppressed=0;
- grid.addEventListener('click',e=>{
-  if(!signal())return;
-  const c=e.target.closest('.project-card');
-  if(performance.now()<suppressed||c&&c.dataset.slot!=='0'){e.stopPropagation();e.preventDefault();if(c&&performance.now()>=suppressed)layout(visible.indexOf(c))}
- },true);
- grid.addEventListener('keydown',e=>{if(signal()&&['ArrowLeft','ArrowRight'].includes(e.key)){layout(index+(e.key==='ArrowLeft'?-1:1));visible[index].querySelector('button').focus({preventScroll:true})}});
- function drag(el,move,end){
-  let down=null;
-  el.addEventListener('pointerdown',e=>{if(!signal()||e.button||el===stage&&(still||reducedMotion.matches))return;down=[e.clientX,e.clientY];if(el===stage)el.setPointerCapture(e.pointerId)});
-  window.addEventListener('pointermove',e=>{if(down)move(e.clientX-down[0],e.clientY-down[1])});
-  window.addEventListener('pointerup',e=>{if(down)end(e.clientX-down[0]);down=null});
-  window.addEventListener('pointercancel',()=>down=null);
- }
- drag(grid,()=>{},dx=>{if(abs(dx)>36){suppressed=performance.now()+360;layout(index-Math.sign(dx))}});
- let base=0;
- drag(stage,(dx,dy)=>{turn=base+dx*.013;tilt=Math.max(-.65,Math.min(.65,dy*.005));start()},()=>{base=turn;tilt=0;start()});
- // Rasterize a rippled torus with a depth buffer and reflected studio lights.
- const res=matchMedia('(max-width:740px)').matches?128:240,scale=res/240;
- metal.width=metal.height=res;
- const img=mc.createImageData(res,res),buf=img.data,zbuf=new Float32Array(res*res);
- const lut=n=>Array.from({length:n},(_,i)=>[cos(i*2*PI/n),sin(i*2*PI/n)]);
- const ring=lut(res===128?166:295),tube=lut(res===128?64:108);
- function chrome(t){
-  buf.fill(0);zbuf.fill(-999);
-  const a=t*.93+turn,b=.55*sin(t*.91)+tilt,cb=cos(b),sb=sin(b),ca=cos(a),sa=sin(a);
-  for(let i=0;i<ring.length;i++){
-   const [u,v]=ring[i],q=i*6*PI/ring.length+t,rad=71+7*cos(q),rise=17*sin(q),slope=.65*cos(q);
-   for(let j=0;j<tube.length;j++){
-    const [m,n]=tube[j],r=rad+31*m,X=u*r,Y=v*r,Z=rise+31*n;
-    const dx=ca*X-sa*Y,dy=sa*X+ca*Y,dz=dy*sb+Z*cb;
-    const ix=((120+dx)*scale)|0,iy=((120+dy*cb-Z*sb)*scale)|0;
-    if(ix<0||iy<0||ix>res-3||iy>res-3)continue;
-    let nx=u*m+v*n*slope,ny=v*m-u*n*slope,nz=n;
-    let len=1/Math.hypot(nx,ny,nz),rx=(ca*nx-sa*ny)*len,ry=((sa*nx+ca*ny)*cb-nz*sb)*len,rz=((sa*nx+ca*ny)*sb+nz*cb)*len;
-    const l=2*rz*(ry+.33*rx)+.22*sin(8*rx+3*rz),edge=Math.pow(1-abs(rz),3);
-    const shine=clamp(.17-.4*l+.29*sin(8*l)+.7*edge+.9*Math.pow(abs(cos(l*5+rx*2)),28));
-    const lime=clamp(1.3-abs(l-.48)*4.2)*(.68+.31*sin(rx*5+t)),gray=26+shine*229;
-    const R=gray+(187-gray)*lime,G=gray+(252-gray)*lime,B=gray*(1-lime);
-    for(let p=0;p<3;p++)for(let k=0;k<3;k++){
-      const id=(iy+p)*res+ix+k;if(dz<zbuf[id])continue;zbuf[id]=dz;
-      const off=id*4;buf[off]=R;buf[off+1]=G;buf[off+2]=B;buf[off+3]=255;
-    }
+;(() => {
+ const cards=document.querySelectorAll('.skill-card');
+ if (!('IntersectionObserver' in window)) return;
+      const entered=new Set();
+      function reveal(card,index){
+        if(entered.has(card)||reducedMotion.matches)return;
+        entered.add(card);
+        const delay=index*85;
+        card.animate([{opacity:0,transform:'perspective(850px) translateY(28px) rotateX(15deg)'},{opacity:1,transform:'none'}],{duration:540,delay,fill:'backwards',easing:'cubic-bezier(.2,.82,.16,1)'});
+        card.querySelectorAll('.tag').forEach((el,i)=>el.animate([{opacity:0,transform:'translateY(14px) scale(.86)'},{opacity:1,transform:'none'}],{delay:delay+100+i*72,duration:430,fill:'backwards',easing:'cubic-bezier(.18,.78,.26,1)'}));
+      }
+
+ const observer=new IntersectionObserver(entries=>{
+   let index=0;
+   for(const entry of entries){
+     if(entry.isIntersecting) reveal(entry.target,index++);
+     else entered.delete(entry.target);
    }
-  }
-  mc.putImageData(img,0,0);
- }
- const route=$('#route'),g=route.getContext('2d');
- const dust=Array.from({length:430},()=>[Math.random()*24,Math.random()*12-6,Math.random()*6-3]);
- function size(){
-  w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,1.5);
-  route.width=w*dpr;route.height=h*dpr;g.setTransform(dpr,0,0,dpr,0,0);
-  layout(index);start();
- }
- function path(pts,color,width,alpha,glow=0){
-  g.globalAlpha=clamp(alpha);g.strokeStyle=color;g.lineWidth=width;g.shadowBlur=glow;g.shadowColor=color;
-  g.beginPath();for(const p of pts)g.lineTo(p[0],p[1]);g.stroke();g.shadowBlur=0;
- }
- function draw(t,travel,dive,offset,day){
-  g.clearRect(0,0,w,h);
-  const lime=day?'#4a7800':'#c5ff30',white=day?'#153524':'#f6ffef',f=Math.min(w*.92,h*1.06),cx=w*(.5+offset)+x*45,cy=h*(.47-.09*dive)+y*32;
-  const glow=g.createRadialGradient(cx,cy,0,cx,cy,Math.max(w*.49,h*.58));glow.addColorStop(0,day?'#c5da9759':'#6e79322e');glow.addColorStop(1,'transparent');g.globalAlpha=1;g.fillStyle=glow;g.fillRect(0,0,w,h);
-  // A rolling grid folds down to become the ground as the camera advances.
-  if(dive<1){
-   for(let i=-24;i<=24;i++){
-    let line=[];for(let j=-40;j<=40;j++){
-     const u=j/40,v=i/24;
-     line.push([cx+u*w*.66,cy+h*(v*.64+.18*sin(u*3+t*.42+v*2)*cos(v*1.9)+.19*dive)]);
-    }path(line,white,.7,(1-dive)*.092);
-   }
-  }
-  const cam=travel+t*.62;
-  const bend=z=>1.32*sin(z*.64)+.73*sin(z*1.13);
-  const base=bend(cam);
-  function proj(z,u,v){return [cx+f*(bend(z+cam)-base+u)/z,cy+f*(1.05+v+.17*cos(.9*(cam+z)))/z]}
-  for(const [z0,u,v] of dust){
-   const z=(z0+24-cam%24)%24;if(z<.3)continue;
-   const X=cx+u*f/z,Y=cy+v*f/z,r=Math.min(3,6/z);g.fillStyle=u>0?white:lime;g.globalAlpha=clamp(1-z/24)*.68;g.fillRect(X,Y,r,r);
-  }
-  if(dive<.005)return;
-  const alpha=dive*(w<741?.72:1);
-  for(let j=1;j<46;j++){
-   const z=(j-(cam*2)%1)*.5;
-   if(z>.62)path([proj(z,-18,0),proj(z,18,0)],white,.65,alpha*.13*(1-z/24));
-  }
-  for(let i=-19;i<=19;i++){
-   const pts=[];for(let j=0;j<=50;j++){const z=.7+j*.45;pts.push([cx+f*(i*.57-base)/z,cy+f*(1.05+.17*cos(.9*(cam+z)))/z])}
-   path(pts,white,.7,.085*alpha);
-  }
-  for(let i=3;i>=0;i--){
-   const z=6.8*(i+1)-cam%6.8;if(z<.4)continue;
-   const [a,b]=proj(z,0,-1.06),r=f*1.11/z,A=alpha*clamp((z-.4)*1.8)*clamp((26-z)/16);
-   for(let j=0;j<3;j++){
-    const startAngle=t*.3+i+j*1.8;
-    g.strokeStyle=j===0?white:lime;g.globalAlpha=A*[.41,.75,.28][j];g.lineWidth=j===1?1.5:.85;
-    g.beginPath();g.arc(a,b,r*(1+j*.055),startAngle,startAngle+(j===1?1.43:6.28));g.stroke();
-   }
-   g.globalAlpha=A;g.fillStyle=lime;g.beginPath();g.arc(a+r*cos(t*.3+i),b+r*sin(t*.3+i),3,0,2*PI);g.fill();
-  }
-  for(let i=-2;i<=2;i++){
-   let line=[];for(let j=0;j<=230;j++){
-    const z=.59+24*Math.pow(j/230,1.65);
-    line.push(proj(z,i*.136+.06*sin(z+cam),-.19+.05*sin(2*z+cam+i)));
-   }
-   if(!i){path(line,lime,9,.15*alpha,18);path(line,lime,3,.81*alpha,9);path(line,white,1,alpha)}
-   else{g.setLineDash(i%2?[3,7]:[]);g.lineDashOffset=cam*27;path(line,i%2?white:lime,.8,alpha*.48);g.setLineDash([])}
-  }
-  const z=17-((t*4+travel)%16),[a,b]=proj(z,.06*sin(z+cam),-.19+.05*sin(2*z+cam));
-  g.globalAlpha=alpha;g.fillStyle=white;g.shadowColor=lime;g.shadowBlur=18;g.beginPath();g.arc(a,b,Math.min(7,23/z),0,2*PI);g.fill();g.shadowBlur=0;
- }
- function start(){if(!raf&&signal()&&!document.hidden&&!modal.open)raf=requestAnimationFrame(frame)}
- function frame(now){
-  raf=0;if(!signal()||document.hidden||modal.open)return;
-  const quiet=still||reducedMotion.matches;
-  if(!quiet&&now-last<31){start();return}
-  const dt=Math.min(.08,(now-last)/1000);last=now;
-  if(!quiet){time+=dt;x+=(px-x)*.09;y+=(py-y)*.09;dist+=(scrollY/h-dist)*(1-Math.exp(-dt*10))}
-  const dive=quiet?0:clamp(dist*1.75);
-  let offset=0;
-  const rects=scenes.map(el=>{let top=0;for(let p=el;p;p=p.offsetParent)top+=p.offsetTop;top-=scrollY;return [el,{top,bottom:top+el.offsetHeight}]});
-  for(let i=0;i<rects.length;i++){
-   const [el,r]=rects[i],mid=(r.top+r.bottom)*.5/h,sign=[1,-1,0,0,-1,1,-1][i];
-   const near=clamp(Math.min(1-r.top/h,r.bottom/h)*2.25);
-   offset-=sign*near*(w>740?.245:.12);
-   const fade=quiet?1:clamp(Math.min(1-r.top/h,r.bottom/h)*3.4);
-   const remain=(1-fade)*(mid>.5?1:-1);
-   el.style.setProperty('--fade',fade);el.style.setProperty('--shift',remain*sign*60+'px');
-   el.style.setProperty('--depth',-remain*400+'px');el.style.setProperty('--yaw',-remain*sign*17+'deg');
-  }
-  const zoom=clamp((dive-.21)*1.57);
-  hero.style.opacity=1-zoom;hero.style.pointerEvents=zoom>.8?'none':'';
-  hero.style.transform=quiet?'':`translateZ(${zoom*550}px) rotateX(${-y*9+tilt*40}deg) rotateY(${x*14+sin(turn)*13}deg)`;
-  if(zoom<1||quiet)chrome(time);
-  draw(time,dist*11,dive,offset,root.dataset.theme==='light');
-  if(!quiet)start();
- }
- function sync(){
-  const bio=$('#about'), host=signal()?$('.intro-grid'):$('.hero-grid');
-  if(bio.parentElement!==host){
-   if(signal())host.prepend(bio);else host.insertBefore(bio,control);
-  }
-  root.classList.toggle('quiet',signal()&&(still||reducedMotion.matches));
-  if(!signal()){hero.style.cssText='';layout();return}
-  dist=scrollY/h;size();
- }
- control.onclick=()=>{still=!still;control.textContent=still?'Resume motion':'Pause motion';control.setAttribute('aria-pressed',String(still));sync()};
- window.addEventListener('pointermove',e=>{px=e.clientX/w-.5;py=e.clientY/h-.5},{passive:true});
- window.addEventListener('resize',size);document.addEventListener('visibilitychange',start);reducedMotion.addEventListener('change',sync);
- new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-style','data-theme']});
- new ResizeObserver(()=>layout(index)).observe(grid.firstElementChild);
- document.fonts.ready.then(()=>layout(index));size();sync();
+ },{threshold:.06});
+ cards.forEach(card=>observer.observe(card));
 })();
 </script>
 </body>
