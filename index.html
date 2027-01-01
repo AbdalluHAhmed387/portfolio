@@ -20,7 +20,7 @@
   <meta name="twitter:description" content="Python, data analysis, machine learning, and visualization projects.">
   <meta name="twitter:image" content="https://abdalluhahmed387.github.io/portfolio/assets/og-cover.svg">
   <title>AbdalluH Ahmed | Data Analytics &amp; Data Science Portfolio</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon.svg?v=aa" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800;900&family=VT323&display=swap" rel="stylesheet">
@@ -1276,6 +1276,22 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
  html[data-style=aurora] .project-card--featured{grid-column:1/-1}
 }
 </style>
+<style>
+html[data-style=aurora] .brand-mark{font:bold 19px/1 Arial,sans-serif;letter-spacing:-1.8px;color:white;background:linear-gradient(125deg,#7841e6,#4333bd);border-radius:12px;display:grid;place-items:center;width:39px;height:39px}
+html[data-style=aurora] #home .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:5vw}
+html[data-style=aurora] #home h1{font-size:clamp(42px,5.5vw,84px);line-height:1.08;letter-spacing:-.045em} #home h1 span{letter-spacing:inherit}
+html[data-style=aurora] #home #about{background:none;border:0;padding:0;box-shadow:none;margin:24px 0;scroll-margin-top:100px}
+#home #about h2{font-size:1.24rem;letter-spacing:-.025em;margin:0 0 8px}
+#home #about p{font-size:1rem;line-height:1.65;color:var(--muted);margin:0 0 10px;max-width:65ch}
+.portrait{width:min(100%,396px);justify-self:center;aspect-ratio:1;position:relative;border-radius:50%;overflow:hidden;box-shadow:0 0 0 5px var(--surface),0 0 0 7px #9364ee,0 14px 65px #833de744}
+.portrait img{position:absolute;width:242%;height:auto;max-width:none;left:-74%;top:-2%}
+html[data-style=aurora] .lab-preview{overflow:hidden;box-shadow:0 16px 40px #15032d40}
+@media(max-width:800px){
+html[data-style=aurora] #home .hero-grid{grid-template-columns:1fr;gap:26px}
+.portrait{grid-row:1;width:min(48vw,220px)}
+html[data-style=aurora] #home h1{font-size:clamp(33px,9vw,58px)}
+}
+</style>
 </head>
 <body>
 <canvas id="route" aria-hidden="true"></canvas><canvas id="flight" aria-hidden="true"></canvas>
@@ -1284,7 +1300,7 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
   <header class="site-header">
     <div class="container nav">
       <a class="brand" href="#home" aria-label="AbdalluH Ahmed home">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V12h4v7H4Zm6 0V6h4v13h-4Zm6 0V3h4v16h-4Z" fill="currentColor"/></svg></span>
+        <span class="brand-mark" aria-hidden="true">AA</span>
         <span class="brand-name">AbdalluH<span class="brand-surname"> Ahmed</span></span>
       </a>
       <nav class="nav-links" id="primary-nav" aria-label="Primary navigation">
@@ -1309,9 +1325,13 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
           <span class="hero-badge">Available for internships & junior roles</span>
           <h1>AbdalluH <span>Ahmed<b style="font-weight:inherit">.</b></span><i aria-hidden="true" class="signature signal-only">AbdalluH</i></h1>
           <p class="hero-role">Data Analyst &amp; Data Scientist</p>
-          <p class="hero-description">I use Python and SQL to investigate patterns in data. I build dashboards and interactive demos that let people test what changes a model’s predictions.</p>
+          <div id="about">
+            <h2>About me</h2>
+            <p>I’m a Data Science student at Alexandria University. I use Python and SQL to explore data, build Power BI dashboards, and develop predictive models.</p>
+            <p>Through the Digital Egypt Pioneers Initiative (DEPI), I trained in machine learning and MLOps. I use scikit-learn to evaluate models and MLflow to track experiments, with a focus on understanding where predictions go wrong.</p>
+          </div>
           <div class="hero-actions">
-            <a class="button button-primary" href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>About Me</a>
+            <a class="button button-primary" href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 14l4-4 4 3 6-7"/></svg>View projects</a>
             <a class="button button-secondary" href="assets/Abdalluh_Ahmed_Fathy_CV_2027.pdf?v=4026642cc0" target="_blank" rel="noopener noreferrer">Download CV</a>
           </div>
           <div class="hero-socials" aria-label="Social profiles">
@@ -1326,20 +1346,12 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
             </a>
           </div>
         </div>
+        <div class="portrait"><img src="assets/abdalluh-ahmed.jpg" alt="Abdalluh Ahmed" width="1080" height="1076" fetchpriority="high"></div>
       </div>
     </section>
 
     <section class="section" id="profile">
       <div class="container intro-grid">
-        <div id="about">
-          
-          <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></span>About Me</h2>
-          <div class="about-copy">
-            <p>I'm AbdalluH, a <strong>Computer and Data Science student at Alexandria University</strong>. I completed the IBM Data Scientist track through Egypt’s Digital Egypt Pioneers Initiative.</p>
-            <p>For Health Model Lab, I generated 30,000 fictional records in Python and published the dataset on Kaggle. You can change a sample profile and see which inputs influenced the result, with explanations in English or Egyptian Arabic.</p>
-          </div>
-          <div class="about-meta"><span class="meta-pill">Alexandria, Egypt</span><span class="meta-pill"><i class="dot" aria-hidden="true"></i> Open to junior opportunities</span></div>
-        </div>
         <div class="skills-area" id="skills">
           <h2 class="subheading"><span class="subheading-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5M3 16l9 5 9-5"/></svg></span>My Skills</h2>
           <div class="skill-groups" id="skill-groups">
@@ -1366,7 +1378,7 @@ html[data-style=swiss] #contact .reach-menu a:hover{color:var(--accent);backgrou
         </div>
         <div class="project-grid">
           <article class="project-card project-card--featured" data-category="analysis ml">
-            <div class="project-cover"><a class="lab-preview" href="assets/health-model-lab.png" target="_blank" rel="noopener"><img src="assets/health-model-lab.png" alt="Open full Health Model Lab screenshot showing simulated inputs and model results" width="1360" height="1145" loading="lazy"></a></div>
+            <div class="project-cover"><a class="lab-preview" href="assets/health-model-lab-cover.jpg" target="_blank" rel="noopener"><img src="assets/health-model-lab-cover.jpg" alt="Health Model Lab illustration with a stethoscope, medical cross and model feature chart" width="1672" height="941" loading="lazy"></a></div>
             <div class="project-body">
               <span class="project-label">Machine learning · Interactive demo</span>
 <h3>Health Model Lab</h3>
